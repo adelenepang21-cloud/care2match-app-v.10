@@ -21,7 +21,7 @@
         Create your account to start finding the right care.
       </p>
 
-      <form class="auth-form">
+      <form class="auth-form" id="familySignupForm">
         <label for="family-first-name">First name</label>
         <input type="text" id="family-first-name" name="firstName" placeholder="Enter your first name" required />
 
@@ -49,5 +49,14 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const familySignupForm = document.getElementById("familySignupForm");
+
+    familySignupForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      window.location.href = "verify-email.html";
+    });
+  </script>
 </body>
 </html>

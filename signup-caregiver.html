@@ -21,20 +21,46 @@
         Create your account to start your caregiver onboarding.
       </p>
 
-      <form class="auth-form">
+      <form class="auth-form" id="caregiverSignupForm">
         <label for="caregiver-first-name">First name</label>
-        <input type="text" id="caregiver-first-name" name="firstName" placeholder="Enter your first name" required />
+        <input
+          type="text"
+          id="caregiver-first-name"
+          name="firstName"
+          placeholder="Enter your first name"
+          required
+        />
 
         <label for="caregiver-last-name">Last name</label>
-        <input type="text" id="caregiver-last-name" name="lastName" placeholder="Enter your last name" required />
+        <input
+          type="text"
+          id="caregiver-last-name"
+          name="lastName"
+          placeholder="Enter your last name"
+          required
+        />
 
         <label for="caregiver-email">Email address</label>
-        <input type="email" id="caregiver-email" name="email" placeholder="Enter your email" required />
+        <input
+          type="email"
+          id="caregiver-email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
 
         <label for="caregiver-password">Password</label>
-        <input type="password" id="caregiver-password" name="password" placeholder="Create a password" required />
+        <input
+          type="password"
+          id="caregiver-password"
+          name="password"
+          placeholder="Create a password"
+          required
+        />
 
-        <button type="submit" class="primary-btn auth-submit">Create caregiver account</button>
+        <button type="submit" class="primary-btn auth-submit">
+          Create caregiver account
+        </button>
       </form>
 
       <div class="auth-links">
@@ -49,5 +75,14 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const caregiverSignupForm = document.getElementById("caregiverSignupForm");
+
+    caregiverSignupForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      window.location.href = "verify-email.html";
+    });
+  </script>
 </body>
 </html>
