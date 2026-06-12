@@ -293,3 +293,43 @@ button {
     padding: 36px 32px;
   }
 }
+.verification-box {
+  margin-top: 8px;
+}
+
+.verification-note {
+  background-color: #ecf7fa;
+  color: #124c5f;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.verification-steps {
+  margin: 0 0 18px 18px;
+  padding: 0;
+  color: #374151;
+  line-height: 1.7;
+}
+
+.verification-steps li {
+  margin-bottom: 10px;
+}
+
+.verification-help {
+  color: #4b5563;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.verification-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.verification-actions .small-link {
+  text-align: center;
+}
