@@ -3,36 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Care2Match</title>
+  <title>Care2Match | Home</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .logout-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #dc2626;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .logout-btn:hover {
+      background: #b91c1c;
+    }
+
+    .page-wrap {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero-card,
+    .status-card,
+    .feature-card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    p {
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .email-line,
+    .role-line {
+      font-weight: 600;
+      color: #1f2937;
+      margin-top: 10px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .status-incomplete {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-complete {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 16px;
+      margin-right: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .primary-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .primary-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .secondary-btn {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .secondary-btn:hover {
+      background: #d1d5db;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .feature-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #111827;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="logo">Care2Match</div>
     <div class="top-actions">
-      <a href="login.html" class="login-btn">Log in</a>
+      <button id="logoutBtn" class="logout-btn" type="button">Log out</button>
     </div>
   </header>
 
-  <main class="landing">
-    <section class="hero">
-      <h1>Care2Match</h1>
-      <p class="tagline">
-        Find trusted care or offer care with confidence.
+  <main class="page-wrap">
+    <section class="hero-card">
+      <h1>Welcome to Care2Match</h1>
+      <p>
+        You are now logged in. This is your temporary home page while the rest of the app is still being built.
       </p>
+      <p id="userEmail" class="email-line">Checking account...</p>
+      <p id="userRole" class="role-line"></p>
+      <div id="profileStatus"></div>
+      <div id="homeActions"></div>
+      <div id="message" class="message"></div>
+    </section>
 
-      <div class="choice-buttons">
-        <button id="caregiverBtn" class="primary-btn">
-          I am seeking to provide care
-        </button>
+    <section class="status-card">
+      <h2>What happens next</h2>
+      <p>
+        Before users can use the app, they must complete the minimum required profile details. If your profile is incomplete, you will be guided to the profile completion page first.
+      </p>
+    </section>
 
-        <button id="familyBtn" class="secondary-btn">
-          I am seeking care
-        </button>
+    <section class="feature-grid">
+      <div class="feature-card">
+        <h3>Profile setup</h3>
+        <p>Finish your required details so your account can be unlocked for app use.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Matching tools</h3>
+        <p>Later, this area can connect users to caregiving matches based on needs and interests.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Messages and scheduling</h3>
+        <p>As you build the app, this page can become the dashboard for messages, jobs, and bookings.</p>
       </div>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const userEmail = document.getElementById("userEmail");
+      const userRole = document.getElementById("userRole");
+      const profileStatus = document.getElementById("profileStatus");
+      const homeActions = document.getElementById("homeActions");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const message = document.getElementById("message");
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        console.log("INDEX USER DATA:", data);
+        console.log("INDEX USER ERROR:", error);
+
+        if (error || !data.user) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        const user = data.user;
+        const metadata = user.user_metadata || {};
+        const role = metadata.role || "unknown";
+
+        const minimumProfileComplete = metadata.minimum_profile_complete === true;
+
+        userEmail.textContent = "Logged in as: " + (user.email || "No email found");
+        userRole.textContent = "Role: " + role;
+
+        if (!minimumProfileComplete) {
+          profileStatus.innerHTML = `
+            <span class="status-pill status-incomplete">Profile incomplete</span>
+          `;
+
+          homeActions.innerHTML = `
+            <p>Your minimum profile requirements still need to be completed before you can use the app.</p>
+            <a class="primary-btn" href="complete-profile.html">Complete profile</a>
+          `;
+        } else {
+          profileStatus.innerHTML = `
+            <span class="status-pill status-complete">Profile complete</span>
+          `;
+
+          homeActions.innerHTML = `
+            <p>Your minimum profile is complete. You can now move into the app experience as you continue building it.</p>
+            <a class="primary-btn" href="#">Open dashboard</a>
+            <a class="secondary-btn" href="complete-profile.html">Edit profile</a>
+          `;
+        }
+
+        logoutBtn.addEventListener("click", async function () {
+          const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+
+          if (error) {
+            message.textContent = error.message;
+            return;
+          }
+
+          window.location.href = "login.html";
+        });
+      } catch (err) {
+        console.error("INDEX PAGE ERROR:", err);
+        message.textContent = err.message || "Something went wrong.";
+      }
+    });
+  </script>
 </body>
 </html>

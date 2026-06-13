@@ -5,12 +5,157 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Complete Your Profile</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .back-link,
+    .logout-link {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    .logout-link {
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .auth-page {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    .auth-subtext,
+    .verification-help,
+    .role-line,
+    .message {
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .verification-box {
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .verification-note {
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 0;
+    }
+
+    .verification-steps {
+      padding-left: 20px;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    .verification-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .primary-btn {
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .small-link {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2563eb;
+    }
+
+    .requirements-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .requirements-box h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #1e3a8a;
+    }
+
+    .requirements-box ul {
+      padding-left: 20px;
+      color: #1f2937;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="logo">Care2Match</div>
     <div class="top-actions">
-      <a href="login.html" class="back-link">Back</a>
+      <a href="index.html" class="back-link">Home</a>
+      <button id="logoutBtn" class="logout-link" type="button">Log out</button>
     </div>
   </header>
 
@@ -20,6 +165,8 @@
       <p class="auth-subtext">
         Before you can start using Care2Match, you need to complete the minimum profile requirements.
       </p>
+
+      <p id="roleLine" class="role-line">Checking account type...</p>
 
       <div class="verification-box">
         <p class="verification-note">
@@ -40,22 +187,83 @@
           <button class="primary-btn auth-submit" id="completeProfileBtn" type="button">
             Complete profile
           </button>
-          <a href="login.html" class="small-link">Back to log in</a>
+          <a href="index.html" class="small-link">Back to home</a>
         </div>
+
+        <div id="message" class="message"></div>
+      </div>
+
+      <div class="requirements-box">
+        <h2>Minimum profile requirements</h2>
+        <ul>
+          <li>First name</li>
+          <li>Last name</li>
+          <li>Gender</li>
+          <li>Location</li>
+          <li>Profile photo</li>
+          <li>At least 3 interests</li>
+          <li>Accepted terms</li>
+          <li>Caregiver: hourly rate OR Family: budget</li>
+        </ul>
       </div>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const completeProfileBtn = document.getElementById("completeProfileBtn");
-    const selectedRole = localStorage.getItem("selectedRole");
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  </script>
 
-    completeProfileBtn.addEventListener("click", function () {
-      if (selectedRole === "family") {
-        window.location.href = "onboarding-family.html";
-      } else {
-        window.location.href = "onboarding-caregiver.html";
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const completeProfileBtn = document.getElementById("completeProfileBtn");
+      const roleLine = document.getElementById("roleLine");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const message = document.getElementById("message");
+
+      let currentRole = "caregiver";
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        console.log("COMPLETE PROFILE USER DATA:", data);
+        console.log("COMPLETE PROFILE USER ERROR:", error);
+
+        if (error || !data.user) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        const user = data.user;
+        const metadata = user.user_metadata || {};
+        currentRole = metadata.role || "caregiver";
+
+        roleLine.textContent = "Account type: " + currentRole;
+      } catch (err) {
+        console.error("COMPLETE PROFILE PAGE ERROR:", err);
+        message.textContent = err.message || "Something went wrong.";
       }
+
+      completeProfileBtn.addEventListener("click", function () {
+        if (currentRole === "family") {
+          window.location.href = "onboarding-family.html";
+        } else {
+          window.location.href = "onboarding-caregiver.html";
+        }
+      });
+
+      logoutBtn.addEventListener("click", async function () {
+        const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+
+        if (error) {
+          message.textContent = error.message;
+          return;
+        }
+
+        window.location.href = "login.html";
+      });
     });
   </script>
 </body>

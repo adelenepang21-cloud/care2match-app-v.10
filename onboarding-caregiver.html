@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Caregiver Onboarding</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .back-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-wrap {
+      max-width: 760px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    p {
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .interest-btn {
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: #1f2937;
+      border-radius: 999px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .interest-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .selected-interests {
+      margin-top: 10px;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .checkbox-row input {
+      width: auto;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .submit-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #111827;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Care2Match</div>
+    <a href="complete-profile.html" class="back-link">Back</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="card">
+      <h1>Caregiver profile setup</h1>
+      <p>
+        Complete the minimum required profile details to unlock the app.
+      </p>
+
+      <form id="caregiverProfileForm">
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input type="text" id="firstName" required />
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input type="text" id="lastName" required />
+        </div>
+
+        <div class="field">
+          <label for="gender">Gender</label>
+          <select id="gender" required>
+            <option value="">Select gender</option>
+            <option value="woman">Woman</option>
+            <option value="man">Man</option>
+            <option value="non-binary">Non-binary</option>
+            <option value="prefer-not-to-say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="location">Location</label>
+          <input type="text" id="location" placeholder="City, Province" required />
+        </div>
+
+        <div class="field">
+          <label for="hourlyRate">Hourly rate</label>
+          <input type="number" id="hourlyRate" min="1" placeholder="Enter hourly rate" required />
+        </div>
+
+        <div class="field">
+          <label for="profilePhoto">Profile photo URL</label>
+          <input type="url" id="profilePhoto" placeholder="Paste image URL" required />
+        </div>
+
+        <div class="field">
+          <label>Choose at least 3 interests</label>
+          <div class="interest-grid" id="interestGrid">
+            <button type="button" class="interest-btn" data-interest="Music">Music</button>
+            <button type="button" class="interest-btn" data-interest="Cooking">Cooking</button>
+            <button type="button" class="interest-btn" data-interest="Reading">Reading</button>
+            <button type="button" class="interest-btn" data-interest="Exercise">Exercise</button>
+            <button type="button" class="interest-btn" data-interest="Art">Art</button>
+            <button type="button" class="interest-btn" data-interest="Outdoors">Outdoors</button>
+            <button type="button" class="interest-btn" data-interest="Games">Games</button>
+            <button type="button" class="interest-btn" data-interest="Pets">Pets</button>
+          </div>
+          <div class="selected-interests" id="selectedInterestsText">Selected: none</div>
+        </div>
+
+        <div class="field checkbox-row">
+          <input type="checkbox" id="acceptTerms" />
+          <label for="acceptTerms">I accept the terms and requirements</label>
+        </div>
+
+        <button type="submit" class="submit-btn">Save caregiver profile</button>
+        <div id="message" class="message"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const form = document.getElementById("caregiverProfileForm");
+      const message = document.getElementById("message");
+      const interestButtons = document.querySelectorAll(".interest-btn");
+      const selectedInterestsText = document.getElementById("selectedInterestsText");
+
+      const selectedInterests = [];
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+          window.location.href = "login.html";
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+        window.location.href = "login.html";
+        return;
+      }
+
+      interestButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const interest = button.dataset.interest;
+          const index = selectedInterests.indexOf(interest);
+
+          if (index >= 0) {
+            selectedInterests.splice(index, 1);
+            button.classList.remove("active");
+          } else {
+            selectedInterests.push(interest);
+            button.classList.add("active");
+          }
+
+          selectedInterestsText.textContent =
+            selectedInterests.length > 0
+              ? "Selected: " + selectedInterests.join(", ")
+              : "Selected: none";
+        });
+      });
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const gender = document.getElementById("gender").value;
+        const location = document.getElementById("location").value.trim();
+        const hourlyRate = document.getElementById("hourlyRate").value.trim();
+        const profilePhoto = document.getElementById("profilePhoto").value.trim();
+        const acceptTerms = document.getElementById("acceptTerms").checked;
+
+        if (!firstName || !lastName || !gender || !location || !hourlyRate || !profilePhoto) {
+          message.textContent = "Please complete all required fields.";
+          return;
+        }
+
+        if (selectedInterests.length < 3) {
+          message.textContent = "Please choose at least 3 interests.";
+          return;
+        }
+
+        if (!acceptTerms) {
+          message.textContent = "You must accept the terms.";
+          return;
+        }
+
+        message.textContent = "Saving profile...";
+
+        try {
+          const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+
+          if (userError || !userData.user) {
+            message.textContent = "User session not found.";
+            return;
+          }
+
+          const existingMetadata = userData.user.user_metadata || {};
+
+          const { data, error } = await supabaseClient.auth.updateUser({
+            data: {
+              ...existingMetadata,
+              role: "caregiver",
+              first_name: firstName,
+              last_name: lastName,
+              gender: gender,
+              location: location,
+              hourly_rate: hourlyRate,
+              profile_photo: profilePhoto,
+              interests: selectedInterests,
+              accepted_terms: true,
+              minimum_profile_complete: true
+            }
+          });
+
+          console.log("CAREGIVER PROFILE UPDATE DATA:", data);
+          console.log("CAREGIVER PROFILE UPDATE ERROR:", error);
+
+          if (error) {
+            message.textContent = error.message;
+            return;
+          }
+
+          message.textContent = "Profile completed successfully.";
+          window.location.href = "index.html";
+        } catch (err) {
+          console.error("CAREGIVER PROFILE ERROR:", err);
+          message.textContent = err.message || "Unexpected error.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
