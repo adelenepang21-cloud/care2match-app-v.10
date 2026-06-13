@@ -341,214 +341,259 @@
   </script>
 
   <script>
-    document.addEventListener("DOMContentLoaded", async function () {
-      const form = document.getElementById("familyProfileForm");
-      const message = document.getElementById("message");
-      const photoInput = document.getElementById("profilePhotoInput");
-      const photoPreview = document.getElementById("photoPreview");
-      const photoPlaceholder = document.getElementById("photoPlaceholder");
-      const interestButtons = document.querySelectorAll(".interest-btn");
-      const customInterestInput = document.getElementById("customInterestInput");
-      const addInterestBtn = document.getElementById("addInterestBtn");
-      const chipsWrap = document.getElementById("chipsWrap");
-      const interestNote = document.getElementById("interestNote");
+  document.addEventListener("DOMContentLoaded", async function () {
+    const form = document.getElementById("familyProfileForm");
+    const message = document.getElementById("message");
+    const photoInput = document.getElementById("profilePhotoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const photoPlaceholder = document.getElementById("photoPlaceholder");
 
-      let profilePhotoDataUrl = "";
-      let selectedInterests = [];
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+    const ageInput = document.getElementById("age");
+    const genderInput = document.getElementById("gender");
+    const locationInput = document.getElementById("location");
+    const budgetInput = document.getElementById("budget");
+    const acceptTermsInput = document.getElementById("acceptTerms");
 
-      try {
-        const { data, error } = await supabaseClient.auth.getUser();
+    const interestButtons = document.querySelectorAll(".interest-btn");
+    const customInterestInput = document.getElementById("customInterestInput");
+    const addInterestBtn = document.getElementById("addInterestBtn");
+    const chipsWrap = document.getElementById("chipsWrap");
+    const interestNote = document.getElementById("interestNote");
 
-        if (error || !data.user) {
-          window.location.href = "login.html";
-          return;
-        }
-      } catch (err) {
-        console.error(err);
+    let selectedPhotoFile = null;
+    let localPhotoPreviewUrl = "";
+    let selectedInterests = [];
+
+    try {
+      const { data, error } = await supabaseClient.auth.getUser();
+
+      if (error || !data.user) {
         window.location.href = "login.html";
         return;
       }
+    } catch (err) {
+      console.error(err);
+      window.location.href = "login.html";
+      return;
+    }
 
-      function renderChips() {
-        chipsWrap.innerHTML = "";
+    function setMessage(text, isError = false) {
+      message.textContent = text;
+      message.style.color = isError ? "#b91c1c" : "#111827";
+    }
 
-        selectedInterests.forEach((interest) => {
-          const chip = document.createElement("div");
-          chip.className = "chip";
-          chip.innerHTML = `
-            <span>${interest}</span>
-            <button type="button" class="chip-remove" data-interest="${interest}">&times;</button>
-          `;
-          chipsWrap.appendChild(chip);
-        });
+    function updateInterestNote() {
+      interestNote.textContent = "Selected interests: " + selectedInterests.length;
+    }
 
-        interestNote.textContent = "Selected interests: " + selectedInterests.length;
-
-        document.querySelectorAll(".chip-remove").forEach((btn) => {
-          btn.addEventListener("click", function () {
-            const interest = btn.dataset.interest;
-            selectedInterests = selectedInterests.filter((item) => item !== interest);
-
-            document.querySelectorAll(".interest-btn").forEach((presetBtn) => {
-              if (presetBtn.dataset.interest === interest) {
-                presetBtn.classList.remove("active");
-              }
-            });
-
-            renderChips();
-          });
-        });
-      }
-
-      function addInterest(value) {
-        const cleaned = value.trim();
-        if (!cleaned) return;
-
-        const exists = selectedInterests.some(
-          (item) => item.toLowerCase() === cleaned.toLowerCase()
-        );
-
-        if (exists) {
-          customInterestInput.value = "";
-          return;
-        }
-
-        selectedInterests.push(cleaned);
-
-        document.querySelectorAll(".interest-btn").forEach((presetBtn) => {
-          if (presetBtn.dataset.interest.toLowerCase() === cleaned.toLowerCase()) {
-            presetBtn.classList.add("active");
-          }
-        });
-
-        customInterestInput.value = "";
-        renderChips();
-      }
-
+    function syncInterestButtons() {
       interestButtons.forEach((button) => {
-        button.addEventListener("click", function () {
-          const interest = button.dataset.interest;
-          const exists = selectedInterests.includes(interest);
+        const isActive = selectedInterests.some(
+          (interest) => interest.toLowerCase() === button.dataset.interest.toLowerCase()
+        );
+        button.classList.toggle("active", isActive);
+      });
+    }
 
-          if (exists) {
-            selectedInterests = selectedInterests.filter((item) => item !== interest);
-            button.classList.remove("active");
-          } else {
-            selectedInterests.push(interest);
-            button.classList.add("active");
-          }
+    function renderChips() {
+      chipsWrap.innerHTML = "";
 
+      selectedInterests.forEach((interest) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.innerHTML = `
+          <span>${interest}</span>
+          <button type="button" class="chip-remove" data-interest="${interest}">&times;</button>
+        `;
+        chipsWrap.appendChild(chip);
+      });
+
+      updateInterestNote();
+
+      chipsWrap.querySelectorAll(".chip-remove").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const interest = btn.dataset.interest;
+          selectedInterests = selectedInterests.filter(
+            (item) => item.toLowerCase() !== interest.toLowerCase()
+          );
+          syncInterestButtons();
           renderChips();
         });
       });
+    }
 
-      addInterestBtn.addEventListener("click", function () {
-        addInterest(customInterestInput.value);
-      });
+    function addInterest(value) {
+      const cleaned = value.trim();
+      if (!cleaned) return;
 
-      customInterestInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          addInterest(customInterestInput.value);
-        }
-      });
+      const exists = selectedInterests.some(
+        (item) => item.toLowerCase() === cleaned.toLowerCase()
+      );
 
-      photoInput.addEventListener("change", function () {
-        const file = photoInput.files[0];
+      if (exists) {
+        customInterestInput.value = "";
+        return;
+      }
 
-        if (!file) return;
+      selectedInterests.push(cleaned);
+      customInterestInput.value = "";
+      syncInterestButtons();
+      renderChips();
+    }
 
-        if (!file.type.startsWith("image/")) {
-          message.textContent = "Please choose a valid image file.";
-          return;
-        }
+    interestButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        const interest = button.dataset.interest;
+        const exists = selectedInterests.some(
+          (item) => item.toLowerCase() === interest.toLowerCase()
+        );
 
-        const reader = new FileReader();
-        reader.onload = function () {
-          profilePhotoDataUrl = reader.result;
-          photoPreview.src = profilePhotoDataUrl;
-          photoPreview.style.display = "block";
-          photoPlaceholder.style.display = "none";
-        };
-        reader.readAsDataURL(file);
-      });
-
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const firstName = document.getElementById("firstName").value.trim();
-        const lastName = document.getElementById("lastName").value.trim();
-        const age = document.getElementById("age").value.trim();
-        const gender = document.getElementById("gender").value;
-        const location = document.getElementById("location").value.trim();
-        const budget = document.getElementById("budget").value.trim();
-        const acceptTerms = document.getElementById("acceptTerms").checked;
-
-        if (!profilePhotoDataUrl) {
-          message.textContent = "Please upload a profile photo.";
-          return;
+        if (exists) {
+          selectedInterests = selectedInterests.filter(
+            (item) => item.toLowerCase() !== interest.toLowerCase()
+          );
+        } else {
+          selectedInterests.push(interest);
         }
 
-        if (!firstName || !lastName || !age || !gender || !location || !budget) {
-          message.textContent = "Please complete all required fields.";
-          return;
-        }
-
-        if (selectedInterests.length < 3) {
-          message.textContent = "Please choose at least 3 interests.";
-          return;
-        }
-
-        if (!acceptTerms) {
-          message.textContent = "You must accept the terms.";
-          return;
-        }
-
-        message.textContent = "Saving profile...";
-
-        try {
-          const { data: userData, error: userError } = await supabaseClient.auth.getUser();
-
-          if (userError || !userData.user) {
-            message.textContent = "User session not found.";
-            return;
-          }
-
-          const existingMetadata = userData.user.user_metadata || {};
-
-          const { data, error } = await supabaseClient.auth.updateUser({
-            data: {
-              ...existingMetadata,
-              role: "family",
-              first_name: firstName,
-              last_name: lastName,
-              age: Number(age),
-              gender: gender,
-              location: location,
-              budget: Number(budget),
-              profile_photo: profilePhotoDataUrl,
-              interests: selectedInterests,
-              accepted_terms: true,
-              minimum_profile_complete: true
-            }
-          });
-
-          console.log("FAMILY PROFILE UPDATE DATA:", data);
-          console.log("FAMILY PROFILE UPDATE ERROR:", error);
-
-          if (error) {
-            message.textContent = error.message;
-            return;
-          }
-
-          message.textContent = "Profile completed successfully.";
-          window.location.href = "index.html";
-        } catch (err) {
-          console.error("FAMILY PROFILE ERROR:", err);
-          message.textContent = err.message || "Unexpected error.";
-        }
+        syncInterestButtons();
+        renderChips();
       });
     });
-  </script>
-</body>
-</html>
+
+    addInterestBtn.addEventListener("click", function () {
+      addInterest(customInterestInput.value);
+    });
+
+    customInterestInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addInterest(customInterestInput.value);
+      }
+    });
+
+    photoInput.addEventListener("change", function () {
+      const file = photoInput.files[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        setMessage("Please choose a valid image file.", true);
+        return;
+      }
+
+      selectedPhotoFile = file;
+
+      if (localPhotoPreviewUrl) {
+        URL.revokeObjectURL(localPhotoPreviewUrl);
+      }
+
+      localPhotoPreviewUrl = URL.createObjectURL(file);
+      photoPreview.src = localPhotoPreviewUrl;
+      photoPreview.style.display = "block";
+      photoPlaceholder.style.display = "none";
+      setMessage("");
+    });
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const firstName = firstNameInput.value.trim();
+      const lastName = lastNameInput.value.trim();
+      const age = ageInput.value.trim();
+      const gender = genderInput.value;
+      const location = locationInput.value.trim();
+      const budget = budgetInput.value.trim();
+      const acceptTerms = acceptTermsInput.checked;
+
+      if (!selectedPhotoFile) {
+        setMessage("Please upload a profile photo.", true);
+        return;
+      }
+
+      if (!firstName || !lastName || !age || !gender || !location || !budget) {
+        setMessage("Please complete all required fields.", true);
+        return;
+      }
+
+      if (selectedInterests.length < 3) {
+        setMessage("Please choose at least 3 interests.", true);
+        return;
+      }
+
+      if (!acceptTerms) {
+        setMessage("You must accept the terms.", true);
+        return;
+      }
+
+      setMessage("Uploading photo and saving profile...");
+
+      try {
+        const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+
+        if (userError || !userData.user) {
+          setMessage("User session not found.", true);
+          return;
+        }
+
+        const user = userData.user;
+        const bucketName = "profile-photos";
+        const fileExtension = selectedPhotoFile.name.split(".").pop() || "jpg";
+        const filePath = `families/${user.id}/${Date.now()}-profile.${fileExtension}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from(bucketName)
+          .upload(filePath, selectedPhotoFile, {
+            cacheControl: "3600",
+            upsert: true
+          });
+
+        if (uploadError) {
+          setMessage(uploadError.message, true);
+          return;
+        }
+
+        const { data: publicUrlData } = supabaseClient.storage
+          .from(bucketName)
+          .getPublicUrl(filePath);
+
+        const profilePhotoUrl = publicUrlData.publicUrl;
+        const existingMetadata = user.user_metadata || {};
+
+        const { error: updateError } = await supabaseClient.auth.updateUser({
+          data: {
+            ...existingMetadata,
+            role: "family",
+            first_name: firstName,
+            last_name: lastName,
+            age: Number(age),
+            gender: gender,
+            location: location,
+            budget: Number(budget),
+            profile_photo: profilePhotoUrl,
+            interests: selectedInterests,
+            accepted_terms: true,
+            minimum_profile_complete: true
+          }
+        });
+
+        if (updateError) {
+          setMessage(updateError.message, true);
+          return;
+        }
+
+        setMessage("Profile completed successfully.");
+        window.location.href = "index.html";
+      } catch (err) {
+        console.error("FAMILY PROFILE ERROR:", err);
+        setMessage(err.message || "Unexpected error.", true);
+      }
+    });
+
+    updateInterestNote();
+    syncInterestButtons();
+    renderChips();
+  });
+</script>
