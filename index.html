@@ -4,271 +4,357 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Home</title>
-  <link rel="stylesheet" href="styles.css" />
   <style>
+    :root {
+      --color-bg: #f4f7fb;
+      --color-surface: #ffffff;
+      --color-surface-soft: #eef4ff;
+      --color-text: #111827;
+      --color-text-muted: #4b5563;
+      --color-primary: #2563eb;
+      --color-primary-hover: #1d4ed8;
+      --color-border: #e5e7eb;
+
+      --radius-md: 8px;
+      --radius-lg: 16px;
+
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+
+      --text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.95rem);
+      --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --text-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
       margin: 0;
-      padding: 0;
+      font-family: Arial, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    a,
+    button {
+      transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-md);
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 24px;
-      background: white;
-      border-bottom: 1px solid #e5e7eb;
+      gap: var(--space-4);
+      padding: var(--space-5) var(--space-6);
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
     }
 
     .logo {
-      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: var(--text-lg);
       font-weight: 700;
-      color: #1d4ed8;
+      color: var(--color-primary-hover);
+    }
+
+    .logo:hover {
+      color: var(--color-primary);
     }
 
     .top-actions {
       display: flex;
-      gap: 12px;
       align-items: center;
+      gap: var(--space-3);
     }
 
-    .logout-btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: #dc2626;
-      color: white;
-      cursor: pointer;
-      font-size: 14px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
       font-weight: 600;
+      font-size: var(--text-sm);
     }
 
-    .logout-btn:hover {
-      background: #b91c1c;
+    .btn-secondary {
+      color: var(--color-primary);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
     }
 
     .page-wrap {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: var(--space-12) var(--space-5) 60px;
     }
 
-    .hero-card,
-    .status-card,
-    .feature-card {
-      background: white;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      margin-bottom: 20px;
+    .hero {
+      text-align: center;
+      padding: var(--space-8) 0 var(--space-6);
     }
 
-    h1, h2 {
-      margin-top: 0;
-      color: #111827;
+    .hero h1 {
+      margin: 0 0 var(--space-4);
+      font-size: var(--text-xl);
+      line-height: 1.15;
     }
 
-    p {
-      color: #4b5563;
-      line-height: 1.6;
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
     }
 
-    .email-line,
-    .role-line {
-      font-weight: 600;
-      color: #1f2937;
-      margin-top: 10px;
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      align-items: center;
+      margin-top: var(--space-8);
     }
 
-    .status-pill {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 10px;
+    .hero-actions .btn {
+      width: 100%;
+      max-width: 320px;
     }
 
-    .status-incomplete {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .status-complete {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .primary-btn,
-    .secondary-btn {
-      display: inline-block;
-      padding: 12px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      margin-top: 16px;
-      margin-right: 10px;
-      border: none;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .primary-btn {
-      background: #2563eb;
-      color: white;
-    }
-
-    .primary-btn:hover {
-      background: #1d4ed8;
-    }
-
-    .secondary-btn {
-      background: #e5e7eb;
-      color: #111827;
-    }
-
-    .secondary-btn:hover {
-      background: #d1d5db;
-    }
-
-    .feature-grid {
+    .cta-grid,
+    .info-section {
       display: grid;
+      gap: var(--space-5);
+    }
+
+    .cta-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-top: var(--space-10);
+    }
+
+    .info-section {
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
+      margin-top: var(--space-12);
     }
 
-    .feature-card h3 {
-      margin-top: 0;
-      margin-bottom: 8px;
-      color: #111827;
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
     }
 
-    .message {
-      margin-top: 16px;
-      font-size: 14px;
-      color: #111827;
+    .card h2,
+    .card h3 {
+      margin: 0 0 var(--space-3);
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    .card .card-link {
+      display: inline-block;
+      margin-top: var(--space-4);
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .section-heading {
+      margin: 0 0 var(--space-4);
+      font-size: var(--text-lg);
+      text-align: center;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--color-text-muted);
+    }
+
+    .how-it-works {
+      margin-top: var(--space-12);
+    }
+
+    .trust-strip {
+      margin-top: var(--space-12);
+      padding: var(--space-6);
+      background: var(--color-surface-soft);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    .trust-strip p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer {
+      margin-top: var(--space-12);
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    @media (min-width: 768px) {
+      .topbar {
+        padding: var(--space-6) var(--space-8);
+      }
+
+      .page-wrap {
+        padding: 56px var(--space-8) 72px;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .hero-actions .btn {
+        width: auto;
+        min-width: 220px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .topbar {
+        padding: var(--space-6) var(--space-10);
+      }
+
+      .page-wrap {
+        padding: 72px var(--space-10) 88px;
+      }
+
+      .hero {
+        padding-top: var(--space-10);
+      }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">Care2Match</div>
+    <a href="index.html" class="logo" aria-label="Care2Match home">Care2Match</a>
+
     <div class="top-actions">
-      <button id="logoutBtn" class="logout-btn" type="button">Log out</button>
+      <a href="login.html" class="btn btn-secondary">Log in</a>
+      <a href="signup.html" class="btn btn-primary">Sign up</a>
     </div>
   </header>
 
   <main class="page-wrap">
-    <section class="hero-card">
-      <h1>Welcome to Care2Match</h1>
+    <section class="hero">
+      <h1>Find the right care, or find the right family.</h1>
       <p>
-        You are now logged in. This is your temporary home page while the rest of the app is still being built.
+        Care2Match helps families connect with caregivers through a simple, trusted experience designed for phones, tablets, and desktop browsers.
       </p>
-      <p id="userEmail" class="email-line">Checking account...</p>
-      <p id="userRole" class="role-line"></p>
-      <div id="profileStatus"></div>
-      <div id="homeActions"></div>
-      <div id="message" class="message"></div>
+
+      <div class="hero-actions">
+        <a href="signup-family.html" class="btn btn-primary">I am seeking care</a>
+        <a href="signup-caregiver.html" class="btn btn-secondary">I am providing care</a>
+      </div>
     </section>
 
-    <section class="status-card">
-      <h2>What happens next</h2>
+    <section class="cta-grid" aria-label="Primary paths">
+      <article class="card">
+        <h2>For families</h2>
+        <p>
+          Create an account, verify your email, and begin your search for a caregiver who matches your needs.
+        </p>
+        <a href="signup-family.html" class="card-link">Sign up as a family</a>
+      </article>
+
+      <article class="card">
+        <h2>For caregivers</h2>
+        <p>
+          Create your profile, verify your email, and prepare to showcase your experience and availability.
+        </p>
+        <a href="signup-caregiver.html" class="card-link">Sign up as a caregiver</a>
+      </article>
+    </section>
+
+    <section class="how-it-works" aria-labelledby="how-it-works-heading">
+      <h2 id="how-it-works-heading" class="section-heading">How it works</h2>
+      <p class="section-intro">
+        The process is designed to stay simple from signup through account access.
+      </p>
+
+      <div class="info-section">
+        <article class="card">
+          <h3>Create your account</h3>
+          <p>
+            Choose your role and complete signup with your name, email address, and password.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Verify your email</h3>
+          <p>
+            We send a verification link after signup so only confirmed users can continue to log in.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Continue your journey</h3>
+          <p>
+            Families can move toward finding care, and caregivers can continue toward profile setup and onboarding.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Trust message">
       <p>
-        Before users can use the app, they must complete the minimum required profile details. If your profile is incomplete, you will be guided to the profile completion page first.
+        Built for a clear, responsive experience with consistent navigation, accessible interactions, and mobile-first layouts.
       </p>
     </section>
 
-    <section class="feature-grid">
-      <div class="feature-card">
-        <h3>Profile setup</h3>
-        <p>Finish your required details so your account can be unlocked for app use.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Matching tools</h3>
-        <p>Later, this area can connect users to caregiving matches based on needs and interests.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Messages and scheduling</h3>
-        <p>As you build the app, this page can become the dashboard for messages, jobs, and bookings.</p>
-      </div>
-    </section>
+    <footer class="footer">
+      <p>Care2Match</p>
+    </footer>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
-    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
-    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
-  </script>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", async function () {
-      const userEmail = document.getElementById("userEmail");
-      const userRole = document.getElementById("userRole");
-      const profileStatus = document.getElementById("profileStatus");
-      const homeActions = document.getElementById("homeActions");
-      const logoutBtn = document.getElementById("logoutBtn");
-      const message = document.getElementById("message");
-
-      try {
-        const { data, error } = await supabaseClient.auth.getUser();
-
-        console.log("INDEX USER DATA:", data);
-        console.log("INDEX USER ERROR:", error);
-
-        if (error || !data.user) {
-          window.location.href = "login.html";
-          return;
-        }
-
-        const user = data.user;
-        const metadata = user.user_metadata || {};
-        const role = metadata.role || "unknown";
-
-        const minimumProfileComplete = metadata.minimum_profile_complete === true;
-
-        userEmail.textContent = "Logged in as: " + (user.email || "No email found");
-        userRole.textContent = "Role: " + role;
-
-        if (!minimumProfileComplete) {
-          profileStatus.innerHTML = `
-            <span class="status-pill status-incomplete">Profile incomplete</span>
-          `;
-
-          homeActions.innerHTML = `
-            <p>Your minimum profile requirements still need to be completed before you can use the app.</p>
-            <a class="primary-btn" href="complete-profile.html">Complete profile</a>
-          `;
-        } else {
-          profileStatus.innerHTML = `
-            <span class="status-pill status-complete">Profile complete</span>
-          `;
-
-          homeActions.innerHTML = `
-            <p>Your minimum profile is complete. You can now move into the app experience as you continue building it.</p>
-            <a class="primary-btn" href="#">Open dashboard</a>
-            <a class="secondary-btn" href="complete-profile.html">Edit profile</a>
-          `;
-        }
-
-        logoutBtn.addEventListener("click", async function () {
-          const { error } = await supabaseClient.auth.signOut({ scope: "local" });
-
-          if (error) {
-            message.textContent = error.message;
-            return;
-          }
-
-          window.location.href = "login.html";
-        });
-      } catch (err) {
-        console.error("INDEX PAGE ERROR:", err);
-        message.textContent = err.message || "Something went wrong.";
-      }
-    });
-  </script>
 </body>
 </html>

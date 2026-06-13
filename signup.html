@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Choose account type</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-hover);
+    }
+
+    .top-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-link:hover {
+      text-decoration: underline;
+    }
+
+    .top-link:focus-visible,
+    .choice-link:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 38px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .choice-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .choice-card h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .choice-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .choice-link {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .choice-link:hover {
+      background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Care2Match</div>
+    <a href="index.html" class="top-link">Back to home</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <h1>Choose your account type</h1>
+      <p>
+        Select the option that best matches how you want to use Care2Match.
+      </p>
+    </section>
+
+    <section class="choice-grid">
+      <article class="choice-card">
+        <h2>Join as a family</h2>
+        <p>
+          Create a family account to find care that fits your needs, schedule, and preferences.
+        </p>
+        <a href="signup-family.html" class="choice-link">Continue as a family</a>
+      </article>
+
+      <article class="choice-card">
+        <h2>Join as a caregiver</h2>
+        <p>
+          Create a caregiver account to share your experience and connect with families.
+        </p>
+        <a href="signup-caregiver.html" class="choice-link">Continue as a caregiver</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

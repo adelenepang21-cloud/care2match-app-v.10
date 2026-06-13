@@ -3,16 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Care2Match | Family Sign Up</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Care2Match | Sign up as a family</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --label: #374151;
+      --border: #d1d5db;
+      --border-soft: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --focus: rgba(37, 99, 235, 0.12);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --text-sm: 14px;
+      --text-base: 16px;
+      --text-lg: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-hover);
+    }
+
+    .back-link,
+    .small-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover,
+    .small-link:hover {
+      text-decoration: underline;
+    }
+
+    .back-link:focus-visible,
+    .small-link:focus-visible,
+    .primary-btn:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .auth-page {
+      padding: 48px 20px;
+    }
+
+    .auth-card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: var(--text-lg);
+      text-align: center;
+      color: var(--text);
+    }
+
+    .auth-subtext {
+      margin: 0 0 24px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--label);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: var(--text-base);
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: var(--text-base);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .message {
+      min-height: 20px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--text);
+    }
+
+    .auth-links {
+      margin-top: 18px;
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+
+    .switch-text {
+      margin: 10px 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 16px 20px;
+      }
+
+      .auth-page {
+        padding: 32px 16px;
+      }
+
+      .auth-card {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">Care2Match</div>
-    <div class="top-actions">
-      <a href="index.html" class="back-link">Back</a>
-    </div>
-  </header>
+  <a href="index.html" class="logo">Care2Match</a>
+  <div class="top-actions">
+    <a href="login.html" class="login-btn">Log in</a>
+  </div>
+</header>
 
   <main class="auth-page">
     <section class="auth-card">
@@ -21,21 +192,23 @@
         Create your account to start finding the right care.
       </p>
 
-      <form class="auth-form" id="familySignupForm">
+      <form id="familySignupForm">
         <label for="family-first-name">First name</label>
-        <input type="text" id="family-first-name" name="firstName" placeholder="Enter your first name" required />
+        <input type="text" id="family-first-name" name="firstName" required />
 
         <label for="family-last-name">Last name</label>
-        <input type="text" id="family-last-name" name="lastName" placeholder="Enter your last name" required />
+        <input type="text" id="family-last-name" name="lastName" required />
 
         <label for="family-email">Email address</label>
-        <input type="email" id="family-email" name="email" placeholder="Enter your email" required />
+        <input type="email" id="family-email" name="email" required />
 
         <label for="family-password">Password</label>
-        <input type="password" id="family-password" name="password" placeholder="Create a password" required />
+        <input type="password" id="family-password" name="password" required />
 
-        <button type="submit" class="primary-btn auth-submit">Create family account</button>
+        <button type="submit" class="primary-btn">Create family account</button>
       </form>
+
+      <div id="familySignupMessage" class="message"></div>
 
       <div class="auth-links">
         <p class="switch-text">
@@ -43,19 +216,61 @@
           <a href="login.html" class="small-link">Log in</a>
         </p>
         <p class="switch-text">
-          Want to provide care instead?
+          Providing care instead?
           <a href="signup-caregiver.html" class="small-link">Sign up as a caregiver</a>
         </p>
       </div>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const familySignupForm = document.getElementById("familySignupForm");
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
-    familySignupForm.addEventListener("submit", function (event) {
+    const familySignupForm = document.getElementById("familySignupForm");
+    const familySignupMessage = document.getElementById("familySignupMessage");
+
+    familySignupForm.addEventListener("submit", async function (event) {
       event.preventDefault();
-      window.location.href = "verify-email.html";
+
+      const firstName = document.getElementById("family-first-name").value.trim();
+      const lastName = document.getElementById("family-last-name").value.trim();
+      const email = document.getElementById("family-email").value.trim();
+      const password = document.getElementById("family-password").value;
+
+      familySignupMessage.textContent = "Creating account...";
+
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: "http://127.0.0.1:5500/verify-email.html",
+            data: {
+              first_name: firstName,
+              last_name: lastName,
+              role: "family"
+            }
+          }
+        });
+
+        if (error) {
+          familySignupMessage.textContent = error.message;
+          return;
+        }
+
+        if (!data || !data.user) {
+          familySignupMessage.textContent = "No user was returned from signup.";
+          return;
+        }
+
+        familySignupMessage.textContent = "Account created. Please verify your email before logging in.";
+        window.location.href = "verify-email.html?email=" + encodeURIComponent(email);
+      } catch (err) {
+        familySignupMessage.textContent = err.message || "Unexpected error during signup.";
+      }
     });
   </script>
 </body>

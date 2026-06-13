@@ -5,211 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Caregiver Onboarding</title>
   <link rel="stylesheet" href="styles.css" />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css"
-  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      margin: 0;
-      padding: 0;
-      color: #111827;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 24px;
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1d4ed8;
-    }
-
-    .back-link {
-      color: #2563eb;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .page-wrap {
-      max-width: 1100px;
-      margin: 28px auto;
-      padding: 0 20px 40px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .card,
-    .preview-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    }
-
-    h1, h2, h3 {
-      margin-top: 0;
-      color: #111827;
-    }
-
     .subtext {
       color: #4b5563;
       line-height: 1.6;
       margin-bottom: 24px;
-    }
-
-    .section-block {
-      margin-bottom: 26px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid #eef2f7;
-    }
-
-    .section-block:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .required {
-      color: #dc2626;
-      font-weight: 700;
-    }
-
-    .required-note {
-      margin-top: -6px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      color: #b45309;
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-
-    .photo-upload-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .photo-circle {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      border: 2px dashed #93c5fd;
-      background: #eff6ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-      color: #1d4ed8;
-      text-align: center;
-      font-weight: 700;
-      padding: 14px;
-    }
-
-    .photo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .photo-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .small-btn,
-    .secondary-btn,
-    .submit-btn {
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .small-btn {
-      padding: 10px 14px;
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .secondary-btn {
-      padding: 11px 16px;
-      background: #e5e7eb;
-      color: #111827;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      background: #2563eb;
-      color: white;
-      font-size: 16px;
-      margin-top: 8px;
-    }
-
-    .submit-btn:hover {
-      background: #1d4ed8;
-    }
-
-    .hidden-input {
-      display: none;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #374151;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 16px;
-      box-sizing: border-box;
-      background: #fff;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
     }
 
     .help-text {
@@ -223,61 +24,6 @@
       font-weight: 700;
       color: #1d4ed8;
       margin-top: 6px;
-    }
-
-    .chip-grid,
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .chip-btn {
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #1f2937;
-      border-radius: 999px;
-      padding: 10px 14px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .chip-btn.active {
-      background: #2563eb;
-      color: #fff;
-      border-color: #2563eb;
-    }
-
-    .custom-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .custom-row input {
-      flex: 1;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #dbeafe;
-      color: #1e3a8a;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .chip-remove {
-      background: transparent;
-      border: none;
-      color: #1e3a8a;
-      cursor: pointer;
-      font-size: 16px;
-      padding: 0;
-      line-height: 1;
     }
 
     .status-card {
@@ -389,6 +135,7 @@
 
     .toggle-row input {
       width: auto;
+      min-height: auto;
     }
 
     .ratings-box {
@@ -400,46 +147,10 @@
       line-height: 1.6;
     }
 
-    .message {
-      margin-top: 14px;
-      font-size: 14px;
-      min-height: 20px;
-      color: #111827;
-    }
-
     .error-text {
       color: #b91c1c;
       font-size: 13px;
       margin-top: 8px;
-    }
-
-    .preview-header {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .preview-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: #dbeafe;
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #1d4ed8;
-      font-weight: 700;
-      text-align: center;
-      padding: 8px;
-    }
-
-    .preview-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .preview-name {
@@ -491,10 +202,6 @@
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
     }
 
-    .cropper-panel h3 {
-      margin-bottom: 8px;
-    }
-
     .cropper-stage {
       width: 100%;
       max-height: 60vh;
@@ -524,30 +231,24 @@
       flex-wrap: wrap;
     }
 
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+    .inline-actions-left {
+      margin-top: 12px;
+      justify-content: flex-start;
     }
 
     @media (max-width: 640px) {
-      .grid-2,
-      .availability-time-grid,
-      .custom-row {
+      .availability-time-grid {
         grid-template-columns: 1fr;
-        display: grid;
-      }
-
-      .preview-header {
-        align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">Care2Match</div>
-    <a href="complete-profile.html" class="back-link">Back</a>
+    <a href="index.html" class="logo">Care2Match</a>
+    <div class="top-actions">
+      <a href="login.html" class="login-btn">Log in</a>
+    </div>
   </header>
 
   <main class="page-wrap">
@@ -557,6 +258,7 @@
         <p class="subtext">
           Build your full profile here. Fields marked with <span class="required">*</span> are required to complete your minimum profile and unlock the app.
         </p>
+
         <div class="required-note">
           <strong>Minimum profile requirement:</strong> every field with <span class="required">*</span> must be completed before your profile can be saved as complete.
         </div>
@@ -569,6 +271,7 @@
                 <span id="photoPlaceholder">Add profile photo</span>
                 <img id="photoPreview" alt="Profile preview" style="display:none;" />
               </label>
+
               <input
                 type="file"
                 id="profilePhotoInput"
@@ -576,23 +279,27 @@
                 accept="image/*"
                 capture="user"
               />
+
               <div class="photo-actions">
                 <button type="button" class="small-btn" id="changePhotoBtn">Choose or take photo</button>
                 <button type="button" class="secondary-btn" id="removePhotoBtn">Remove</button>
               </div>
+
               <div class="help-text">
-                Upload from photos or files, or take one with your camera. You can move and crop it before saving. [web:1217][web:1166]
+                Upload from photos or files, or take one with your camera. You can move and crop it before saving.
               </div>
             </div>
           </div>
 
           <div class="section-block">
             <h2>Basic information</h2>
+
             <div class="grid-2">
               <div class="field">
                 <label for="firstName">First name <span class="required">*</span></label>
                 <input type="text" id="firstName" required />
               </div>
+
               <div class="field">
                 <label for="lastName">Last name <span class="required">*</span></label>
                 <input type="text" id="lastName" required />
@@ -604,6 +311,7 @@
                 <label for="age">Age <span class="required">*</span></label>
                 <input type="number" id="age" min="18" max="120" required />
               </div>
+
               <div class="field">
                 <label for="gender">Gender <span class="required">*</span></label>
                 <select id="gender" required>
@@ -643,10 +351,12 @@
                 <button type="button" class="chip-btn" data-type="Homework Support">Homework Support</button>
                 <button type="button" class="chip-btn" data-type="Ride Support">Ride Support</button>
               </div>
+
               <div class="custom-row">
                 <input type="text" id="customCareTypeInput" placeholder="Add another care type" />
                 <button type="button" class="secondary-btn" id="addCareTypeBtn">Add</button>
               </div>
+
               <div class="chips-wrap" id="careTypeChips"></div>
             </div>
 
@@ -660,6 +370,7 @@
 
           <div class="section-block">
             <h2>Interests <span class="required">*</span></h2>
+
             <div class="chip-grid" id="interestButtons">
               <button type="button" class="chip-btn" data-interest="Arts and Crafts">Arts and Crafts</button>
               <button type="button" class="chip-btn" data-interest="Outdoor Activities">Outdoor Activities</button>
@@ -687,20 +398,20 @@
               Qualifications can be listed on your profile and used for matching. Only admin-approved qualifications show a verified checkmark.
             </p>
 
-           <div class="chip-grid" id="qualificationButtons">
-  <button type="button" class="chip-btn" data-qualification="Driver's License">Driver's License</button>
-  <button type="button" class="chip-btn" data-qualification="Vulnerable Sector Check">Vulnerable Sector Check</button>
-  <button type="button" class="chip-btn" data-qualification="Criminal Record Check">Criminal Record Check</button>
-  <button type="button" class="chip-btn" data-qualification="First Aid">First Aid</button>
-  <button type="button" class="chip-btn" data-qualification="CPR">CPR</button>
-  <button type="button" class="chip-btn" data-qualification="Education">Education</button>
-  <button type="button" class="chip-btn" data-qualification="Social Service Worker">Social Service Worker</button>
-  <button type="button" class="chip-btn" data-qualification="Developmental Service Worker">Developmental Service Worker</button>
-  <button type="button" class="chip-btn" data-qualification="Child and Youth Worker">Child and Youth Worker</button>
-  <button type="button" class="chip-btn" data-qualification="Applied Behaviour Analysis">Applied Behaviour Analysis</button>
-  <button type="button" class="chip-btn" data-qualification="Nonviolent Crisis Intervention">Nonviolent Crisis Intervention</button>
-  <button type="button" class="chip-btn" data-qualification="Applied Suicide Intervention Skills Training">Applied Suicide Intervention Skills Training</button>
-</div>
+            <div class="chip-grid" id="qualificationButtons">
+              <button type="button" class="chip-btn" data-qualification="Driver's License">Driver's License</button>
+              <button type="button" class="chip-btn" data-qualification="Vulnerable Sector Check">Vulnerable Sector Check</button>
+              <button type="button" class="chip-btn" data-qualification="Criminal Record Check">Criminal Record Check</button>
+              <button type="button" class="chip-btn" data-qualification="First Aid">First Aid</button>
+              <button type="button" class="chip-btn" data-qualification="CPR">CPR</button>
+              <button type="button" class="chip-btn" data-qualification="Education">Education</button>
+              <button type="button" class="chip-btn" data-qualification="Social Service Worker">Social Service Worker</button>
+              <button type="button" class="chip-btn" data-qualification="Developmental Service Worker">Developmental Service Worker</button>
+              <button type="button" class="chip-btn" data-qualification="Child and Youth Worker">Child and Youth Worker</button>
+              <button type="button" class="chip-btn" data-qualification="Applied Behaviour Analysis">Applied Behaviour Analysis</button>
+              <button type="button" class="chip-btn" data-qualification="Nonviolent Crisis Intervention">Nonviolent Crisis Intervention</button>
+              <button type="button" class="chip-btn" data-qualification="Applied Suicide Intervention Skills Training">Applied Suicide Intervention Skills Training</button>
+            </div>
 
             <div class="custom-row">
               <input type="text" id="customQualificationInput" placeholder="Add another qualification or certification" />
@@ -708,25 +419,27 @@
             </div>
 
             <div class="qualification-list" id="qualificationList"></div>
+
             <div class="help-text">
-              Status flow: listed → submitted → verified. Only admins can approve verification in your real trust flow. [cite:1061][cite:1147]
+              Status flow: listed → submitted → verified. Only admins should approve verification in the real trust flow.
             </div>
           </div>
 
           <div class="section-block">
             <h2>ID Verification</h2>
+
             <div class="status-card">
               <div class="status-row">
                 <div>
                   <strong>Stripe Identity Status</strong>
                   <div class="help-text">
-                    Real verification should come from Stripe Identity session outcomes such as requires_input, processing, and verified. [web:1211][web:1201]
+                    Real verification should come from your Stripe Identity session result.
                   </div>
                 </div>
                 <span class="pill" id="identityStatusPill">Not started</span>
               </div>
 
-              <div class="photo-actions" style="margin-top:12px; justify-content:flex-start;">
+              <div class="photo-actions inline-actions-left">
                 <button type="button" class="small-btn" id="startIdentityBtn">Start demo verification</button>
                 <button type="button" class="secondary-btn" id="markIdentityPendingBtn">Mark pending</button>
                 <button type="button" class="secondary-btn" id="resetIdentityBtn">Reset</button>
@@ -745,7 +458,7 @@
           <div class="section-block">
             <h2>Ratings and Reviews</h2>
             <div class="ratings-box">
-              Ratings and Reviews will appear here once families leave feedback on completed care matches. For now, your public preview will show this section as empty until real review data exists.
+              Ratings and reviews will appear here once families leave feedback on completed bookings.
             </div>
           </div>
 
@@ -754,6 +467,7 @@
               <input type="checkbox" id="acceptTerms" />
               <label for="acceptTerms" style="margin:0;">I accept the terms and requirements <span class="required">*</span></label>
             </div>
+
             <button type="submit" class="submit-btn">Save caregiver profile</button>
             <div id="message" class="message"></div>
           </div>
@@ -765,9 +479,7 @@
         <p class="subtext">This is how your profile will appear to clients.</p>
 
         <div class="preview-header">
-          <div class="preview-avatar" id="previewAvatar">
-            No photo
-          </div>
+          <div class="preview-avatar" id="previewAvatar">No photo</div>
           <div>
             <p class="preview-name" id="previewName">Your Name</p>
             <p class="preview-sub" id="previewLocation">Location will appear here</p>
@@ -816,18 +528,19 @@
   <div class="cropper-modal" id="cropperModal">
     <div class="cropper-panel">
       <h3>Adjust your profile photo</h3>
-      <p class="help-text">
-        Move and crop your image before saving it to your profile.
-      </p>
+      <p class="help-text">Move and crop your image before saving it to your profile.</p>
+
       <div class="cropper-stage">
         <img id="cropperImage" alt="Cropper preview" />
       </div>
+
       <div class="cropper-actions">
         <div class="cropper-left">
           <button type="button" class="secondary-btn" id="zoomInBtn">Zoom in</button>
           <button type="button" class="secondary-btn" id="zoomOutBtn">Zoom out</button>
           <button type="button" class="secondary-btn" id="rotateBtn">Rotate</button>
         </div>
+
         <div class="cropper-right">
           <button type="button" class="secondary-btn" id="cancelCropBtn">Cancel</button>
           <button type="button" class="small-btn" id="saveCropBtn">Use this photo</button>
@@ -841,800 +554,612 @@
 
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
-    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseKey = "YOUR_SUPABASE_ANON_KEY";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
   </script>
 
   <script>
-  document.addEventListener("DOMContentLoaded", async function () {
-    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
-    const form = document.getElementById("caregiverProfileForm");
-    const message = document.getElementById("message");
-
-    const profilePhotoInput = document.getElementById("profilePhotoInput");
-    const changePhotoBtn = document.getElementById("changePhotoBtn");
-    const removePhotoBtn = document.getElementById("removePhotoBtn");
-    const photoPreview = document.getElementById("photoPreview");
-    const photoPlaceholder = document.getElementById("photoPlaceholder");
-    const previewAvatar = document.getElementById("previewAvatar");
-
-    const cropperModal = document.getElementById("cropperModal");
-    const cropperImage = document.getElementById("cropperImage");
-    const zoomInBtn = document.getElementById("zoomInBtn");
-    const zoomOutBtn = document.getElementById("zoomOutBtn");
-    const rotateBtn = document.getElementById("rotateBtn");
-    const cancelCropBtn = document.getElementById("cancelCropBtn");
-    const saveCropBtn = document.getElementById("saveCropBtn");
-
-    const firstName = document.getElementById("firstName");
-    const lastName = document.getElementById("lastName");
-    const age = document.getElementById("age");
-    const gender = document.getElementById("gender");
-    const locationInput = document.getElementById("location");
-    const bio = document.getElementById("bio");
-    const hourlyRate = document.getElementById("hourlyRate");
-    const hourlyRateValue = document.getElementById("hourlyRateValue");
-    const acceptTerms = document.getElementById("acceptTerms");
-
-    const careTypeButtons = document.querySelectorAll("#careTypeButtons .chip-btn");
-    const customCareTypeInput = document.getElementById("customCareTypeInput");
-    const addCareTypeBtn = document.getElementById("addCareTypeBtn");
-    const careTypeChips = document.getElementById("careTypeChips");
-
-    const interestButtons = document.querySelectorAll("#interestButtons .chip-btn");
-    const customInterestInput = document.getElementById("customInterestInput");
-    const addInterestBtn = document.getElementById("addInterestBtn");
-    const interestChips = document.getElementById("interestChips");
-    const interestCountText = document.getElementById("interestCountText");
-
-    const qualificationButtons = document.querySelectorAll("#qualificationButtons .chip-btn");
-    const customQualificationInput = document.getElementById("customQualificationInput");
-    const addQualificationBtn = document.getElementById("addQualificationBtn");
-    const qualificationList = document.getElementById("qualificationList");
-
-    const identityStatusPill = document.getElementById("identityStatusPill");
-    const previewIdentityPill = document.getElementById("previewIdentityPill");
-    const startIdentityBtn = document.getElementById("startIdentityBtn");
-    const markIdentityPendingBtn = document.getElementById("markIdentityPendingBtn");
-    const resetIdentityBtn = document.getElementById("resetIdentityBtn");
-
-    const availabilityWrap = document.getElementById("availabilityWrap");
-
-    const previewName = document.getElementById("previewName");
-    const previewLocation = document.getElementById("previewLocation");
-    const previewRate = document.getElementById("previewRate");
-    const previewBio = document.getElementById("previewBio");
-    const previewCareTypes = document.getElementById("previewCareTypes");
-    const previewInterests = document.getElementById("previewInterests");
-    const previewQualifications = document.getElementById("previewQualifications");
-    const previewAvailability = document.getElementById("previewAvailability");
-
-    let cropper = null;
-    let selectedPhotoFile = null;
-    let croppedPhotoBlob = null;
-    let localPreviewUrl = "";
-    let identityStatus = "not_started";
-
-    let selectedCareTypes = [];
-    let selectedInterests = [];
-    let qualifications = [];
-
-    const availability = DAYS.map((day) => ({
-      day,
-      enabled: false,
-      start: "09:00",
-      end: "17:00"
-    }));
-
-    try {
-      const { data, error } = await supabaseClient.auth.getUser();
-
-      if (error || !data.user) {
-        window.location.href = "login.html";
-        return;
-      }
-    } catch (err) {
-      console.error(err);
-      window.location.href = "login.html";
-      return;
-    }
-
-    function setMessage(text, isError = false) {
-      message.textContent = text;
-      message.style.color = isError ? "#b91c1c" : "#111827";
-    }
-
-    function updateHourlyRateLabel() {
-      hourlyRateValue.textContent = "$" + hourlyRate.value + "/hour";
-      previewRate.textContent = "$" + hourlyRate.value + "/hour";
-    }
-
-    function renderChipList(items, target) {
-      target.innerHTML = "";
-
-      if (!items.length) {
-        target.innerHTML = '<span class="empty-state">Nothing added yet.</span>';
-        return;
-      }
-
-      items.forEach((item) => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
-        chip.textContent = item;
-        target.appendChild(chip);
-      });
-    }
-
-    function addUniqueValue(list, value) {
-      const cleaned = value.trim();
-      if (!cleaned) return list;
-
-      const exists = list.some((item) => item.toLowerCase() === cleaned.toLowerCase());
-      if (exists) return list;
-
-      return [...list, cleaned];
-    }
-
-    function removeValueCaseInsensitive(list, value) {
-      return list.filter((item) => item.toLowerCase() !== value.toLowerCase());
-    }
-
-    function syncActiveButtons(buttons, values, dataAttr) {
-      buttons.forEach((btn) => {
-        const val = btn.getAttribute(dataAttr);
-        const active = values.some((item) => item.toLowerCase() === val.toLowerCase());
-        btn.classList.toggle("active", active);
-      });
-    }
-
-    function renderEditableChips(values, container, onRemove) {
-      container.innerHTML = "";
-
-      values.forEach((value) => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
-        chip.innerHTML = `
-          <span>${value}</span>
-          <button type="button" class="chip-remove" data-value="${value}">&times;</button>
-        `;
-        container.appendChild(chip);
-      });
-
-      container.querySelectorAll(".chip-remove").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          onRemove(btn.dataset.value);
-        });
-      });
-    }
-
-    function renderQualifications() {
-      qualificationList.innerHTML = "";
-
-      if (!qualifications.length) {
-        qualificationList.innerHTML = '<div class="empty-state">No qualifications added yet.</div>';
-        previewQualifications.innerHTML = '<div class="empty-state">No qualifications added yet.</div>';
-        return;
-      }
-
-      previewQualifications.innerHTML = "";
-
-      qualifications.forEach((qualification, index) => {
-        const item = document.createElement("div");
-        item.className = "qualification-item";
-
-        const statusLabel =
-          qualification.status === "verified"
-            ? "Verified"
-            : qualification.status === "submitted"
-            ? "Submitted for admin review"
-            : "Listed only";
-
-        const statusClass =
-          qualification.status === "verified"
-            ? "pill verified"
-            : qualification.status === "submitted"
-            ? "pill pending"
-            : "pill";
-
-        item.innerHTML = `
-          <div class="qualification-top">
-            <strong>${qualification.name}</strong>
-            <span class="${statusClass}">${statusLabel}</span>
-          </div>
-
-          <div class="field">
-            <label for="qualification-file-${index}">Upload proof</label>
-            <input
-              type="file"
-              id="qualification-file-${index}"
-              class="qualification-file-input"
-              data-index="${index}"
-              accept=".pdf,.jpg,.jpeg,.png,image/*"
-            />
-            <div class="help-text">Accepted files: PDF, JPG, JPEG, PNG.</div>
-            <div class="help-text">
-              ${qualification.file_name ? `Selected file: ${qualification.file_name}` : "No file selected yet."}
-            </div>
-            ${
-              qualification.file_url
-                ? `<div class="help-text"><a href="${qualification.file_url}" target="_blank" rel="noopener noreferrer">View uploaded file</a></div>`
-                : ""
-            }
-          </div>
-
-          <div class="qualification-actions">
-            <button type="button" class="small-btn submit-qualification-btn" data-name="${qualification.name}">
-              Submit to admin
-            </button>
-            <button type="button" class="secondary-btn remove-qualification-btn" data-name="${qualification.name}">
-              Remove
-            </button>
-          </div>
-
-          <div class="qualification-meta">
-            ${
-              qualification.status === "verified"
-                ? '<span class="verified-check">Verified checkmark visible on profile.</span>'
-                : qualification.status === "submitted"
-                ? "Submitted with proof document and waiting for admin review."
-                : "Listed qualifications can appear on the profile, but only admin-approved ones should show a verified checkmark."
-            }
-          </div>
-        `;
-        qualificationList.appendChild(item);
-
-        const previewRow = document.createElement("div");
-        previewRow.style.marginBottom = "8px";
-        previewRow.innerHTML = `
-          <div class="chip" style="margin-bottom:6px;">
-            <span>${qualification.name}</span>
-          </div>
-          <div class="help-text">
-            ${
-              qualification.status === "verified"
-                ? '<span class="verified-check">Verified ✓</span>'
-                : qualification.status === "submitted"
-                ? "Pending admin review"
-                : "Listed on profile"
-            }
-          </div>
-        `;
-        previewQualifications.appendChild(previewRow);
-      });
-
-      document.querySelectorAll(".qualification-file-input").forEach((input) => {
-        input.addEventListener("change", function () {
-          const index = Number(input.dataset.index);
-          const file = input.files[0];
-
-          if (!file) return;
-
-          qualifications[index] = {
-            ...qualifications[index],
-            file,
-            file_name: file.name
-          };
-
-          renderQualifications();
-        });
-      });
-
-      document.querySelectorAll(".submit-qualification-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          qualifications = qualifications.map((qualification) => {
-            if (qualification.name !== btn.dataset.name) return qualification;
-
-            if (!qualification.file && !qualification.file_path) {
-              setMessage(`Please upload proof for ${qualification.name} before submitting it.`, true);
-              return qualification;
-            }
-
-            return {
-              ...qualification,
-              status: qualification.status === "verified" ? "verified" : "submitted"
-            };
-          });
-
-          renderQualifications();
-        });
-      });
-
-      document.querySelectorAll(".remove-qualification-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          qualifications = qualifications.filter((qualification) => qualification.name !== btn.dataset.name);
-          syncActiveButtons(
-            qualificationButtons,
-            qualifications.map((q) => q.name),
-            "data-qualification"
-          );
-          renderQualifications();
-          renderPreview();
-        });
-      });
-    }
-
-    function addQualification(name) {
-      const cleaned = name.trim();
-      if (!cleaned) return;
-
-      const exists = qualifications.some(
-        (qualification) => qualification.name.toLowerCase() === cleaned.toLowerCase()
-      );
-
-      if (exists) {
-        customQualificationInput.value = "";
-        return;
-      }
-
-      qualifications = [
-        ...qualifications,
-        {
-          name: cleaned,
-          status: "listed",
-          file: null,
-          file_name: "",
-          file_path: "",
-          file_url: ""
-        }
-      ];
-
-      syncActiveButtons(
-        qualificationButtons,
-        qualifications.map((q) => q.name),
-        "data-qualification"
-      );
-      customQualificationInput.value = "";
-      renderQualifications();
-    }
-
-    function setIdentityStatus(status) {
-      identityStatus = status;
-
-      let text = "Not started";
-      let className = "pill";
-
-      if (status === "pending") {
-        text = "Pending Stripe verification";
-        className = "pill pending";
-      }
-
-      if (status === "verified") {
-        text = "ID verified";
-        className = "pill verified";
-      }
-
-      identityStatusPill.className = className;
-      previewIdentityPill.className = className;
-      identityStatusPill.textContent = text;
-      previewIdentityPill.textContent = text;
-    }
-
-    function renderAvailability() {
-      availabilityWrap.innerHTML = "";
-
-      availability.forEach((entry, index) => {
-        const row = document.createElement("div");
-        row.className = "availability-day";
-        row.innerHTML = `
-          <div class="availability-header">
-            <strong>${entry.day}</strong>
-            <label class="toggle-row">
-              <input type="checkbox" data-day-index="${index}" class="day-enabled" ${entry.enabled ? "checked" : ""} />
-              Available
-            </label>
-          </div>
-          <div class="availability-time-grid">
-            <div class="field">
-              <label>Start time</label>
-              <input type="time" value="${entry.start}" data-day-index="${index}" class="day-start" ${entry.enabled ? "" : "disabled"} />
-            </div>
-            <div class="field">
-              <label>End time</label>
-              <input type="time" value="${entry.end}" data-day-index="${index}" class="day-end" ${entry.enabled ? "" : "disabled"} />
-            </div>
-          </div>
-        `;
-        availabilityWrap.appendChild(row);
-      });
-
-      availabilityWrap.querySelectorAll(".day-enabled").forEach((checkbox) => {
-        checkbox.addEventListener("change", function () {
-          const index = Number(checkbox.dataset.dayIndex);
-          availability[index].enabled = checkbox.checked;
-          renderAvailability();
-          renderPreview();
-        });
-      });
-
-      availabilityWrap.querySelectorAll(".day-start").forEach((input) => {
-        input.addEventListener("change", function () {
-          const index = Number(input.dataset.dayIndex);
-          availability[index].start = input.value;
-          renderPreview();
-        });
-      });
-
-      availabilityWrap.querySelectorAll(".day-end").forEach((input) => {
-        input.addEventListener("change", function () {
-          const index = Number(input.dataset.dayIndex);
-          availability[index].end = input.value;
-          renderPreview();
-        });
-      });
-    }
-
-    function renderPreview() {
-      const fullName = [firstName.value.trim(), lastName.value.trim()].filter(Boolean).join(" ");
-      previewName.textContent = fullName || "Your name";
-      previewLocation.textContent =
-        locationInput.value.trim()
-          ? `${locationInput.value.trim()} • Age ${age.value || "—"} • ${gender.value || "Gender not set"}`
-          : "Location, age, and gender will appear here";
-
-      previewBio.textContent = bio.value.trim() || "Your bio will appear here.";
-
-      if (localPreviewUrl) {
-        previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
-      } else {
-        previewAvatar.textContent = "No photo";
-      }
-
-      renderChipList(selectedCareTypes, previewCareTypes);
-      renderChipList(selectedInterests, previewInterests);
-
-      const activeAvailability = availability.filter((entry) => entry.enabled);
-      if (!activeAvailability.length) {
-        previewAvailability.innerHTML = '<div class="empty-state">No availability added yet.</div>';
-      } else {
-        previewAvailability.innerHTML = activeAvailability
-          .map((entry) => `<div>${entry.day}: ${entry.start} - ${entry.end}</div>`)
-          .join("");
-      }
-    }
-
-    function openCropperWithFile(file) {
-      if (!file || !file.type.startsWith("image/")) {
-        setMessage("Please choose a valid image file.", true);
-        return;
-      }
-
-      selectedPhotoFile = file;
-      const reader = new FileReader();
-
-      reader.onload = function (event) {
-        cropperImage.src = event.target.result;
-        cropperModal.classList.add("open");
-
-        if (cropper) cropper.destroy();
-
-        cropper = new Cropper(cropperImage, {
-          aspectRatio: 1,
-          viewMode: 1,
-          dragMode: "move",
-          autoCropArea: 1,
-          responsive: true,
-          background: false,
-          movable: true,
-          zoomable: true,
-          scalable: false,
-          rotatable: true
-        });
-      };
-
-      reader.readAsDataURL(file);
-    }
-
-    function setPreviewFromBlob(blob) {
-      if (localPreviewUrl) {
-        URL.revokeObjectURL(localPreviewUrl);
-      }
-
-      localPreviewUrl = URL.createObjectURL(blob);
-      photoPreview.src = localPreviewUrl;
-      photoPreview.style.display = "block";
-      photoPlaceholder.style.display = "none";
-      previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
-    }
-
-    function rerenderCareTypeChips() {
-      renderEditableChips(selectedCareTypes, careTypeChips, function (valueToRemove) {
-        selectedCareTypes = removeValueCaseInsensitive(selectedCareTypes, valueToRemove);
-        syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
-        rerenderCareTypeChips();
-        renderPreview();
-      });
-    }
-
-    function rerenderInterestChips() {
-      renderEditableChips(selectedInterests, interestChips, function (valueToRemove) {
-        selectedInterests = removeValueCaseInsensitive(selectedInterests, valueToRemove);
-        syncActiveButtons(interestButtons, selectedInterests, "data-interest");
-        rerenderInterestChips();
-        interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
-        renderPreview();
-      });
-    }
-
-    profilePhotoInput.addEventListener("change", function () {
-      const file = profilePhotoInput.files[0];
-      if (file) openCropperWithFile(file);
-    });
-
-    changePhotoBtn.addEventListener("click", function () {
-      profilePhotoInput.click();
-    });
-
-    removePhotoBtn.addEventListener("click", function () {
-      croppedPhotoBlob = null;
-      selectedPhotoFile = null;
-      profilePhotoInput.value = "";
-      photoPreview.removeAttribute("src");
-      photoPreview.style.display = "none";
-      photoPlaceholder.style.display = "block";
-      previewAvatar.textContent = "No photo";
-
-      if (localPreviewUrl) {
-        URL.revokeObjectURL(localPreviewUrl);
-        localPreviewUrl = "";
-      }
-    });
-
-    zoomInBtn.addEventListener("click", function () {
-      if (cropper) cropper.zoom(0.1);
-    });
-
-    zoomOutBtn.addEventListener("click", function () {
-      if (cropper) cropper.zoom(-0.1);
-    });
-
-    rotateBtn.addEventListener("click", function () {
-      if (cropper) cropper.rotate(90);
-    });
-
-    cancelCropBtn.addEventListener("click", function () {
-      cropperModal.classList.remove("open");
-
-      if (cropper) {
-        cropper.destroy();
-        cropper = null;
-      }
-
-      if (!croppedPhotoBlob) {
-        profilePhotoInput.value = "";
-      }
-    });
-
-    saveCropBtn.addEventListener("click", function () {
-      if (!cropper) return;
-
-      cropper.getCroppedCanvas({
-        width: 600,
-        height: 600,
-        imageSmoothingQuality: "high"
-      }).toBlob((blob) => {
-        if (!blob) {
-          setMessage("Unable to crop image. Please try again.", true);
+    document.addEventListener("DOMContentLoaded", async function () {
+      const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+      const form = document.getElementById("caregiverProfileForm");
+      const message = document.getElementById("message");
+
+      const profilePhotoInput = document.getElementById("profilePhotoInput");
+      const changePhotoBtn = document.getElementById("changePhotoBtn");
+      const removePhotoBtn = document.getElementById("removePhotoBtn");
+      const photoPreview = document.getElementById("photoPreview");
+      const photoPlaceholder = document.getElementById("photoPlaceholder");
+      const previewAvatar = document.getElementById("previewAvatar");
+
+      const cropperModal = document.getElementById("cropperModal");
+      const cropperImage = document.getElementById("cropperImage");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const rotateBtn = document.getElementById("rotateBtn");
+      const cancelCropBtn = document.getElementById("cancelCropBtn");
+      const saveCropBtn = document.getElementById("saveCropBtn");
+
+      const firstName = document.getElementById("firstName");
+      const lastName = document.getElementById("lastName");
+      const age = document.getElementById("age");
+      const gender = document.getElementById("gender");
+      const locationInput = document.getElementById("location");
+      const bio = document.getElementById("bio");
+      const hourlyRate = document.getElementById("hourlyRate");
+      const hourlyRateValue = document.getElementById("hourlyRateValue");
+      const acceptTerms = document.getElementById("acceptTerms");
+
+      const careTypeButtons = document.querySelectorAll("#careTypeButtons .chip-btn");
+      const customCareTypeInput = document.getElementById("customCareTypeInput");
+      const addCareTypeBtn = document.getElementById("addCareTypeBtn");
+      const careTypeChips = document.getElementById("careTypeChips");
+
+      const interestButtons = document.querySelectorAll("#interestButtons .chip-btn");
+      const customInterestInput = document.getElementById("customInterestInput");
+      const addInterestBtn = document.getElementById("addInterestBtn");
+      const interestChips = document.getElementById("interestChips");
+      const interestCountText = document.getElementById("interestCountText");
+
+      const qualificationButtons = document.querySelectorAll("#qualificationButtons .chip-btn");
+      const customQualificationInput = document.getElementById("customQualificationInput");
+      const addQualificationBtn = document.getElementById("addQualificationBtn");
+      const qualificationList = document.getElementById("qualificationList");
+
+      const identityStatusPill = document.getElementById("identityStatusPill");
+      const previewIdentityPill = document.getElementById("previewIdentityPill");
+      const startIdentityBtn = document.getElementById("startIdentityBtn");
+      const markIdentityPendingBtn = document.getElementById("markIdentityPendingBtn");
+      const resetIdentityBtn = document.getElementById("resetIdentityBtn");
+
+      const availabilityWrap = document.getElementById("availabilityWrap");
+
+      const previewName = document.getElementById("previewName");
+      const previewLocation = document.getElementById("previewLocation");
+      const previewRate = document.getElementById("previewRate");
+      const previewBio = document.getElementById("previewBio");
+      const previewCareTypes = document.getElementById("previewCareTypes");
+      const previewInterests = document.getElementById("previewInterests");
+      const previewQualifications = document.getElementById("previewQualifications");
+      const previewAvailability = document.getElementById("previewAvailability");
+
+      let cropper = null;
+      let croppedPhotoBlob = null;
+      let localPreviewUrl = "";
+      let identityStatus = "not_started";
+      let profilePhotoPath = "";
+      let profilePhotoUrl = "";
+
+      let selectedCareTypes = [];
+      let selectedInterests = [];
+      let qualifications = [];
+
+      const availability = DAYS.map((day) => ({
+        day,
+        enabled: false,
+        start: "09:00",
+        end: "17:00"
+      }));
+
+      let currentUser = null;
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+          window.location.href = "login.html";
           return;
         }
 
-        croppedPhotoBlob = blob;
-        setPreviewFromBlob(blob);
-        cropperModal.classList.remove("open");
-        cropper.destroy();
-        cropper = null;
-      }, "image/jpeg", 0.92);
-    });
-
-    hourlyRate.addEventListener("input", function () {
-      updateHourlyRateLabel();
-      renderPreview();
-    });
-
-    [firstName, lastName, age, gender, locationInput, bio].forEach((field) => {
-      field.addEventListener("input", renderPreview);
-      field.addEventListener("change", renderPreview);
-    });
-
-    careTypeButtons.forEach((button) => {
-      button.addEventListener("click", function () {
-        const value = button.dataset.type;
-        const exists = selectedCareTypes.some((item) => item.toLowerCase() === value.toLowerCase());
-
-        selectedCareTypes = exists
-          ? removeValueCaseInsensitive(selectedCareTypes, value)
-          : addUniqueValue(selectedCareTypes, value);
-
-        syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
-        rerenderCareTypeChips();
-        renderPreview();
-      });
-    });
-
-    addCareTypeBtn.addEventListener("click", function () {
-      selectedCareTypes = addUniqueValue(selectedCareTypes, customCareTypeInput.value);
-      customCareTypeInput.value = "";
-      syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
-      rerenderCareTypeChips();
-      renderPreview();
-    });
-
-    customCareTypeInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        addCareTypeBtn.click();
+        currentUser = data.user;
+      } catch (err) {
+        console.error(err);
+        window.location.href = "login.html";
+        return;
       }
-    });
 
-    interestButtons.forEach((button) => {
-      button.addEventListener("click", function () {
-        const value = button.dataset.interest;
-        const exists = selectedInterests.some((item) => item.toLowerCase() === value.toLowerCase());
-
-        selectedInterests = exists
-          ? removeValueCaseInsensitive(selectedInterests, value)
-          : addUniqueValue(selectedInterests, value);
-
-        syncActiveButtons(interestButtons, selectedInterests, "data-interest");
-        rerenderInterestChips();
-        interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
-        renderPreview();
-      });
-    });
-
-    addInterestBtn.addEventListener("click", function () {
-      selectedInterests = addUniqueValue(selectedInterests, customInterestInput.value);
-      customInterestInput.value = "";
-      syncActiveButtons(interestButtons, selectedInterests, "data-interest");
-      rerenderInterestChips();
-      interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
-      renderPreview();
-    });
-
-    customInterestInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        addInterestBtn.click();
+      function setMessage(text, isError = false) {
+        message.textContent = text;
+        message.style.color = isError ? "#b91c1c" : "#111827";
       }
-    });
 
-    qualificationButtons.forEach((button) => {
-      button.addEventListener("click", function () {
-        const name = button.dataset.qualification;
+      function updateHourlyRateLabel() {
+        hourlyRateValue.textContent = "$" + hourlyRate.value + "/hour";
+        previewRate.textContent = "$" + hourlyRate.value + "/hour";
+      }
+
+      function renderChipList(items, target) {
+        target.innerHTML = "";
+
+        if (!items.length) {
+          target.innerHTML = '<span class="empty-state">Nothing added yet.</span>';
+          return;
+        }
+
+        items.forEach((item) => {
+          const chip = document.createElement("div");
+          chip.className = "chip";
+          chip.textContent = item;
+          target.appendChild(chip);
+        });
+      }
+
+      function addUniqueValue(list, value) {
+        const cleaned = value.trim();
+        if (!cleaned) return list;
+
+        const exists = list.some((item) => item.toLowerCase() === cleaned.toLowerCase());
+        if (exists) return list;
+
+        return [...list, cleaned];
+      }
+
+      function removeValueCaseInsensitive(list, value) {
+        return list.filter((item) => item.toLowerCase() !== value.toLowerCase());
+      }
+
+      function syncActiveButtons(buttons, values, dataAttr) {
+        buttons.forEach((btn) => {
+          const val = btn.getAttribute(dataAttr);
+          const active = values.some((item) => item.toLowerCase() === val.toLowerCase());
+          btn.classList.toggle("active", active);
+        });
+      }
+
+      function renderEditableChips(values, container, onRemove) {
+        container.innerHTML = "";
+
+        values.forEach((value) => {
+          const chip = document.createElement("div");
+          chip.className = "chip";
+          chip.innerHTML = `
+            <span>${value}</span>
+            <button type="button" class="chip-remove" data-value="${value}">&times;</button>
+          `;
+          container.appendChild(chip);
+        });
+
+        container.querySelectorAll(".chip-remove").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            onRemove(btn.dataset.value);
+          });
+        });
+      }
+
+      function renderQualifications() {
+        qualificationList.innerHTML = "";
+
+        if (!qualifications.length) {
+          qualificationList.innerHTML = '<div class="empty-state">No qualifications added yet.</div>';
+          previewQualifications.innerHTML = '<div class="empty-state">No qualifications added yet.</div>';
+          return;
+        }
+
+        previewQualifications.innerHTML = "";
+
+        qualifications.forEach((qualification, index) => {
+          const item = document.createElement("div");
+          item.className = "qualification-item";
+
+          const statusLabel =
+            qualification.status === "verified"
+              ? "Verified"
+              : qualification.status === "submitted"
+              ? "Submitted for admin review"
+              : "Listed only";
+
+          const statusClass =
+            qualification.status === "verified"
+              ? "pill verified"
+              : qualification.status === "submitted"
+              ? "pill pending"
+              : "pill";
+
+          const existingFileText = qualification.file_name
+            ? `Selected file: ${qualification.file_name}`
+            : "No file selected yet.";
+
+          item.innerHTML = `
+            <div class="qualification-top">
+              <strong>${qualification.name}</strong>
+              <span class="${statusClass}">${statusLabel}</span>
+            </div>
+
+            <div class="field">
+              <label for="qualification-file-${index}">Upload proof</label>
+              <input
+                type="file"
+                id="qualification-file-${index}"
+                class="qualification-file-input"
+                data-index="${index}"
+                accept=".pdf,.jpg,.jpeg,.png,image/*"
+              />
+              <div class="help-text">Accepted files: PDF, JPG, JPEG, PNG.</div>
+              <div class="help-text">${existingFileText}</div>
+              ${qualification.file_url ? `<div class="help-text">Stored file path: ${qualification.file_path}</div>` : ""}
+            </div>
+
+            <div class="qualification-actions">
+              <button type="button" class="small-btn submit-qualification-btn" data-name="${qualification.name}">
+                Submit to admin
+              </button>
+              <button type="button" class="secondary-btn remove-qualification-btn" data-name="${qualification.name}">
+                Remove
+              </button>
+            </div>
+
+            <div class="qualification-meta">
+              ${
+                qualification.status === "verified"
+                  ? '<span class="verified-check">Verified checkmark visible on profile.</span>'
+                  : qualification.status === "submitted"
+                  ? "Submitted with proof document and waiting for admin review."
+                  : "Listed qualifications can appear on the profile, but only admin-approved ones should show a verified checkmark."
+              }
+            </div>
+          `;
+          qualificationList.appendChild(item);
+
+          const previewRow = document.createElement("div");
+          previewRow.style.marginBottom = "8px";
+          previewRow.innerHTML = `
+            <div class="chip" style="margin-bottom:6px;">
+              <span>${qualification.name}</span>
+            </div>
+            <div class="help-text">
+              ${
+                qualification.status === "verified"
+                  ? '<span class="verified-check">Verified ✓</span>'
+                  : qualification.status === "submitted"
+                  ? "Pending admin review"
+                  : "Listed on profile"
+              }
+            </div>
+          `;
+          previewQualifications.appendChild(previewRow);
+        });
+
+        document.querySelectorAll(".qualification-file-input").forEach((input) => {
+          input.addEventListener("change", function () {
+            const index = Number(input.dataset.index);
+            const file = input.files[0];
+
+            if (!file) return;
+
+            qualifications[index] = {
+              ...qualifications[index],
+              file,
+              file_name: file.name
+            };
+
+            renderQualifications();
+          });
+        });
+
+        document.querySelectorAll(".submit-qualification-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            qualifications = qualifications.map((qualification) => {
+              if (qualification.name !== btn.dataset.name) return qualification;
+
+              if (!qualification.file && !qualification.file_path) {
+                setMessage(`Please upload proof for ${qualification.name} before submitting it.`, true);
+                return qualification;
+              }
+
+              return {
+                ...qualification,
+                status: qualification.status === "verified" ? "verified" : "submitted"
+              };
+            });
+
+            renderQualifications();
+          });
+        });
+
+        document.querySelectorAll(".remove-qualification-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            qualifications = qualifications.filter((qualification) => qualification.name !== btn.dataset.name);
+            syncActiveButtons(
+              qualificationButtons,
+              qualifications.map((q) => q.name),
+              "data-qualification"
+            );
+            renderQualifications();
+            renderPreview();
+          });
+        });
+      }
+
+      function addQualification(name) {
+        const cleaned = name.trim();
+        if (!cleaned) return;
+
         const exists = qualifications.some(
-          (qualification) => qualification.name.toLowerCase() === name.toLowerCase()
+          (qualification) => qualification.name.toLowerCase() === cleaned.toLowerCase()
         );
 
         if (exists) {
-          qualifications = qualifications.filter(
-            (qualification) => qualification.name.toLowerCase() !== name.toLowerCase()
-          );
-        } else {
-          qualifications = [
-            ...qualifications,
-            {
-              name,
-              status: "listed",
-              file: null,
-              file_name: "",
-              file_path: "",
-              file_url: ""
-            }
-          ];
+          customQualificationInput.value = "";
+          return;
         }
+
+        qualifications = [
+          ...qualifications,
+          {
+            name: cleaned,
+            status: "listed",
+            file: null,
+            file_name: "",
+            file_path: "",
+            file_url: ""
+          }
+        ];
 
         syncActiveButtons(
           qualificationButtons,
           qualifications.map((q) => q.name),
           "data-qualification"
         );
+        customQualificationInput.value = "";
         renderQualifications();
-        renderPreview();
-      });
-    });
-
-    addQualificationBtn.addEventListener("click", function () {
-      addQualification(customQualificationInput.value);
-      renderPreview();
-    });
-
-    customQualificationInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        addQualificationBtn.click();
-      }
-    });
-
-    startIdentityBtn.addEventListener("click", function () {
-      setIdentityStatus("pending");
-    });
-
-    markIdentityPendingBtn.addEventListener("click", function () {
-      setIdentityStatus("pending");
-    });
-
-    resetIdentityBtn.addEventListener("click", function () {
-      setIdentityStatus("not_started");
-    });
-
-    renderAvailability();
-    renderQualifications();
-    renderPreview();
-    updateHourlyRateLabel();
-    setIdentityStatus("not_started");
-
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
-
-      const requiredMissing = [];
-
-      if (!croppedPhotoBlob) requiredMissing.push("profile photo");
-      if (!firstName.value.trim()) requiredMissing.push("first name");
-      if (!lastName.value.trim()) requiredMissing.push("last name");
-      if (!age.value.trim()) requiredMissing.push("age");
-      if (!gender.value) requiredMissing.push("gender");
-      if (!locationInput.value.trim()) requiredMissing.push("location");
-      if (!hourlyRate.value) requiredMissing.push("hourly rate");
-      if (selectedInterests.length < 3) requiredMissing.push("at least 3 interests");
-      if (!acceptTerms.checked) requiredMissing.push("accepted terms");
-
-      const invalidAvailability = availability.some(
-        (entry) => entry.enabled && entry.start >= entry.end
-      );
-
-      if (invalidAvailability) {
-        setMessage("Each available day must have an end time later than the start time.", true);
-        return;
       }
 
-      const missingQualificationProof = qualifications.find(
-        (qualification) => qualification.status === "submitted" && !qualification.file && !qualification.file_path
-      );
+      function setIdentityStatus(status) {
+        identityStatus = status;
 
-      if (missingQualificationProof) {
-        setMessage(`Please upload proof for ${missingQualificationProof.name}.`, true);
-        return;
+        let text = "Not started";
+        let className = "pill";
+
+        if (status === "pending") {
+          text = "Pending Stripe verification";
+          className = "pill pending";
+        }
+
+        if (status === "verified") {
+          text = "ID verified";
+          className = "pill verified";
+        }
+
+        identityStatusPill.className = className;
+        previewIdentityPill.className = className;
+        identityStatusPill.textContent = text;
+        previewIdentityPill.textContent = text;
       }
 
-      if (requiredMissing.length) {
-        setMessage("Please complete the required fields: " + requiredMissing.join(", ") + ".", true);
-        return;
+      function renderAvailability() {
+        availabilityWrap.innerHTML = "";
+
+        availability.forEach((entry, index) => {
+          const row = document.createElement("div");
+          row.className = "availability-day";
+          row.innerHTML = `
+            <div class="availability-header">
+              <strong>${entry.day}</strong>
+              <label class="toggle-row">
+                <input type="checkbox" data-day-index="${index}" class="day-enabled" ${entry.enabled ? "checked" : ""} />
+                Available
+              </label>
+            </div>
+            <div class="availability-time-grid">
+              <div class="field">
+                <label>Start time</label>
+                <input type="time" value="${entry.start}" data-day-index="${index}" class="day-start" ${entry.enabled ? "" : "disabled"} />
+              </div>
+              <div class="field">
+                <label>End time</label>
+                <input type="time" value="${entry.end}" data-day-index="${index}" class="day-end" ${entry.enabled ? "" : "disabled"} />
+              </div>
+            </div>
+          `;
+          availabilityWrap.appendChild(row);
+        });
+
+        availabilityWrap.querySelectorAll(".day-enabled").forEach((checkbox) => {
+          checkbox.addEventListener("change", function () {
+            const index = Number(checkbox.dataset.dayIndex);
+            availability[index].enabled = checkbox.checked;
+            renderAvailability();
+            renderPreview();
+          });
+        });
+
+        availabilityWrap.querySelectorAll(".day-start").forEach((input) => {
+          input.addEventListener("change", function () {
+            const index = Number(input.dataset.dayIndex);
+            availability[index].start = input.value;
+            renderPreview();
+          });
+        });
+
+        availabilityWrap.querySelectorAll(".day-end").forEach((input) => {
+          input.addEventListener("change", function () {
+            const index = Number(input.dataset.dayIndex);
+            availability[index].end = input.value;
+            renderPreview();
+          });
+        });
       }
 
-      setMessage("Uploading photo, qualification files, and saving profile...");
+      function renderPreview() {
+        const fullName = [firstName.value.trim(), lastName.value.trim()].filter(Boolean).join(" ");
+        previewName.textContent = fullName || "Your name";
 
-      try {
-        const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+        previewLocation.textContent =
+          locationInput.value.trim()
+            ? `${locationInput.value.trim()} • Age ${age.value || "—"} • ${gender.value || "Gender not set"}`
+            : "Location, age, and gender will appear here";
 
-        if (userError || !userData.user) {
-          setMessage("User session not found.", true);
+        previewBio.textContent = bio.value.trim() || "Your bio will appear here.";
+
+        if (localPreviewUrl) {
+          previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
+        } else if (profilePhotoUrl) {
+          previewAvatar.innerHTML = `<img src="${profilePhotoUrl}" alt="Profile preview" />`;
+        } else {
+          previewAvatar.textContent = "No photo";
+        }
+
+        renderChipList(selectedCareTypes, previewCareTypes);
+        renderChipList(selectedInterests, previewInterests);
+
+        const activeAvailability = availability.filter((entry) => entry.enabled);
+        if (!activeAvailability.length) {
+          previewAvailability.innerHTML = '<div class="empty-state">No availability added yet.</div>';
+        } else {
+          previewAvailability.innerHTML = activeAvailability
+            .map((entry) => `<div>${entry.day}: ${entry.start} - ${entry.end}</div>`)
+            .join("");
+        }
+      }
+
+      function openCropperWithFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          setMessage("Please choose a valid image file.", true);
           return;
         }
 
-        const user = userData.user;
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+          cropperImage.src = event.target.result;
+          cropperModal.classList.add("open");
+
+          if (cropper) cropper.destroy();
+
+          cropper = new Cropper(cropperImage, {
+            aspectRatio: 1,
+            viewMode: 1,
+            dragMode: "move",
+            autoCropArea: 1,
+            responsive: true,
+            background: false,
+            movable: true,
+            zoomable: true,
+            scalable: false,
+            rotatable: true
+          });
+        };
+
+        reader.readAsDataURL(file);
+      }
+
+      function setPreviewFromBlob(blob) {
+        if (localPreviewUrl) {
+          URL.revokeObjectURL(localPreviewUrl);
+        }
+
+        localPreviewUrl = URL.createObjectURL(blob);
+        photoPreview.src = localPreviewUrl;
+        photoPreview.style.display = "block";
+        photoPlaceholder.style.display = "none";
+        previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
+      }
+
+      function rerenderCareTypeChips() {
+        renderEditableChips(selectedCareTypes, careTypeChips, function (valueToRemove) {
+          selectedCareTypes = removeValueCaseInsensitive(selectedCareTypes, valueToRemove);
+          syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
+          rerenderCareTypeChips();
+          renderPreview();
+        });
+      }
+
+      function rerenderInterestChips() {
+        renderEditableChips(selectedInterests, interestChips, function (valueToRemove) {
+          selectedInterests = removeValueCaseInsensitive(selectedInterests, valueToRemove);
+          syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+          rerenderInterestChips();
+          interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+          renderPreview();
+        });
+      }
+
+      async function loadExistingProfile() {
+        const { data, error } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+
+        if (error || !data) return;
+
+        firstName.value = data.first_name || "";
+        lastName.value = data.last_name || "";
+        age.value = data.age || "";
+        gender.value = data.gender || "";
+        locationInput.value = data.location || "";
+        bio.value = data.bio || "";
+        hourlyRate.value = data.hourly_rate || 25;
+
+        selectedInterests = Array.isArray(data.interests) ? data.interests : [];
+        selectedCareTypes = Array.isArray(data.care_types_provided) ? data.care_types_provided : [];
+        qualifications = Array.isArray(data.qualifications) ? data.qualifications : [];
+        identityStatus = data.identity_status || "not_started";
+        profilePhotoUrl = data.profile_photo_url || "";
+        profilePhotoPath = data.profile_photo_path || "";
+
+        if (Array.isArray(data.availability)) {
+          data.availability.forEach((savedDay, index) => {
+            if (!availability[index]) return;
+            availability[index] = {
+              day: savedDay.day || availability[index].day,
+              enabled: !!savedDay.enabled,
+              start: savedDay.start || "09:00",
+              end: savedDay.end || "17:00"
+            };
+          });
+        }
+
+        if (profilePhotoUrl) {
+          photoPreview.src = profilePhotoUrl;
+          photoPreview.style.display = "block";
+          photoPlaceholder.style.display = "none";
+        }
+
+        syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
+        syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+        syncActiveButtons(
+          qualificationButtons,
+          qualifications.map((q) => q.name),
+          "data-qualification"
+        );
+
+        rerenderCareTypeChips();
+        rerenderInterestChips();
+        renderQualifications();
+        renderAvailability();
+        updateHourlyRateLabel();
+        setIdentityStatus(identityStatus);
+        renderPreview();
+      }
+
+      async function uploadProfilePhoto(userId) {
+        if (!croppedPhotoBlob) return { path: profilePhotoPath, url: profilePhotoUrl };
 
         const profilePhotoBucket = "profile-photos";
-        const profilePhotoPath = `caregivers/${user.id}/${Date.now()}-profile.jpg`;
+        const nextPath = `caregivers/${userId}/profile-${Date.now()}.jpg`;
         const profilePhotoFile = new File([croppedPhotoBlob], "profile.jpg", { type: "image/jpeg" });
 
-        const { error: profilePhotoUploadError } = await supabaseClient.storage
+        const { error: uploadError } = await supabaseClient.storage
           .from(profilePhotoBucket)
-          .upload(profilePhotoPath, profilePhotoFile, {
+          .upload(nextPath, profilePhotoFile, {
             cacheControl: "3600",
             upsert: true
           });
 
-        if (profilePhotoUploadError) {
-          setMessage(profilePhotoUploadError.message, true);
-          return;
-        }
+        if (uploadError) throw uploadError;
 
         const { data: publicUrlData } = supabaseClient.storage
           .from(profilePhotoBucket)
-          .getPublicUrl(profilePhotoPath);
+          .getPublicUrl(nextPath);
 
-        const profilePhotoUrl = publicUrlData.publicUrl;
+        return {
+          path: nextPath,
+          url: publicUrlData.publicUrl
+        };
+      }
 
+      async function uploadQualificationFiles(userId) {
         const qualificationBucket = "qualification-files";
         const uploadedQualifications = [];
 
@@ -1644,7 +1169,7 @@
 
           if (qualification.file) {
             const safeFileName = qualification.file.name.replace(/\s+/g, "-");
-            const qualificationPath = `caregivers/${user.id}/qualifications/${Date.now()}-${safeFileName}`;
+            const qualificationPath = `caregivers/${userId}/qualifications/${Date.now()}-${safeFileName}`;
 
             const { error: qualificationUploadError } = await supabaseClient.storage
               .from(qualificationBucket)
@@ -1654,20 +1179,10 @@
               });
 
             if (qualificationUploadError) {
-              setMessage(
-                `Failed to upload qualification file for ${qualification.name}: ${qualificationUploadError.message}`,
-                true
-              );
-              return;
+              throw new Error(`Failed to upload qualification file for ${qualification.name}: ${qualificationUploadError.message}`);
             }
 
             filePath = qualificationPath;
-
-            const { data: qualificationUrlData } = supabaseClient.storage
-              .from(qualificationBucket)
-              .getPublicUrl(qualificationPath);
-
-            fileUrl = qualificationUrlData.publicUrl;
           }
 
           uploadedQualifications.push({
@@ -1679,48 +1194,310 @@
           });
         }
 
-        const existingMetadata = user.user_metadata || {};
+        return uploadedQualifications;
+      }
 
-        const payload = {
-          ...existingMetadata,
-          role: "caregiver",
-          first_name: firstName.value.trim(),
-          last_name: lastName.value.trim(),
-          age: Number(age.value),
-          gender: gender.value,
-          location: locationInput.value.trim(),
-          bio: bio.value.trim(),
-          hourly_rate: Number(hourlyRate.value),
-          profile_photo: profilePhotoUrl,
-          interests: selectedInterests,
-          care_types_provided: selectedCareTypes,
-          qualifications: uploadedQualifications,
-          identity_status: identityStatus,
-          availability: availability,
-          ratings_summary: {
-            average: null,
-            count: 0
-          },
-          reviews: [],
-          accepted_terms: true,
-          minimum_profile_complete: true
-        };
+      profilePhotoInput.addEventListener("change", function () {
+        const file = profilePhotoInput.files[0];
+        if (file) openCropperWithFile(file);
+      });
 
-        const { error: updateError } = await supabaseClient.auth.updateUser({
-          data: payload
+      changePhotoBtn.addEventListener("click", function () {
+        profilePhotoInput.click();
+      });
+
+      removePhotoBtn.addEventListener("click", function () {
+        croppedPhotoBlob = null;
+        profilePhotoPath = "";
+        profilePhotoUrl = "";
+        profilePhotoInput.value = "";
+        photoPreview.removeAttribute("src");
+        photoPreview.style.display = "none";
+        photoPlaceholder.style.display = "block";
+        previewAvatar.textContent = "No photo";
+
+        if (localPreviewUrl) {
+          URL.revokeObjectURL(localPreviewUrl);
+          localPreviewUrl = "";
+        }
+      });
+
+      zoomInBtn.addEventListener("click", function () {
+        if (cropper) cropper.zoom(0.1);
+      });
+
+      zoomOutBtn.addEventListener("click", function () {
+        if (cropper) cropper.zoom(-0.1);
+      });
+
+      rotateBtn.addEventListener("click", function () {
+        if (cropper) cropper.rotate(90);
+      });
+
+      cancelCropBtn.addEventListener("click", function () {
+        cropperModal.classList.remove("open");
+
+        if (cropper) {
+          cropper.destroy();
+          cropper = null;
+        }
+
+        if (!croppedPhotoBlob) {
+          profilePhotoInput.value = "";
+        }
+      });
+
+      saveCropBtn.addEventListener("click", function () {
+        if (!cropper) return;
+
+        cropper.getCroppedCanvas({
+          width: 600,
+          height: 600,
+          imageSmoothingQuality: "high"
+        }).toBlob((blob) => {
+          if (!blob) {
+            setMessage("Unable to crop image. Please try again.", true);
+            return;
+          }
+
+          croppedPhotoBlob = blob;
+          setPreviewFromBlob(blob);
+          cropperModal.classList.remove("open");
+          cropper.destroy();
+          cropper = null;
+        }, "image/jpeg", 0.92);
+      });
+
+      hourlyRate.addEventListener("input", function () {
+        updateHourlyRateLabel();
+        renderPreview();
+      });
+
+      [firstName, lastName, age, gender, locationInput, bio].forEach((field) => {
+        field.addEventListener("input", renderPreview);
+        field.addEventListener("change", renderPreview);
+      });
+
+      careTypeButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const value = button.dataset.type;
+          const exists = selectedCareTypes.some((item) => item.toLowerCase() === value.toLowerCase());
+
+          selectedCareTypes = exists
+            ? removeValueCaseInsensitive(selectedCareTypes, value)
+            : addUniqueValue(selectedCareTypes, value);
+
+          syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
+          rerenderCareTypeChips();
+          renderPreview();
         });
+      });
 
-        if (updateError) {
-          setMessage(updateError.message, true);
+      addCareTypeBtn.addEventListener("click", function () {
+        selectedCareTypes = addUniqueValue(selectedCareTypes, customCareTypeInput.value);
+        customCareTypeInput.value = "";
+        syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
+        rerenderCareTypeChips();
+        renderPreview();
+      });
+
+      customCareTypeInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          addCareTypeBtn.click();
+        }
+      });
+
+      interestButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const value = button.dataset.interest;
+          const exists = selectedInterests.some((item) => item.toLowerCase() === value.toLowerCase());
+
+          selectedInterests = exists
+            ? removeValueCaseInsensitive(selectedInterests, value)
+            : addUniqueValue(selectedInterests, value);
+
+          syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+          rerenderInterestChips();
+          interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+          renderPreview();
+        });
+      });
+
+      addInterestBtn.addEventListener("click", function () {
+        selectedInterests = addUniqueValue(selectedInterests, customInterestInput.value);
+        customInterestInput.value = "";
+        syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+        rerenderInterestChips();
+        interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+        renderPreview();
+      });
+
+      customInterestInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          addInterestBtn.click();
+        }
+      });
+
+      qualificationButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const name = button.dataset.qualification;
+          const exists = qualifications.some(
+            (qualification) => qualification.name.toLowerCase() === name.toLowerCase()
+          );
+
+          if (exists) {
+            qualifications = qualifications.filter(
+              (qualification) => qualification.name.toLowerCase() !== name.toLowerCase()
+            );
+          } else {
+            qualifications = [
+              ...qualifications,
+              {
+                name,
+                status: "listed",
+                file: null,
+                file_name: "",
+                file_path: "",
+                file_url: ""
+              }
+            ];
+          }
+
+          syncActiveButtons(
+            qualificationButtons,
+            qualifications.map((q) => q.name),
+            "data-qualification"
+          );
+          renderQualifications();
+          renderPreview();
+        });
+      });
+
+      addQualificationBtn.addEventListener("click", function () {
+        addQualification(customQualificationInput.value);
+        renderPreview();
+      });
+
+      customQualificationInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          addQualificationBtn.click();
+        }
+      });
+
+      startIdentityBtn.addEventListener("click", function () {
+        setIdentityStatus("pending");
+      });
+
+      markIdentityPendingBtn.addEventListener("click", function () {
+        setIdentityStatus("pending");
+      });
+
+      resetIdentityBtn.addEventListener("click", function () {
+        setIdentityStatus("not_started");
+      });
+
+      renderAvailability();
+      renderQualifications();
+      renderPreview();
+      updateHourlyRateLabel();
+      setIdentityStatus("not_started");
+      await loadExistingProfile();
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const requiredMissing = [];
+
+        if (!croppedPhotoBlob && !profilePhotoUrl) requiredMissing.push("profile photo");
+        if (!firstName.value.trim()) requiredMissing.push("first name");
+        if (!lastName.value.trim()) requiredMissing.push("last name");
+        if !age.value.trim()) requiredMissing.push("age");
+        if (!gender.value) requiredMissing.push("gender");
+        if (!locationInput.value.trim()) requiredMissing.push("location");
+        if (!hourlyRate.value) requiredMissing.push("hourly rate");
+        if (selectedInterests.length < 3) requiredMissing.push("at least 3 interests");
+        if (!acceptTerms.checked) requiredMissing.push("accepted terms");
+
+        const invalidAvailability = availability.some(
+          (entry) => entry.enabled && entry.start >= entry.end
+        );
+
+        if (invalidAvailability) {
+          setMessage("Each available day must have an end time later than the start time.", true);
           return;
         }
 
-        setMessage("Profile completed successfully.");
-        window.location.href = "index.html";
-      } catch (err) {
-        console.error(err);
-        setMessage(err.message || "Unexpected error.", true);
-      }
+        const missingQualificationProof = qualifications.find(
+          (qualification) => qualification.status === "submitted" && !qualification.file && !qualification.file_path
+        );
+
+        if (missingQualificationProof) {
+          setMessage(`Please upload proof for ${missingQualificationProof.name}.`, true);
+          return;
+        }
+
+        if (requiredMissing.length) {
+          setMessage("Please complete the required fields: " + requiredMissing.join(", ") + ".", true);
+          return;
+        }
+
+        setMessage("Uploading files and saving profile...");
+
+        try {
+          const uploadedPhoto = await uploadProfilePhoto(currentUser.id);
+          profilePhotoPath = uploadedPhoto.path;
+          profilePhotoUrl = uploadedPhoto.url;
+
+          const uploadedQualifications = await uploadQualificationFiles(currentUser.id);
+
+          const profilePayload = {
+            id: currentUser.id,
+            role: "caregiver",
+            first_name: firstName.value.trim(),
+            last_name: lastName.value.trim(),
+            age: Number(age.value),
+            gender: gender.value,
+            location: locationInput.value.trim(),
+            bio: bio.value.trim(),
+            hourly_rate: Number(hourlyRate.value),
+            profile_photo_url: profilePhotoUrl,
+            profile_photo_path: profilePhotoPath,
+            interests: selectedInterests,
+            care_types_provided: selectedCareTypes,
+            qualifications: uploadedQualifications,
+            identity_status: identityStatus,
+            availability: availability,
+            ratings_summary: {
+              average: null,
+              count: 0
+            },
+            reviews: [],
+            accepted_terms: true,
+            onboarding_complete: true,
+            minimum_profile_complete: true,
+            updated_at: new Date().toISOString()
+          };
+
+          const { error: profileError } = await supabaseClient
+            .from("profiles")
+            .upsert(profilePayload, { onConflict: "id" });
+
+          if (profileError) {
+            setMessage(profileError.message, true);
+            return;
+          }
+
+          setMessage("Profile completed successfully.");
+          window.location.href = "app-discovery.html";
+        } catch (err) {
+          console.error(err);
+          setMessage(err.message || "Unexpected error.", true);
+        }
+      });
     });
-  });
-</script>
+  </script>
+</body>
+</html>
