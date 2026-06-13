@@ -3,40 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Care2Match | Log in</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 28px;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-top: -10px;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .message {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      color: #111827;
+      min-height: 20px;
+    }
+
+    .signup-link {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .signup-link a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="logo">Care2Match</div>
-    <div class="top-actions">
-      <a href="index.html" class="back-link">Back</a>
+  <div class="container">
+    <h1>Login</h1>
+    <p class="subtitle">Sign in to your account.</p>
+
+    <form id="loginForm">
+      <label for="login-email">Email</label>
+      <input
+        type="email"
+        id="login-email"
+        name="email"
+        required
+      />
+
+      <label for="login-password">Password</label>
+      <input
+        type="password"
+        id="login-password"
+        name="password"
+        required
+      />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div id="loginMessage" class="message"></div>
+
+    <div class="signup-link">
+      Don’t have an account?
+      <a href="signup-caregiver.html">Sign up</a>
     </div>
-  </header>
+  </div>
 
-  <main class="auth-page">
-    <section class="auth-card">
-      <h1>Log in</h1>
-      <p class="auth-subtext">Welcome back to Care2Match.</p>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  </script>
 
-      <form class="auth-form">
-        <label for="email">Email address</label>
-        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      console.log("LOGIN SCRIPT LOADED");
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+      const loginForm = document.getElementById("loginForm");
+      const loginMessage = document.getElementById("loginMessage");
 
-        <button type="submit" class="primary-btn auth-submit">Log in</button>
-      </form>
+      console.log("LOGIN FORM:", loginForm);
+      console.log("LOGIN MESSAGE:", loginMessage);
 
-      <div class="auth-links">
-        <a href="#" class="small-link">Forgot password?</a>
-        <p class="switch-text">
-          Don’t have an account?
-          <a href="index.html" class="small-link">Choose whether you are seeking care or providing care</a>
-        </p>
-      </div>
-    </section>
-  </main>
+      if (!loginForm) {
+        console.error('Form with id "loginForm" was not found.');
+        return;
+      }
+
+      loginForm.addEventListener("submit", async function (event) {
+        console.log("LOGIN SUBMIT STARTED");
+        event.preventDefault();
+
+        const emailInput = document.getElementById("login-email");
+        const passwordInput = document.getElementById("login-password");
+
+        if (!emailInput || !passwordInput) {
+          console.error("Missing login input fields.");
+          if (loginMessage) {
+            loginMessage.textContent = "Login form fields are missing.";
+          }
+          return;
+        }
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        console.log("LOGIN VALUES:", { email, passwordLength: password.length });
+
+        if (loginMessage) {
+          loginMessage.textContent = "Logging in...";
+        }
+
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+          console.log("LOGIN DATA:", data);
+          console.log("LOGIN ERROR:", error);
+
+          if (error) {
+            if (loginMessage) {
+              loginMessage.textContent = error.message;
+            }
+            return;
+          }
+
+          if (!data || !data.user) {
+            if (loginMessage) {
+              loginMessage.textContent = "Login succeeded but no user was returned.";
+            }
+            return;
+          }
+
+          if (loginMessage) {
+            loginMessage.textContent = "Login successful.";
+          }
+
+          console.log("LOGIN SUCCESS, REDIRECTING");
+          window.location.href = "index.html";
+        } catch (err) {
+          console.error("UNEXPECTED LOGIN ERROR:", err);
+          if (loginMessage) {
+            loginMessage.textContent = err.message || "Unexpected login error.";
+          }
+        }
+      });
+    });
+  </script>
 </body>
 </html>
