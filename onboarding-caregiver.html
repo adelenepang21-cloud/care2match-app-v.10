@@ -554,7 +554,7 @@
 
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
-    const supabaseKey = "YOUR_SUPABASE_ANON_KEY";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
   </script>
 
@@ -1134,68 +1134,68 @@
       }
 
       async function uploadProfilePhoto(userId) {
-        if (!croppedPhotoBlob) return { path: profilePhotoPath, url: profilePhotoUrl };
+  if (!croppedPhotoBlob) return { path: profilePhotoPath, url: profilePhotoUrl };
 
-        const profilePhotoBucket = "profile-photos";
-        const nextPath = `caregivers/${userId}/profile-${Date.now()}.jpg`;
-        const profilePhotoFile = new File([croppedPhotoBlob], "profile.jpg", { type: "image/jpeg" });
+  const profilePhotoBucket = "profile-photos";
+  const nextPath = `${userId}/profile-${Date.now()}.jpg`;
+  const profilePhotoFile = new File([croppedPhotoBlob], "profile.jpg", { type: "image/jpeg" });
 
-        const { error: uploadError } = await supabaseClient.storage
-          .from(profilePhotoBucket)
-          .upload(nextPath, profilePhotoFile, {
-            cacheControl: "3600",
-            upsert: true
-          });
+  const { error: uploadError } = await supabaseClient.storage
+    .from(profilePhotoBucket)
+    .upload(nextPath, profilePhotoFile, {
+      cacheControl: "3600",
+      upsert: true
+    });
 
-        if (uploadError) throw uploadError;
+  if (uploadError) throw uploadError;
 
-        const { data: publicUrlData } = supabaseClient.storage
-          .from(profilePhotoBucket)
-          .getPublicUrl(nextPath);
+  const { data: publicUrlData } = supabaseClient.storage
+    .from(profilePhotoBucket)
+    .getPublicUrl(nextPath);
 
-        return {
-          path: nextPath,
-          url: publicUrlData.publicUrl
-        };
-      }
+  return {
+    path: nextPath,
+    url: publicUrlData.publicUrl
+  };
+}
 
       async function uploadQualificationFiles(userId) {
-        const qualificationBucket = "qualification-files";
-        const uploadedQualifications = [];
+  const qualificationBucket = "qualification-files";
+  const uploadedQualifications = [];
 
-        for (const qualification of qualifications) {
-          let filePath = qualification.file_path || "";
-          let fileUrl = qualification.file_url || "";
+  for (const qualification of qualifications) {
+    let filePath = qualification.file_path || "";
+    let fileUrl = qualification.file_url || "";
 
-          if (qualification.file) {
-            const safeFileName = qualification.file.name.replace(/\s+/g, "-");
-            const qualificationPath = `caregivers/${userId}/qualifications/${Date.now()}-${safeFileName}`;
+    if (qualification.file) {
+      const safeFileName = qualification.file.name.replace(/\s+/g, "-");
+      const qualificationPath = `${userId}/qualifications/${Date.now()}-${safeFileName}`;
 
-            const { error: qualificationUploadError } = await supabaseClient.storage
-              .from(qualificationBucket)
-              .upload(qualificationPath, qualification.file, {
-                cacheControl: "3600",
-                upsert: true
-              });
+      const { error: qualificationUploadError } = await supabaseClient.storage
+        .from(qualificationBucket)
+        .upload(qualificationPath, qualification.file, {
+          cacheControl: "3600",
+          upsert: true
+        });
 
-            if (qualificationUploadError) {
-              throw new Error(`Failed to upload qualification file for ${qualification.name}: ${qualificationUploadError.message}`);
-            }
-
-            filePath = qualificationPath;
-          }
-
-          uploadedQualifications.push({
-            name: qualification.name,
-            status: qualification.status,
-            file_name: qualification.file_name || "",
-            file_path: filePath,
-            file_url: fileUrl
-          });
-        }
-
-        return uploadedQualifications;
+      if (qualificationUploadError) {
+        throw new Error(`Failed to upload qualification file for ${qualification.name}: ${qualificationUploadError.message}`);
       }
+
+      filePath = qualificationPath;
+    }
+
+    uploadedQualifications.push({
+      name: qualification.name,
+      status: qualification.status,
+      file_name: qualification.file_name || "",
+      file_path: filePath,
+      file_url: fileUrl
+    });
+  }
+
+  return uploadedQualifications;
+}
 
       profilePhotoInput.addEventListener("change", function () {
         const file = profilePhotoInput.files[0];
