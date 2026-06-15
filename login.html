@@ -186,54 +186,75 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
-    const supabaseKey = "YOUR_ANON_KEY";
-    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+  const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
-    const loginForm = document.getElementById("loginForm");
-    const loginMessage = document.getElementById("loginMessage");
+  const loginForm = document.getElementById("loginForm");
+  const loginMessage = document.getElementById("loginMessage");
 
-    loginForm.addEventListener("submit", async function (event) {
-      event.preventDefault();
+  loginForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
 
-      loginMessage.textContent = "Logging in...";
+    loginMessage.textContent = "Logging in...";
 
-      try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
-        if (error) {
-          loginMessage.textContent = error.message;
-          return;
-        }
-
-        if (!data || !data.user) {
-          loginMessage.textContent = "Login succeeded but no user was returned.";
-          return;
-        }
-
-        const role = data.user.user_metadata?.role;
-
-        if (role === "caregiver") {
-          window.location.href = "caregiver-dashboard.html";
-          return;
-        }
-
-        if (role === "family") {
-          window.location.href = "family-dashboard.html";
-          return;
-        }
-
-        window.location.href = "index.html";
-      } catch (err) {
-        loginMessage.textContent = err.message || "Unexpected login error.";
+      if (error) {
+        loginMessage.textContent = error.message;
+        return;
       }
-    });
-  </script>
+
+      if (!data || !data.user) {
+        loginMessage.textContent = "Login succeeded but no user was returned.";
+        return;
+      }
+
+      const userId = data.user.id;
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("role, onboarding_complete")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (profileError) {
+        loginMessage.textContent = profileError.message || "Could not load your profile.";
+        return;
+      }
+
+      if (!profile) {
+        loginMessage.textContent = "Profile not found. Redirecting to setup...";
+        window.location.href = "onboarding-caregiver.html";
+        return;
+      }
+
+      if (profile.role === "caregiver") {
+        if (profile.onboarding_complete) {
+          window.location.href = "caregiver-dashboard.html";
+        } else {
+          window.location.href = "onboarding-caregiver.html";
+        }
+        return;
+      }
+
+      if (profile.role === "family") {
+        window.location.href = "family-dashboard.html";
+        return;
+      }
+
+      window.location.href = "index.html";
+    } catch (err) {
+      loginMessage.textContent = err.message || "Unexpected login error.";
+    }
+  });
+</script>
 </body>
 </html>
