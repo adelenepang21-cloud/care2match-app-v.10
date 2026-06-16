@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Confirming your account</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border-soft: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --text-base: 16px;
+      --text-lg: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-hover);
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      color: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-link:hover {
+      text-decoration: underline;
+    }
+
+    .callback-page {
+      padding: 48px 20px;
+    }
+
+    .callback-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: var(--text-lg);
+    }
+
+    .status-text {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: var(--text-base);
+    }
+
+    .helper-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .helper-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 16px 20px;
+      }
+
+      .callback-page {
+        padding: 32px 16px;
+      }
+
+      .callback-card {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="logo">Care2Match</a>
+    <div class="top-actions">
+      <a href="login.html" class="top-link">Log in</a>
+    </div>
+  </header>
+
+  <main class="callback-page">
+    <section class="callback-card">
+      <h1>Confirming your account</h1>
+      <p id="statusText" class="status-text">
+        Please wait while we verify your email and prepare your account.
+      </p>
+      <a id="fallbackLink" href="login.html" class="helper-link" style="display: none;">Go to log in</a>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+    async function getProfileForUser(userId) {
+      const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("role, onboarding_complete")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (error) {
+        console.error("PROFILE LOOKUP ERROR:", error);
+        return null;
+      }
+
+      return data;
+    }
+
+    async function routeSignedInUser(user) {
+      const profile = await getProfileForUser(user.id);
+
+      if (!profile) {
+        window.location.href = "signup.html";
+        return;
+      }
+
+      if (profile.role === "caregiver") {
+        window.location.href = profile.onboarding_complete
+          ? "caregiver-dashboard.html"
+          : "onboarding-caregiver.html";
+        return;
+      }
+
+      if (profile.role === "family") {
+        window.location.href = profile.onboarding_complete
+          ? "family-dashboard.html"
+          : "onboarding-family.html";
+        return;
+      }
+
+      window.location.href = "signup.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const statusText = document.getElementById("statusText");
+      const fallbackLink = document.getElementById("fallbackLink");
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+
+      try {
+        if (code) {
+          statusText.textContent = "Verification received. Signing you in...";
+          const { error } = await supabaseClient.auth.exchangeCodeForSession(code);
+
+          if (error) {
+            console.error("CODE EXCHANGE ERROR:", error);
+            statusText.textContent = error.message || "We could not complete verification. Please try logging in.";
+            fallbackLink.style.display = "inline-block";
+            return;
+          }
+        }
+
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+          statusText.textContent = "Your email may be verified, but we could not find an active session. Please log in.";
+          fallbackLink.style.display = "inline-block";
+          return;
+        }
+
+        statusText.textContent = "Email verified. Redirecting you now...";
+        await routeSignedInUser(data.user);
+      } catch (err) {
+        console.error("AUTH CALLBACK ERROR:", err);
+        statusText.textContent = err.message || "Something went wrong while confirming your account.";
+        fallbackLink.style.display = "inline-block";
+      }
+    });
+  </script>
+</body>
+</html>create or replace function public.create_user_profile()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $function$
+begin
+  insert into public.profiles (
+    id,
+    email,
+    role,
+    first_name,
+    last_name,
+    onboarding_complete
+  )
+  values (
+    new.id,
+    new.email,
+    new.raw_user_meta_data ->> 'role',
+    new.raw_user_meta_data ->> 'first_name',
+    new.raw_user_meta_data ->> 'last_name',
+    false
+  )
+  on conflict (id) do nothing;
+
+  return new;
+end;
+$function$;

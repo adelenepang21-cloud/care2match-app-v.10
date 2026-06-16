@@ -5,597 +5,974 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Family Onboarding</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      margin: 0;
-      padding: 0;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 24px;
-      background: white;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1d4ed8;
-    }
-
-    .back-link {
-      color: #2563eb;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .page-wrap {
-      max-width: 760px;
-      margin: 36px auto;
-      padding: 0 20px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    h1 {
-      margin-top: 0;
-      color: #111827;
-      text-align: center;
-    }
-
-    p {
+    .subtext {
       color: #4b5563;
       line-height: 1.6;
-    }
-
-    .photo-upload-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       margin-bottom: 24px;
     }
 
-    .photo-circle {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      border: 2px dashed #93c5fd;
-      background: #eff6ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-      color: #1d4ed8;
-      font-weight: 600;
-      text-align: center;
-      padding: 12px;
-    }
-
-    .photo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .photo-help {
-      margin-top: 10px;
-      font-size: 14px;
+    .help-text {
+      margin-top: 6px;
+      font-size: 13px;
       color: #6b7280;
-      text-align: center;
     }
 
-    .hidden-input {
-      display: none;
+    .range-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-top: 6px;
     }
 
-    .field {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #374151;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 16px;
-      box-sizing: border-box;
-    }
-
-    .interest-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    .schedule-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafafa;
       margin-bottom: 12px;
     }
 
-    .interest-btn {
-      border: 1px solid #cbd5e1;
-      background: white;
-      color: #1f2937;
-      border-radius: 999px;
-      padding: 10px 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .interest-btn.active {
-      background: #2563eb;
-      color: white;
-      border-color: #2563eb;
-    }
-
-    .custom-interest-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .custom-interest-row input {
-      flex: 1;
-    }
-
-    .add-interest-btn {
-      border: none;
-      background: #e5e7eb;
-      color: #111827;
-      border-radius: 8px;
-      padding: 12px 16px;
+    .schedule-title {
       font-weight: 700;
-      cursor: pointer;
+      margin-bottom: 8px;
+      color: #111827;
     }
 
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+    .preview-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
     }
 
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #dbeafe;
-      color: #1e3a8a;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
+    .preview-sub {
+      color: #4b5563;
+      margin: 0 0 6px;
+      line-height: 1.5;
     }
 
-    .chip-remove {
-      border: none;
-      background: transparent;
-      color: #1e3a8a;
-      cursor: pointer;
+    .preview-section {
+      margin-top: 18px;
+    }
+
+    .preview-section h3 {
       font-size: 16px;
-      line-height: 1;
-      padding: 0;
+      margin-bottom: 8px;
     }
 
-    .interest-note {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #374151;
+    .empty-state {
+      color: #9ca3af;
+      font-style: italic;
     }
 
-    .checkbox-row {
-      display: flex;
+    .cropper-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
       align-items: center;
-      gap: 10px;
-      margin-top: 8px;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
     }
 
-    .checkbox-row input {
-      width: auto;
+    .cropper-modal.open {
+      display: flex;
     }
 
-    .submit-btn {
+    .cropper-panel {
+      background: #fff;
+      width: min(900px, 100%);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .cropper-stage {
       width: 100%;
-      padding: 14px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
+      height: min(60vh, 520px);
+      overflow: hidden;
+      background: #e5e7eb;
+      border-radius: 12px;
+      margin: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cropper-stage img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .cropper-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cropper-left,
+    .cropper-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inline-actions-left {
       margin-top: 12px;
+      justify-content: flex-start;
     }
 
-    .submit-btn:hover {
-      background: #1d4ed8;
+    .message.success {
+      color: #166534;
     }
 
-    .message {
-      margin-top: 16px;
-      font-size: 14px;
-      color: #111827;
-      min-height: 20px;
+    .message.error {
+      color: #b91c1c;
+    }
+
+    .cropper-container,
+    .cropper-wrap-box,
+    .cropper-canvas,
+    .cropper-drag-box,
+    .cropper-crop-box,
+    .cropper-view-box {
+      border-radius: 12px;
+    }
+
+    .cropper-canvas {
+      background: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .cropper-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cropper-left,
+      .cropper-right {
+        width: 100%;
+        justify-content: stretch;
+      }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-  <a href="#" id="brandLink" class="logo">Care2Match</a>
-  <div class="top-actions">
-    <a href="login.html" class="login-btn">Log in</a>
-  </div>
-</header>
+    <a href="#" id="brandLink" class="logo">Care2Match</a>
+    <div class="top-actions">
+      <a href="login.html" class="login-btn">Log in</a>
+    </div>
+  </header>
 
   <main class="page-wrap">
-    <section class="card">
-      <h1>Family profile setup</h1>
-      <p style="text-align:center;">
-        Complete the minimum required profile details to unlock the app.
-      </p>
+    <div class="layout">
+      <section class="card">
+        <h1>Family Profile Setup</h1>
+        <p class="subtext">
+          Build your family profile here. Fields marked with <span class="required">*</span> are required to complete your minimum profile and unlock the app.
+        </p>
 
-      <form id="familyProfileForm">
-        <div class="photo-upload-wrap">
-          <label for="profilePhotoInput" class="photo-circle" id="photoCircle">
-            <span id="photoPlaceholder">Add profile photo</span>
-            <img id="photoPreview" alt="Profile preview" style="display:none;" />
-          </label>
-          <input
-            type="file"
-            id="profilePhotoInput"
-            class="hidden-input"
-            accept="image/*"
-            capture="user"
-          />
-          <div class="photo-help">Tap the circle to upload from photos, files, or camera.</div>
+        <div class="required-note">
+          <strong>Minimum profile requirement:</strong> every field with <span class="required">*</span> must be completed before your profile can be saved as complete.
         </div>
 
-        <div class="field">
-          <label for="firstName">First name</label>
-          <input type="text" id="firstName" required />
-        </div>
+        <form id="familyProfileForm">
+          <div class="section-block">
+            <h2>Profile Photo <span class="required">*</span></h2>
+            <div class="photo-upload-wrap">
+              <label for="profilePhotoInput" class="photo-circle" id="photoCircle">
+                <span id="photoPlaceholder">Add profile photo</span>
+                <img id="photoPreview" alt="Profile preview" style="display:none;" />
+              </label>
 
-        <div class="field">
-          <label for="lastName">Last name</label>
-          <input type="text" id="lastName" required />
-        </div>
+              <input
+                type="file"
+                id="profilePhotoInput"
+                class="hidden-input"
+                accept="image/*"
+                capture="user"
+              />
 
-        <div class="field">
-          <label for="age">Age</label>
-          <input type="number" id="age" min="18" max="120" required />
-        </div>
+              <div class="photo-actions">
+                <button type="button" class="small-btn" id="changePhotoBtn">Choose or take photo</button>
+                <button type="button" class="secondary-btn" id="removePhotoBtn">Remove</button>
+              </div>
 
-        <div class="field">
-          <label for="gender">Gender</label>
-          <select id="gender" required>
-            <option value="">Select gender</option>
-            <option value="woman">Woman</option>
-            <option value="man">Man</option>
-            <option value="non-binary">Non-binary</option>
-            <option value="prefer-not-to-say">Prefer not to say</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="location">Location</label>
-          <input type="text" id="location" placeholder="City, Province" required />
-        </div>
-
-        <div class="field">
-          <label for="budget">Budget</label>
-          <input type="number" id="budget" min="1" placeholder="Enter budget" required />
-        </div>
-
-        <div class="field">
-          <label>Choose at least 3 interests</label>
-          <div class="interest-grid">
-            <button type="button" class="interest-btn" data-interest="Music">Music</button>
-            <button type="button" class="interest-btn" data-interest="Cooking">Cooking</button>
-            <button type="button" class="interest-btn" data-interest="Reading">Reading</button>
-            <button type="button" class="interest-btn" data-interest="Exercise">Exercise</button>
-            <button type="button" class="interest-btn" data-interest="Art">Art</button>
-            <button type="button" class="interest-btn" data-interest="Outdoors">Outdoors</button>
-            <button type="button" class="interest-btn" data-interest="Games">Games</button>
-            <button type="button" class="interest-btn" data-interest="Pets">Pets</button>
+              <div class="help-text">
+                Upload from photos or files, or take one with your camera. You can move and crop it before saving.
+              </div>
+            </div>
           </div>
 
-          <div class="custom-interest-row">
-            <input type="text" id="customInterestInput" placeholder="Add another interest" />
-            <button type="button" class="add-interest-btn" id="addInterestBtn">Add</button>
+          <div class="section-block">
+            <h2>Basic information</h2>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="firstName">First name <span class="required">*</span></label>
+                <input type="text" id="firstName" required />
+              </div>
+
+              <div class="field">
+                <label for="lastName">Last name <span class="required">*</span></label>
+                <input type="text" id="lastName" required />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="age">Age <span class="required">*</span></label>
+                <input type="number" id="age" min="18" max="120" required />
+              </div>
+
+              <div class="field">
+                <label for="gender">Gender <span class="required">*</span></label>
+                <select id="gender" required>
+                  <option value="">Select gender</option>
+                  <option value="woman">Woman</option>
+                  <option value="man">Man</option>
+                  <option value="non-binary">Non-binary</option>
+                  <option value="prefer-not-to-say">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="location">Location <span class="required">*</span></label>
+              <input type="text" id="location" placeholder="City, Province" required />
+            </div>
+
+            <div class="field">
+              <label for="familyBio">Family bio</label>
+              <textarea id="familyBio" placeholder="Tell caregivers a little about your family, household, and what kind of support you are looking for."></textarea>
+            </div>
           </div>
 
-          <div class="chips-wrap" id="chipsWrap"></div>
-          <div class="interest-note" id="interestNote">Selected interests: 0</div>
+          <div class="section-block">
+            <h2>Care needs</h2>
+
+            <div class="field">
+              <label>Type of care needed</label>
+              <div class="chip-grid" id="careNeedButtons">
+                <button type="button" class="chip-btn" data-need="Child Care">Child Care</button>
+                <button type="button" class="chip-btn" data-need="Senior Care">Senior Care</button>
+                <button type="button" class="chip-btn" data-need="Disability Support">Disability Support</button>
+                <button type="button" class="chip-btn" data-need="Behavioural Support">Behavioural Support</button>
+                <button type="button" class="chip-btn" data-need="Respite Care">Respite Care</button>
+                <button type="button" class="chip-btn" data-need="Companionship">Companionship</button>
+                <button type="button" class="chip-btn" data-need="Overnight Care">Overnight Care</button>
+                <button type="button" class="chip-btn" data-need="Homework Support">Homework Support</button>
+                <button type="button" class="chip-btn" data-need="Ride Support">Ride Support</button>
+              </div>
+
+              <div class="custom-row">
+                <input type="text" id="customCareNeedInput" placeholder="Add another care need" />
+                <button type="button" class="secondary-btn" id="addCareNeedBtn">Add</button>
+              </div>
+
+              <div class="chips-wrap" id="careNeedChips"></div>
+            </div>
+
+            <div class="field">
+              <label for="budget">Budget <span class="required">*</span></label>
+              <input type="range" id="budget" min="10" max="150" step="1" value="25" />
+              <div class="range-value" id="budgetValue">$25/hour budget</div>
+              <div class="help-text">Choose the hourly budget range you are comfortable offering.</div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Interests <span class="required">*</span></h2>
+
+            <div class="chip-grid" id="interestButtons">
+              <button type="button" class="chip-btn" data-interest="Music">Music</button>
+              <button type="button" class="chip-btn" data-interest="Cooking">Cooking</button>
+              <button type="button" class="chip-btn" data-interest="Reading">Reading</button>
+              <button type="button" class="chip-btn" data-interest="Exercise">Exercise</button>
+              <button type="button" class="chip-btn" data-interest="Art">Art</button>
+              <button type="button" class="chip-btn" data-interest="Outdoors">Outdoors</button>
+              <button type="button" class="chip-btn" data-interest="Games">Games</button>
+              <button type="button" class="chip-btn" data-interest="Pets">Pets</button>
+              <button type="button" class="chip-btn" data-interest="Crafts">Crafts</button>
+            </div>
+
+            <div class="custom-row">
+              <input type="text" id="customInterestInput" placeholder="Add another interest" />
+              <button type="button" class="secondary-btn" id="addInterestBtn">Add</button>
+            </div>
+
+            <div class="chips-wrap" id="interestChips"></div>
+            <div class="help-text" id="interestCountText">Select at least 3 interests to complete your minimum profile.</div>
+          </div>
+
+          <div class="section-block">
+            <h2>Schedule and preferences</h2>
+
+            <div class="field">
+              <label for="scheduleNeeds">Schedule needs</label>
+              <textarea id="scheduleNeeds" placeholder="Example: Weekdays after school, occasional weekends, or overnight support once a month."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="carePreferences">Care preferences</label>
+              <textarea id="carePreferences" placeholder="Share caregiver preferences, language preferences, support style, transportation needs, or anything helpful for matching."></textarea>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="field checkbox-row">
+              <input type="checkbox" id="acceptTerms" />
+              <label for="acceptTerms" style="margin:0;">I accept the terms and requirements <span class="required">*</span></label>
+            </div>
+
+            <button type="submit" class="submit-btn">Save family profile</button>
+            <div id="message" class="message"></div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="preview-card">
+        <h2>Profile Preview</h2>
+        <p class="subtext">This is how your profile will appear to caregivers.</p>
+
+        <div class="preview-header">
+          <div class="preview-avatar" id="previewAvatar">No photo</div>
+          <div>
+            <p class="preview-name" id="previewName">Your Name</p>
+            <p class="preview-sub" id="previewLocation">Location will appear here</p>
+            <p class="preview-sub" id="previewBudget">$25/hour budget</p>
+          </div>
         </div>
 
-        <div class="field checkbox-row">
-          <input type="checkbox" id="acceptTerms" />
-          <label for="acceptTerms">I accept the terms and requirements</label>
+        <div class="preview-section">
+          <h3>Family Bio</h3>
+          <div id="previewBio" class="empty-state">Your family bio will appear here.</div>
         </div>
 
-        <button type="submit" class="submit-btn">Save family profile</button>
-        <div id="message" class="message"></div>
-      </form>
-    </section>
+        <div class="preview-section">
+          <h3>Care Needs</h3>
+          <div class="chips-wrap" id="previewCareNeeds"></div>
+        </div>
+
+        <div class="preview-section">
+          <h3>Interests</h3>
+          <div class="chips-wrap" id="previewInterests"></div>
+        </div>
+
+        <div class="preview-section">
+          <h3>Schedule</h3>
+          <div id="previewSchedule" class="empty-state">Your schedule needs will appear here.</div>
+        </div>
+
+        <div class="preview-section">
+          <h3>Preferences</h3>
+          <div id="previewPreferences" class="empty-state">Your care preferences will appear here.</div>
+        </div>
+      </aside>
+    </div>
   </main>
 
+  <div class="cropper-modal" id="cropperModal">
+    <div class="cropper-panel">
+      <h3>Adjust your profile photo</h3>
+      <p class="help-text">Move and crop your image before saving it to your profile.</p>
+
+      <div class="cropper-stage">
+        <img id="cropperImage" alt="Cropper preview" />
+      </div>
+
+      <div class="cropper-actions">
+        <div class="cropper-left">
+          <button type="button" class="secondary-btn" id="zoomInBtn">Zoom in</button>
+          <button type="button" class="secondary-btn" id="zoomOutBtn">Zoom out</button>
+          <button type="button" class="secondary-btn" id="rotateBtn">Rotate</button>
+        </div>
+
+        <div class="cropper-right">
+          <button type="button" class="secondary-btn" id="cancelCropBtn">Cancel</button>
+          <button type="button" class="small-btn" id="saveCropBtn">Use this photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
-  </script>
 
-  <script>
-  document.addEventListener("DOMContentLoaded", async function () {
-    const form = document.getElementById("familyProfileForm");
-    const message = document.getElementById("message");
-    const photoInput = document.getElementById("profilePhotoInput");
-    const photoPreview = document.getElementById("photoPreview");
-    const photoPlaceholder = document.getElementById("photoPlaceholder");
+    async function routeToDashboardFromBrand() {
+      const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
 
-    const firstNameInput = document.getElementById("firstName");
-    const lastNameInput = document.getElementById("lastName");
-    const ageInput = document.getElementById("age");
-    const genderInput = document.getElementById("gender");
-    const locationInput = document.getElementById("location");
-    const budgetInput = document.getElementById("budget");
-    const acceptTermsInput = document.getElementById("acceptTerms");
-
-    const interestButtons = document.querySelectorAll(".interest-btn");
-    const customInterestInput = document.getElementById("customInterestInput");
-    const addInterestBtn = document.getElementById("addInterestBtn");
-    const chipsWrap = document.getElementById("chipsWrap");
-    const interestNote = document.getElementById("interestNote");
-
-    let selectedPhotoFile = null;
-    let localPhotoPreviewUrl = "";
-    let selectedInterests = [];
-
-    try {
-      const { data, error } = await supabaseClient.auth.getUser();
-
-      if (error || !data.user) {
+      if (userError || !user) {
         window.location.href = "login.html";
         return;
       }
-    } catch (err) {
-      console.error(err);
-      window.location.href = "login.html";
-      return;
-    }
 
-    function setMessage(text, isError = false) {
-      message.textContent = text;
-      message.style.color = isError ? "#b91c1c" : "#111827";
-    }
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
 
-    function updateInterestNote() {
-      interestNote.textContent = "Selected interests: " + selectedInterests.length;
-    }
-
-    function syncInterestButtons() {
-      interestButtons.forEach((button) => {
-        const isActive = selectedInterests.some(
-          (interest) => interest.toLowerCase() === button.dataset.interest.toLowerCase()
-        );
-        button.classList.toggle("active", isActive);
-      });
-    }
-
-    function renderChips() {
-      chipsWrap.innerHTML = "";
-
-      selectedInterests.forEach((interest) => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
-        chip.innerHTML = `
-          <span>${interest}</span>
-          <button type="button" class="chip-remove" data-interest="${interest}">&times;</button>
-        `;
-        chipsWrap.appendChild(chip);
-      });
-
-      updateInterestNote();
-
-      chipsWrap.querySelectorAll(".chip-remove").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          const interest = btn.dataset.interest;
-          selectedInterests = selectedInterests.filter(
-            (item) => item.toLowerCase() !== interest.toLowerCase()
-          );
-          syncInterestButtons();
-          renderChips();
-        });
-      });
-    }
-
-    function addInterest(value) {
-      const cleaned = value.trim();
-      if (!cleaned) return;
-
-      const exists = selectedInterests.some(
-        (item) => item.toLowerCase() === cleaned.toLowerCase()
-      );
-
-      if (exists) {
-        customInterestInput.value = "";
+      if (profileError || !profile) {
+        window.location.href = "login.html";
         return;
       }
 
-      selectedInterests.push(cleaned);
-      customInterestInput.value = "";
-      syncInterestButtons();
-      renderChips();
+      if (profile.role === "caregiver") {
+        window.location.href = "caregiver-dashboard.html";
+      } else if (profile.role === "family") {
+        window.location.href = "family-dashboard.html";
+      } else {
+        window.location.href = "login.html";
+      }
     }
 
-    interestButtons.forEach((button) => {
-      button.addEventListener("click", function () {
-        const interest = button.dataset.interest;
-        const exists = selectedInterests.some(
-          (item) => item.toLowerCase() === interest.toLowerCase()
-        );
+    function setupBrandLinkRouting() {
+      const brandLink = document.getElementById("brandLink");
+      if (!brandLink) return;
 
-        if (exists) {
-          selectedInterests = selectedInterests.filter(
-            (item) => item.toLowerCase() !== interest.toLowerCase()
-          );
-        } else {
-          selectedInterests.push(interest);
-        }
-
-        syncInterestButtons();
-        renderChips();
-      });
-    });
-
-    addInterestBtn.addEventListener("click", function () {
-      addInterest(customInterestInput.value);
-    });
-
-    customInterestInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
+      brandLink.addEventListener("click", function (event) {
         event.preventDefault();
-        addInterest(customInterestInput.value);
-      }
-    });
+        routeToDashboardFromBrand();
+      });
+    }
+  </script>
 
-    photoInput.addEventListener("change", function () {
-      const file = photoInput.files[0];
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const form = document.getElementById("familyProfileForm");
+      const message = document.getElementById("message");
 
-      if (!file) return;
+      const profilePhotoInput = document.getElementById("profilePhotoInput");
+      const changePhotoBtn = document.getElementById("changePhotoBtn");
+      const removePhotoBtn = document.getElementById("removePhotoBtn");
+      const photoPreview = document.getElementById("photoPreview");
+      const photoPlaceholder = document.getElementById("photoPlaceholder");
+      const previewAvatar = document.getElementById("previewAvatar");
 
-      if (!file.type.startsWith("image/")) {
-        setMessage("Please choose a valid image file.", true);
-        return;
-      }
+      const cropperModal = document.getElementById("cropperModal");
+      const cropperImage = document.getElementById("cropperImage");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const rotateBtn = document.getElementById("rotateBtn");
+      const cancelCropBtn = document.getElementById("cancelCropBtn");
+      const saveCropBtn = document.getElementById("saveCropBtn");
 
-      selectedPhotoFile = file;
+      const firstName = document.getElementById("firstName");
+      const lastName = document.getElementById("lastName");
+      const age = document.getElementById("age");
+      const gender = document.getElementById("gender");
+      const locationInput = document.getElementById("location");
+      const familyBio = document.getElementById("familyBio");
+      const budget = document.getElementById("budget");
+      const budgetValue = document.getElementById("budgetValue");
+      const scheduleNeeds = document.getElementById("scheduleNeeds");
+      const carePreferences = document.getElementById("carePreferences");
+      const acceptTerms = document.getElementById("acceptTerms");
 
-      if (localPhotoPreviewUrl) {
-        URL.revokeObjectURL(localPhotoPreviewUrl);
-      }
+      const careNeedButtons = document.querySelectorAll("#careNeedButtons .chip-btn");
+      const customCareNeedInput = document.getElementById("customCareNeedInput");
+      const addCareNeedBtn = document.getElementById("addCareNeedBtn");
+      const careNeedChips = document.getElementById("careNeedChips");
 
-      localPhotoPreviewUrl = URL.createObjectURL(file);
-      photoPreview.src = localPhotoPreviewUrl;
-      photoPreview.style.display = "block";
-      photoPlaceholder.style.display = "none";
-      setMessage("");
-    });
+      const interestButtons = document.querySelectorAll("#interestButtons .chip-btn");
+      const customInterestInput = document.getElementById("customInterestInput");
+      const addInterestBtn = document.getElementById("addInterestBtn");
+      const interestChips = document.getElementById("interestChips");
+      const interestCountText = document.getElementById("interestCountText");
 
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
+      const previewName = document.getElementById("previewName");
+      const previewLocation = document.getElementById("previewLocation");
+      const previewBudget = document.getElementById("previewBudget");
+      const previewBio = document.getElementById("previewBio");
+      const previewCareNeeds = document.getElementById("previewCareNeeds");
+      const previewInterests = document.getElementById("previewInterests");
+      const previewSchedule = document.getElementById("previewSchedule");
+      const previewPreferences = document.getElementById("previewPreferences");
 
-      const firstName = firstNameInput.value.trim();
-      const lastName = lastNameInput.value.trim();
-      const age = ageInput.value.trim();
-      const gender = genderInput.value;
-      const location = locationInput.value.trim();
-      const budget = budgetInput.value.trim();
-      const acceptTerms = acceptTermsInput.checked;
+      let cropper = null;
+      let croppedPhotoBlob = null;
+      let localPreviewUrl = "";
+      let profilePhotoPath = "";
+      let profilePhotoUrl = "";
 
-      if (!selectedPhotoFile) {
-        setMessage("Please upload a profile photo.", true);
-        return;
-      }
-
-      if (!firstName || !lastName || !age || !gender || !location || !budget) {
-        setMessage("Please complete all required fields.", true);
-        return;
-      }
-
-      if (selectedInterests.length < 3) {
-        setMessage("Please choose at least 3 interests.", true);
-        return;
-      }
-
-      if (!acceptTerms) {
-        setMessage("You must accept the terms.", true);
-        return;
-      }
-
-      setMessage("Uploading photo and saving profile...");
+      let selectedCareNeeds = [];
+      let selectedInterests = [];
+      let currentUser = null;
 
       try {
-        const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+        const { data, error } = await supabaseClient.auth.getUser();
 
-        if (userError || !userData.user) {
-          setMessage("User session not found.", true);
+        if (error || !data.user) {
+          window.location.href = "login.html";
           return;
         }
 
-        const user = userData.user;
-        const bucketName = "profile-photos";
-        const fileExtension = selectedPhotoFile.name.split(".").pop() || "jpg";
-        const filePath = `families/${user.id}/${Date.now()}-profile.${fileExtension}`;
+        currentUser = data.user;
+      } catch (err) {
+        console.error(err);
+        window.location.href = "login.html";
+        return;
+      }
+
+      setupBrandLinkRouting();
+
+      function setMessage(text, isError = false) {
+        message.textContent = text;
+        message.classList.remove("success", "error");
+        if (text) {
+          message.classList.add(isError ? "error" : "success");
+        }
+      }
+
+      function updateBudgetLabel() {
+        budgetValue.textContent = "$" + budget.value + "/hour budget";
+        previewBudget.textContent = "$" + budget.value + "/hour budget";
+      }
+
+      function renderChipList(items, target) {
+        target.innerHTML = "";
+
+        if (!items.length) {
+          target.innerHTML = '<span class="empty-state">Nothing added yet.</span>';
+          return;
+        }
+
+        items.forEach((item) => {
+          const chip = document.createElement("div");
+          chip.className = "chip";
+          chip.textContent = item;
+          target.appendChild(chip);
+        });
+      }
+
+      function addUniqueValue(list, value) {
+        const cleaned = value.trim();
+        if (!cleaned) return list;
+
+        const exists = list.some((item) => item.toLowerCase() === cleaned.toLowerCase());
+        if (exists) return list;
+
+        return [...list, cleaned];
+      }
+
+      function removeValueCaseInsensitive(list, value) {
+        return list.filter((item) => item.toLowerCase() !== value.toLowerCase());
+      }
+
+      function syncActiveButtons(buttons, values, dataAttr) {
+        buttons.forEach((btn) => {
+          const val = btn.getAttribute(dataAttr);
+          const active = values.some((item) => item.toLowerCase() === val.toLowerCase());
+          btn.classList.toggle("active", active);
+        });
+      }
+
+      function renderEditableChips(values, container, onRemove) {
+        container.innerHTML = "";
+
+        values.forEach((value) => {
+          const chip = document.createElement("div");
+          chip.className = "chip";
+          chip.innerHTML = `
+            <span>${value}</span>
+            <button type="button" class="chip-remove" data-value="${value}">&times;</button>
+          `;
+          container.appendChild(chip);
+        });
+
+        container.querySelectorAll(".chip-remove").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            onRemove(btn.dataset.value);
+          });
+        });
+      }
+
+      function renderPreview() {
+        const fullName = [firstName.value.trim(), lastName.value.trim()].filter(Boolean).join(" ");
+        previewName.textContent = fullName || "Your name";
+
+        previewLocation.textContent = locationInput.value.trim()
+          ? `${locationInput.value.trim()} • Age ${age.value || "—"} • ${gender.value || "Gender not set"}`
+          : "Location, age, and gender will appear here";
+
+        previewBio.textContent = familyBio.value.trim() || "Your family bio will appear here.";
+        previewSchedule.textContent = scheduleNeeds.value.trim() || "Your schedule needs will appear here.";
+        previewPreferences.textContent = carePreferences.value.trim() || "Your care preferences will appear here.";
+
+        if (localPreviewUrl) {
+          previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
+        } else if (profilePhotoUrl) {
+          previewAvatar.innerHTML = `<img src="${profilePhotoUrl}" alt="Profile preview" />`;
+        } else {
+          previewAvatar.textContent = "No photo";
+        }
+
+        renderChipList(selectedCareNeeds, previewCareNeeds);
+        renderChipList(selectedInterests, previewInterests);
+      }
+
+      function openCropperWithFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          setMessage("Please choose a valid image file.", true);
+          return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+          cropperImage.src = event.target.result;
+          cropperModal.classList.add("open");
+
+          if (cropper) cropper.destroy();
+
+          cropper = new Cropper(cropperImage, {
+            aspectRatio: 1,
+            viewMode: 1,
+            dragMode: "move",
+            autoCropArea: 1,
+            responsive: true,
+            background: true,
+            modal: true,
+            guides: true,
+            center: true,
+            highlight: true,
+            movable: true,
+            zoomable: true,
+            scalable: false,
+            rotatable: true
+          });
+        };
+
+        reader.readAsDataURL(file);
+      }
+
+      function setPreviewFromBlob(blob) {
+        if (localPreviewUrl) {
+          URL.revokeObjectURL(localPreviewUrl);
+        }
+
+        localPreviewUrl = URL.createObjectURL(blob);
+        photoPreview.src = localPreviewUrl;
+        photoPreview.style.display = "block";
+        photoPlaceholder.style.display = "none";
+        previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
+      }
+
+      function rerenderCareNeedChips() {
+        renderEditableChips(selectedCareNeeds, careNeedChips, function (valueToRemove) {
+          selectedCareNeeds = removeValueCaseInsensitive(selectedCareNeeds, valueToRemove);
+          syncActiveButtons(careNeedButtons, selectedCareNeeds, "data-need");
+          rerenderCareNeedChips();
+          renderPreview();
+        });
+      }
+
+      function rerenderInterestChips() {
+        renderEditableChips(selectedInterests, interestChips, function (valueToRemove) {
+          selectedInterests = removeValueCaseInsensitive(selectedInterests, valueToRemove);
+          syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+          rerenderInterestChips();
+          interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+          renderPreview();
+        });
+      }
+
+      async function loadExistingProfile() {
+        const { data, error } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+
+        if (error || !data) return;
+
+        firstName.value = data.first_name || "";
+        lastName.value = data.last_name || "";
+        age.value = data.age || "";
+        gender.value = data.gender || "";
+        locationInput.value = data.location || "";
+        familyBio.value = data.bio || "";
+        budget.value = data.budget || 25;
+        scheduleNeeds.value = data.schedule_needs || "";
+        carePreferences.value = data.preferences || "";
+        acceptTerms.checked = !!data.accepted_terms;
+
+        selectedInterests = Array.isArray(data.interests) ? data.interests : [];
+        selectedCareNeeds = Array.isArray(data.care_types_needed) ? data.care_types_needed : [];
+        profilePhotoUrl = data.profile_photo_url || "";
+        profilePhotoPath = data.profile_photo_path || "";
+
+        if (profilePhotoUrl) {
+          photoPreview.src = profilePhotoUrl;
+          photoPreview.style.display = "block";
+          photoPlaceholder.style.display = "none";
+        }
+
+        syncActiveButtons(careNeedButtons, selectedCareNeeds, "data-need");
+        syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+
+        rerenderCareNeedChips();
+        rerenderInterestChips();
+        updateBudgetLabel();
+        renderPreview();
+      }
+
+      async function uploadProfilePhoto(userId) {
+        if (!croppedPhotoBlob) {
+          return { path: profilePhotoPath, url: profilePhotoUrl };
+        }
+
+        const profilePhotoBucket = "profile-photos";
+        const nextPath = `${userId}/family-profile-${Date.now()}.jpg`;
+        const profilePhotoFile = new File([croppedPhotoBlob], "family-profile.jpg", { type: "image/jpeg" });
 
         const { error: uploadError } = await supabaseClient.storage
-          .from(bucketName)
-          .upload(filePath, selectedPhotoFile, {
+          .from(profilePhotoBucket)
+          .upload(nextPath, profilePhotoFile, {
             cacheControl: "3600",
             upsert: true
           });
 
-        if (uploadError) {
-          setMessage(uploadError.message, true);
-          return;
-        }
+        if (uploadError) throw uploadError;
 
         const { data: publicUrlData } = supabaseClient.storage
-          .from(bucketName)
-          .getPublicUrl(filePath);
+          .from(profilePhotoBucket)
+          .getPublicUrl(nextPath);
 
-        const profilePhotoUrl = publicUrlData.publicUrl;
-        const existingMetadata = user.user_metadata || {};
+        return {
+          path: nextPath,
+          url: publicUrlData.publicUrl
+        };
+      }
 
-        const { error: updateError } = await supabaseClient.auth.updateUser({
-          data: {
-            ...existingMetadata,
-            role: "family",
-            first_name: firstName,
-            last_name: lastName,
-            age: Number(age),
-            gender: gender,
-            location: location,
-            budget: Number(budget),
-            profile_photo: profilePhotoUrl,
-            interests: selectedInterests,
-            accepted_terms: true,
-            minimum_profile_complete: true
+      profilePhotoInput.addEventListener("change", function () {
+        const file = profilePhotoInput.files[0];
+        if (file) openCropperWithFile(file);
+      });
+
+      changePhotoBtn.addEventListener("click", function () {
+        profilePhotoInput.click();
+      });
+
+      removePhotoBtn.addEventListener("click", function () {
+        croppedPhotoBlob = null;
+        profilePhotoPath = "";
+        profilePhotoUrl = "";
+        profilePhotoInput.value = "";
+        photoPreview.removeAttribute("src");
+        photoPreview.style.display = "none";
+        photoPlaceholder.style.display = "block";
+        previewAvatar.textContent = "No photo";
+
+        if (localPreviewUrl) {
+          URL.revokeObjectURL(localPreviewUrl);
+          localPreviewUrl = "";
+        }
+
+        renderPreview();
+      });
+
+      zoomInBtn.addEventListener("click", function () {
+        if (cropper) cropper.zoom(0.1);
+      });
+
+      zoomOutBtn.addEventListener("click", function () {
+        if (cropper) cropper.zoom(-0.1);
+      });
+
+      rotateBtn.addEventListener("click", function () {
+        if (cropper) cropper.rotate(90);
+      });
+
+      cancelCropBtn.addEventListener("click", function () {
+        cropperModal.classList.remove("open");
+
+        if (cropper) {
+          cropper.destroy();
+          cropper = null;
+        }
+
+        if (!croppedPhotoBlob) {
+          profilePhotoInput.value = "";
+        }
+      });
+
+      saveCropBtn.addEventListener("click", function () {
+        if (!cropper) return;
+
+        cropper.getCroppedCanvas({
+          width: 600,
+          height: 600,
+          imageSmoothingQuality: "high",
+          fillColor: "#ffffff"
+        }).toBlob((blob) => {
+          if (!blob) {
+            setMessage("Unable to crop image. Please try again.", true);
+            return;
           }
-        });
 
-        if (updateError) {
-          setMessage(updateError.message, true);
+          croppedPhotoBlob = blob;
+          setPreviewFromBlob(blob);
+          cropperModal.classList.remove("open");
+          cropper.destroy();
+          cropper = null;
+          setMessage("");
+        }, "image/jpeg", 0.92);
+      });
+
+      budget.addEventListener("input", function () {
+        updateBudgetLabel();
+        renderPreview();
+      });
+
+      [firstName, lastName, age, gender, locationInput, familyBio, scheduleNeeds, carePreferences].forEach((field) => {
+        field.addEventListener("input", renderPreview);
+        field.addEventListener("change", renderPreview);
+      });
+
+      careNeedButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const value = button.dataset.need;
+          const exists = selectedCareNeeds.some((item) => item.toLowerCase() === value.toLowerCase());
+
+          selectedCareNeeds = exists
+            ? removeValueCaseInsensitive(selectedCareNeeds, value)
+            : addUniqueValue(selectedCareNeeds, value);
+
+          syncActiveButtons(careNeedButtons, selectedCareNeeds, "data-need");
+          rerenderCareNeedChips();
+          renderPreview();
+        });
+      });
+
+      addCareNeedBtn.addEventListener("click", function () {
+        selectedCareNeeds = addUniqueValue(selectedCareNeeds, customCareNeedInput.value);
+        customCareNeedInput.value = "";
+        syncActiveButtons(careNeedButtons, selectedCareNeeds, "data-need");
+        rerenderCareNeedChips();
+        renderPreview();
+      });
+
+      customCareNeedInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          addCareNeedBtn.click();
+        }
+      });
+
+      interestButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const value = button.dataset.interest;
+          const exists = selectedInterests.some((item) => item.toLowerCase() === value.toLowerCase());
+
+          selectedInterests = exists
+            ? removeValueCaseInsensitive(selectedInterests, value)
+            : addUniqueValue(selectedInterests, value);
+
+          syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+          rerenderInterestChips();
+          interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+          renderPreview();
+        });
+      });
+
+      addInterestBtn.addEventListener("click", function () {
+        selectedInterests = addUniqueValue(selectedInterests, customInterestInput.value);
+        customInterestInput.value = "";
+        syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+        rerenderInterestChips();
+        interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+        renderPreview();
+      });
+
+      customInterestInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          addInterestBtn.click();
+        }
+      });
+
+      updateBudgetLabel();
+      renderPreview();
+      await loadExistingProfile();
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const requiredMissing = [];
+
+        if (!croppedPhotoBlob && !profilePhotoUrl) requiredMissing.push("profile photo");
+        if (!firstName.value.trim()) requiredMissing.push("first name");
+        if (!lastName.value.trim()) requiredMissing.push("last name");
+        if (!age.value.trim()) requiredMissing.push("age");
+        if (!gender.value) requiredMissing.push("gender");
+        if (!locationInput.value.trim()) requiredMissing.push("location");
+        if (!budget.value) requiredMissing.push("budget");
+        if (selectedInterests.length < 3) requiredMissing.push("at least 3 interests");
+        if (!acceptTerms.checked) requiredMissing.push("accepted terms");
+
+        if (requiredMissing.length) {
+          setMessage("Please complete the required fields: " + requiredMissing.join(", ") + ".", true);
           return;
         }
 
-        setMessage("Profile completed successfully.");
-        window.location.href = "index.html";
-      } catch (err) {
-        console.error("FAMILY PROFILE ERROR:", err);
-        setMessage(err.message || "Unexpected error.", true);
-      }
-    });
+        setMessage("Uploading photo and saving profile...");
 
-    updateInterestNote();
-    syncInterestButtons();
-    renderChips();
-  });
-</script>
+        try {
+          const uploadedPhoto = await uploadProfilePhoto(currentUser.id);
+          profilePhotoPath = uploadedPhoto.path;
+          profilePhotoUrl = uploadedPhoto.url;
+
+          const profilePayload = {
+            id: currentUser.id,
+            role: "family",
+            first_name: firstName.value.trim(),
+            last_name: lastName.value.trim(),
+            age: Number(age.value),
+            gender: gender.value,
+            location: locationInput.value.trim(),
+            bio: familyBio.value.trim(),
+            budget: Number(budget.value),
+            profile_photo_url: profilePhotoUrl,
+            profile_photo_path: profilePhotoPath,
+            interests: selectedInterests,
+            care_types_needed: selectedCareNeeds,
+            schedule_needs: scheduleNeeds.value.trim(),
+            preferences: carePreferences.value.trim(),
+            accepted_terms: true,
+            onboarding_complete: true,
+            minimum_profile_complete: true,
+            updated_at: new Date().toISOString()
+          };
+
+          const { error: profileError } = await supabaseClient
+            .from("profiles")
+            .upsert(profilePayload, { onConflict: "id" });
+
+          if (profileError) {
+            setMessage(profileError.message, true);
+            return;
+          }
+
+          setMessage("Profile completed successfully.");
+          window.location.href = "family-dashboard.html";
+        } catch (err) {
+          console.error(err);
+          setMessage(err.message || "Unexpected error.", true);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

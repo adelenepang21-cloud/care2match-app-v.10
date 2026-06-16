@@ -610,6 +610,76 @@ main {
   margin-bottom: var(--space-2);
 }
 
+/* Cropper */
+
+.cropper-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.cropper-modal.open {
+  display: flex;
+}
+
+.cropper-panel {
+  background: var(--color-surface);
+  width: min(900px, 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-panel);
+}
+
+.cropper-stage {
+  width: 100%;
+  height: min(60vh, 520px);
+  overflow: hidden;
+  background: #e5e7eb;
+  border-radius: 12px;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cropper-stage img {
+  display: block;
+  max-width: 100%;
+}
+
+.cropper-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.cropper-left,
+.cropper-right {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.cropper-container,
+.cropper-wrap-box,
+.cropper-canvas,
+.cropper-drag-box,
+.cropper-crop-box,
+.cropper-view-box {
+  border-radius: 12px;
+}
+
+.cropper-canvas {
+  background: #ffffff;
+}
+
 /* Tablet */
 
 @media (min-width: 768px) {

@@ -39,6 +39,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       padding: 18px 24px;
       background: var(--surface);
       border-bottom: 1px solid var(--border-soft);
@@ -48,23 +49,36 @@
       font-size: 22px;
       font-weight: 700;
       color: var(--primary-hover);
+      text-decoration: none;
     }
 
-    .back-link,
+    .logo:hover {
+      color: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-link,
     .small-link {
       color: var(--primary);
       text-decoration: none;
       font-weight: 600;
     }
 
-    .back-link:hover,
+    .top-link:hover,
     .small-link:hover {
       text-decoration: underline;
     }
 
-    .back-link:focus-visible,
+    .top-link:focus-visible,
     .small-link:focus-visible,
     .primary-btn:focus-visible,
+    .logo:focus-visible,
     input:focus-visible {
       outline: 3px solid var(--primary);
       outline-offset: 3px;
@@ -179,11 +193,12 @@
 </head>
 <body>
   <header class="topbar">
-  <a href="#" id="brandLink" class="logo">Care2Match</a>
-  <div class="top-actions">
-    <a href="login.html" class="login-btn">Log in</a>
-  </div>
-</header>
+    <a href="#" id="brandLink" class="logo">Care2Match</a>
+    <div class="top-actions">
+      <a href="login.html" class="top-link">Log in</a>
+      <a href="signup.html" class="top-link">Back</a>
+    </div>
+  </header>
 
   <main class="auth-page">
     <section class="auth-card">
@@ -229,48 +244,121 @@
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
-    const familySignupForm = document.getElementById("familySignupForm");
-    const familySignupMessage = document.getElementById("familySignupMessage");
+    async function getProfileForUser(userId) {
+      const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("role, onboarding_complete")
+        .eq("id", userId)
+        .maybeSingle();
 
-    familySignupForm.addEventListener("submit", async function (event) {
-      event.preventDefault();
+      if (error) {
+        console.error("PROFILE LOOKUP ERROR:", error);
+        return null;
+      }
 
-      const firstName = document.getElementById("family-first-name").value.trim();
-      const lastName = document.getElementById("family-last-name").value.trim();
-      const email = document.getElementById("family-email").value.trim();
-      const password = document.getElementById("family-password").value;
+      return data;
+    }
 
-      familySignupMessage.textContent = "Creating account...";
+    async function routeSignedInUser(user) {
+      const profile = await getProfileForUser(user.id);
+
+      if (!profile) {
+        window.location.href = "signup.html";
+        return;
+      }
+
+      if (profile.role === "caregiver") {
+        window.location.href = profile.onboarding_complete
+          ? "caregiver-dashboard.html"
+          : "onboarding-caregiver.html";
+        return;
+      }
+
+      if (profile.role === "family") {
+        window.location.href = profile.onboarding_complete
+          ? "family-dashboard.html"
+          : "onboarding-family.html";
+        return;
+      }
+
+      window.location.href = "signup.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const familySignupForm = document.getElementById("familySignupForm");
+      const familySignupMessage = document.getElementById("familySignupMessage");
+      const brandLink = document.getElementById("brandLink");
+
+      brandLink.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        try {
+          const { data, error } = await supabaseClient.auth.getUser();
+
+          if (error || !data.user) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          await routeSignedInUser(data.user);
+        } catch (err) {
+          console.error("BRAND ROUTE ERROR:", err);
+          window.location.href = "index.html";
+        }
+      });
 
       try {
-        const { data, error } = await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: "http://127.0.0.1:5500/verify-email.html",
-            data: {
-              first_name: firstName,
-              last_name: lastName,
-              role: "family"
-            }
-          }
-        });
+        const { data, error } = await supabaseClient.auth.getUser();
 
-        if (error) {
-          familySignupMessage.textContent = error.message;
+        if (!error && data.user) {
+          await routeSignedInUser(data.user);
           return;
         }
-
-        if (!data || !data.user) {
-          familySignupMessage.textContent = "No user was returned from signup.";
-          return;
-        }
-
-        familySignupMessage.textContent = "Account created. Please verify your email before logging in.";
-        window.location.href = "verify-email.html?email=" + encodeURIComponent(email);
       } catch (err) {
-        familySignupMessage.textContent = err.message || "Unexpected error during signup.";
+        console.error("PRE-SIGNUP SESSION CHECK ERROR:", err);
       }
+
+      familySignupForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const firstName = document.getElementById("family-first-name").value.trim();
+        const lastName = document.getElementById("family-last-name").value.trim();
+        const email = document.getElementById("family-email").value.trim();
+        const password = document.getElementById("family-password").value;
+
+        familySignupMessage.textContent = "Creating account...";
+
+        try {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: "http://127.0.0.1:5500/auth-callback.html",
+              data: {
+                first_name: firstName,
+                last_name: lastName,
+                role: "family"
+              }
+            }
+          });
+
+          if (error) {
+            familySignupMessage.textContent = error.message;
+            return;
+          }
+
+          if (!data || !data.user) {
+            familySignupMessage.textContent = "No user was returned from signup.";
+            return;
+          }
+
+          familySignupMessage.textContent = "Account created. Please verify your email before logging in.";
+          window.location.href = "verify-email.html?email=" + encodeURIComponent(email);
+        } catch (err) {
+          console.error("FAMILY SIGNUP ERROR:", err);
+          familySignupMessage.textContent = err.message || "Unexpected error during signup.";
+        }
+      });
     });
   </script>
 </body>

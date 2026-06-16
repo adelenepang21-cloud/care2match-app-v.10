@@ -31,6 +31,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       padding: 18px 24px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -40,20 +41,57 @@
       font-size: 22px;
       font-weight: 700;
       color: var(--primary-hover);
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      color: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-link,
+    .top-btn {
+      text-decoration: none;
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
     }
 
     .top-link {
       color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
+      background: transparent;
     }
 
     .top-link:hover {
       text-decoration: underline;
     }
 
+    .top-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .top-btn:hover {
+      background: var(--primary-hover);
+    }
+
     .top-link:focus-visible,
-    .choice-link:focus-visible {
+    .top-btn:focus-visible,
+    .choice-link:focus-visible,
+    .logo:focus-visible {
       outline: 3px solid var(--primary);
       outline-offset: 3px;
       border-radius: 6px;
@@ -93,6 +131,7 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       box-shadow: var(--shadow);
+      border: 1px solid var(--border);
     }
 
     .choice-card h2 {
@@ -124,8 +163,12 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">Care2Match</div>
-    <a href="#" id="brandLink" class="logo">Care2Match</a>
+    <a href="#" id="brandLink" class="logo" aria-label="Care2Match home">Care2Match</a>
+
+    <div class="top-actions" id="topActions">
+      <a href="login.html" class="top-link">Log in</a>
+      <a href="index.html" class="top-link">Back</a>
+    </div>
   </header>
 
   <main class="page-wrap">
@@ -154,5 +197,123 @@
       </article>
     </section>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+    async function getProfileForUser(userId) {
+      const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("role, onboarding_complete")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (error) {
+        console.error("PROFILE LOOKUP ERROR:", error);
+        return null;
+      }
+
+      return data;
+    }
+
+    async function routeSignedInUser(user) {
+      const profile = await getProfileForUser(user.id);
+
+      if (!profile) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (profile.role === "caregiver") {
+        window.location.href = profile.onboarding_complete
+          ? "caregiver-dashboard.html"
+          : "onboarding-caregiver.html";
+        return;
+      }
+
+      if (profile.role === "family") {
+        window.location.href = profile.onboarding_complete
+          ? "family-dashboard.html"
+          : "onboarding-family.html";
+        return;
+      }
+
+      window.location.href = "login.html";
+    }
+
+    function renderSignedOutActions() {
+      const topActions = document.getElementById("topActions");
+      topActions.innerHTML = `
+        <a href="login.html" class="top-link">Log in</a>
+        <a href="index.html" class="top-link">Back</a>
+      `;
+    }
+
+    function renderSignedInActions(profile) {
+      const topActions = document.getElementById("topActions");
+
+      let accountHref = "login.html";
+      if (profile?.role === "caregiver") {
+        accountHref = profile.onboarding_complete ? "caregiver-dashboard.html" : "onboarding-caregiver.html";
+      } else if (profile?.role === "family") {
+        accountHref = profile.onboarding_complete ? "family-dashboard.html" : "onboarding-family.html";
+      }
+
+      topActions.innerHTML = `
+        <a href="${accountHref}" class="top-link">My account</a>
+        <button type="button" id="logoutBtn" class="top-btn">Log out</button>
+      `;
+
+      document.getElementById("logoutBtn").addEventListener("click", async function () {
+        const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+
+        if (error) {
+          console.error("SIGN OUT ERROR:", error);
+        }
+
+        window.location.href = "index.html";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const brandLink = document.getElementById("brandLink");
+
+      brandLink.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        try {
+          const { data, error } = await supabaseClient.auth.getUser();
+
+          if (error || !data.user) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          await routeSignedInUser(data.user);
+        } catch (err) {
+          console.error("BRAND ROUTE ERROR:", err);
+          window.location.href = "index.html";
+        }
+      });
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+          renderSignedOutActions();
+          return;
+        }
+
+        const profile = await getProfileForUser(data.user.id);
+        renderSignedInActions(profile);
+      } catch (err) {
+        console.error("SIGNUP CHOICE SESSION ERROR:", err);
+        renderSignedOutActions();
+      }
+    });
+  </script>
 </body>
 </html>

@@ -86,6 +86,8 @@
       display: flex;
       align-items: center;
       gap: var(--space-3);
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .btn {
@@ -98,6 +100,8 @@
       text-decoration: none;
       font-weight: 600;
       font-size: var(--text-sm);
+      border: none;
+      cursor: pointer;
     }
 
     .btn-secondary {
@@ -277,9 +281,9 @@
 </head>
 <body>
   <header class="topbar">
-    <a href="index.html" class="logo" aria-label="Care2Match home">Care2Match</a>
+    <a href="#" id="brandLink" class="logo" aria-label="Care2Match home">Care2Match</a>
 
-    <div class="top-actions">
+    <div class="top-actions" id="topActions">
       <a href="login.html" class="btn btn-secondary">Log in</a>
       <a href="signup.html" class="btn btn-primary">Sign up</a>
     </div>
@@ -356,5 +360,125 @@
       <p>Care2Match</p>
     </footer>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+    async function getProfileForUser(userId) {
+      const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("role, onboarding_complete")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (error) {
+        console.error("PROFILE LOOKUP ERROR:", error);
+        return null;
+      }
+
+      return data;
+    }
+
+    async function routeSignedInUser(user) {
+      const profile = await getProfileForUser(user.id);
+
+      if (!profile) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (profile.role === "caregiver") {
+        window.location.href = profile.onboarding_complete
+          ? "caregiver-dashboard.html"
+          : "onboarding-caregiver.html";
+        return;
+      }
+
+      if (profile.role === "family") {
+        window.location.href = profile.onboarding_complete
+          ? "family-dashboard.html"
+          : "onboarding-family.html";
+        return;
+      }
+
+      window.location.href = "login.html";
+    }
+
+    function renderSignedOutActions() {
+      const topActions = document.getElementById("topActions");
+      topActions.innerHTML = `
+        <a href="login.html" class="btn btn-secondary">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      `;
+    }
+
+    function renderSignedInActions(profile) {
+      const topActions = document.getElementById("topActions");
+
+      let dashboardHref = "login.html";
+      if (profile?.role === "caregiver") {
+        dashboardHref = profile.onboarding_complete ? "caregiver-dashboard.html" : "onboarding-caregiver.html";
+      } else if (profile?.role === "family") {
+        dashboardHref = profile.onboarding_complete ? "family-dashboard.html" : "onboarding-family.html";
+      }
+
+      topActions.innerHTML = `
+        <a href="${dashboardHref}" class="btn btn-secondary">My account</a>
+        <button type="button" id="logoutBtn" class="btn btn-primary">Log out</button>
+      `;
+
+      const logoutBtn = document.getElementById("logoutBtn");
+      logoutBtn.addEventListener("click", async function () {
+        const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+
+        if (error) {
+          console.error("SIGN OUT ERROR:", error);
+          return;
+        }
+
+        window.location.href = "index.html";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const brandLink = document.getElementById("brandLink");
+
+      brandLink.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        try {
+          const { data, error } = await supabaseClient.auth.getUser();
+
+          if (error || !data.user) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          await routeSignedInUser(data.user);
+        } catch (err) {
+          console.error("BRAND ROUTE ERROR:", err);
+          window.location.href = "index.html";
+        }
+      });
+
+      try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+          renderSignedOutActions();
+          return;
+        }
+
+        const profile = await getProfileForUser(data.user.id);
+        renderSignedInActions(profile);
+      } catch (err) {
+        console.error("LANDING SESSION ERROR:", err);
+        renderSignedOutActions();
+      }
+    });
+  </script>
 </body>
 </html>
