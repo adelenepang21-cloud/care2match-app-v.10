@@ -173,76 +173,155 @@
       font-style: italic;
     }
 
-    .cropper-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.7);
-      display: none;
+    .hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .submit-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-
-    .cropper-modal.open {
-      display: flex;
-    }
-
-    .cropper-panel {
-      background: #fff;
-      width: min(900px, 100%);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-    }
-
-    .cropper-stage {
+      gap: 8px;
+      min-height: 48px;
       width: 100%;
-      max-height: 60vh;
-      overflow: hidden;
-      background: #f3f4f6;
+      border: none;
       border-radius: 12px;
-      margin: 14px 0;
+      background: #124c5f;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 14px 18px;
     }
 
-    .cropper-stage img {
-      max-width: 100%;
-      display: block;
+    .submit-btn:hover {
+      background: #0f3f4d;
     }
 
-    .cropper-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .cropper-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.96) !important;
+  z-index: 99999 !important;
+  backdrop-filter: blur(2px);
+}
 
-    .cropper-left,
-    .cropper-right {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+.cropper-modal.open {
+  display: flex !important;
+}
 
-    .inline-actions-left {
-      margin-top: 12px;
-      justify-content: flex-start;
-    }
+.cropper-panel {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: #ffffff !important;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+  opacity: 1 !important;
+  isolation: isolate;
+}
 
-    .message.success {
-      color: #166534;
-    }
+.cropper-stage {
+  position: relative;
+  width: 100%;
+  height: min(60vh, 520px);
+  overflow: hidden;
+  background: #ffffff !important;
+  border-radius: 12px;
+  margin: 14px 0;
+}
 
-    .message.error {
-      color: #b91c1c;
-    }
+.cropper-stage img {
+  display: block;
+  max-width: 100%;
+}
 
-    @media (max-width: 640px) {
-      .availability-time-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+.cropper-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cropper-left,
+.cropper-right {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cropper-container {
+  width: 100% !important;
+  height: 100% !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.cropper-wrap-box,
+.cropper-canvas {
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.cropper-canvas img,
+.cropper-view-box img {
+  opacity: 1 !important;
+}
+
+.cropper-drag-box {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+
+.cropper-crop-box {
+  opacity: 1 !important;
+}
+
+.cropper-view-box {
+  outline: 9999px solid rgba(15, 23, 42, 0.62) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.cropper-face {
+  background-color: transparent !important;
+}
+
+.cropper-line,
+.cropper-point {
+  background-color: #ffffff !important;
+}
+
+@media (max-width: 640px) {
+  .cropper-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cropper-left,
+  .cropper-right {
+    width: 100%;
+  }
+
+  .cropper-left > *,
+  .cropper-right > * {
+    flex: 1 1 auto;
+  }
+}
   </style>
 </head>
 <body>
@@ -1076,8 +1155,12 @@
         reader.onload = function (event) {
           cropperImage.src = event.target.result;
           cropperModal.classList.add("open");
+          document.body.style.overflow = "hidden";
 
-          if (cropper) cropper.destroy();
+          if (cropper) {
+            cropper.destroy();
+            cropper = null;
+          }
 
           cropper = new Cropper(cropperImage, {
             aspectRatio: 1,
@@ -1086,7 +1169,6 @@
             autoCropArea: 1,
             responsive: true,
             background: false,
-            background: true,
             modal: true,
             guides: true,
             center: true,
@@ -1221,46 +1303,43 @@
       }
 
       async function uploadQualificationFiles(userId) {
-  const qualificationBucket = "qualification-files";
-  const uploadedQualifications = [];
+        const qualificationBucket = "qualification-files";
+        const uploadedQualifications = [];
 
-  for (const qualification of qualifications) {
-    let filePath = qualification.file_path || "";
-    let fileUrl = "";
+        for (const qualification of qualifications) {
+          let filePath = qualification.file_path || "";
+          let fileUrl = "";
 
-    if (qualification.file) {
-      const safeFileName = qualification.file.name.replace(/\s+/g, "-");
-      const qualificationPath = `${userId}/qualifications/${Date.now()}-${safeFileName}`;
+          if (qualification.file) {
+            const safeFileName = qualification.file.name.replace(/\s+/g, "-");
+            const qualificationPath = `${userId}/qualifications/${Date.now()}-${safeFileName}`;
 
-      const { error: qualificationUploadError } = await supabaseClient.storage
-        .from(qualificationBucket)
-        .upload(qualificationPath, qualification.file, {
-          cacheControl: "3600",
-          upsert: true
-        });
+            const { error: qualificationUploadError } = await supabaseClient.storage
+              .from(qualificationBucket)
+              .upload(qualificationPath, qualification.file, {
+                cacheControl: "3600",
+                upsert: true
+              });
 
-      if (qualificationUploadError) {
-        throw new Error(`Failed to upload qualification file for ${qualification.name}: ${qualificationUploadError.message}`);
+            if (qualificationUploadError) {
+              throw new Error(`Failed to upload qualification file for ${qualification.name}: ${qualificationUploadError.message}`);
+            }
+
+            filePath = qualificationPath;
+            fileUrl = "";
+          }
+
+          uploadedQualifications.push({
+            name: qualification.name,
+            status: qualification.status,
+            file_name: qualification.file_name || "",
+            file_path: filePath,
+            file_url: fileUrl
+          });
+        }
+
+        return uploadedQualifications;
       }
-
-      filePath = qualificationPath;
-
-      // Only assign fileUrl if bucket is public
-      // For private qualification files, keep it empty:
-      fileUrl = "";
-    }
-
-    uploadedQualifications.push({
-      name: qualification.name,
-      status: qualification.status,
-      file_name: qualification.file_name || "",
-      file_path: filePath,
-      file_url: fileUrl
-    });
-  }
-
-  return uploadedQualifications;
-}
 
       profilePhotoInput.addEventListener("change", function () {
         const file = profilePhotoInput.files[0];
@@ -1303,6 +1382,7 @@
 
       cancelCropBtn.addEventListener("click", function () {
         cropperModal.classList.remove("open");
+        document.body.style.overflow = "";
 
         if (cropper) {
           cropper.destroy();
@@ -1331,6 +1411,8 @@
           croppedPhotoBlob = blob;
           setPreviewFromBlob(blob);
           cropperModal.classList.remove("open");
+          document.body.style.overflow = "";
+
           cropper.destroy();
           cropper = null;
           setMessage("");
