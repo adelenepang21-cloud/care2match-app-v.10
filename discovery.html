@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Discovery</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      padding-bottom: 96px;
+    }
+
+    .discovery-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 var(--space-6) var(--space-16);
+    }
+
+    .discovery-hero {
+      margin: var(--space-6) 0 var(--space-8);
+      padding: var(--space-8);
+      background: linear-gradient(180deg, var(--color-surface), var(--color-surface-accent));
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .discovery-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-blue);
+      color: var(--color-primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: var(--space-4);
+    }
+
+    .discovery-title {
+      font-size: var(--text-xl);
+      line-height: 1.15;
+      color: var(--color-primary);
+      margin-bottom: var(--space-3);
+    }
+
+    .discovery-subtext {
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .toolbar-card,
+    .profile-card,
+    .empty-card,
+    .section-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .toolbar-card,
+    .section-card,
+    .empty-card {
+      padding: var(--space-6);
+    }
+
+    .toolbar-card {
+      margin-bottom: var(--space-8);
+    }
+
+    .toolbar-head {
+      margin-bottom: var(--space-5);
+    }
+
+    .toolbar-title {
+      font-size: var(--text-lg);
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    .toolbar-subtext {
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      font-size: var(--text-sm);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-radius: var(--radius-full);
+      padding: 10px 14px;
+      min-height: 44px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .results-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    .results-title {
+      font-size: var(--text-lg);
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    .results-subtext {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+    }
+
+    .results-count {
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: var(--text-sm);
+    }
+
+    .results-grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .profile-card {
+      padding: var(--space-6);
+    }
+
+    .profile-top {
+      display: flex;
+      gap: var(--space-5);
+      align-items: flex-start;
+      margin-bottom: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--color-surface-blue);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-name {
+      font-size: var(--text-lg);
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+
+    .profile-meta {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+    }
+
+    .profile-price {
+      margin-left: auto;
+      text-align: right;
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: var(--text-base);
+    }
+
+    .profile-bio {
+      color: var(--color-text-soft);
+      line-height: 1.7;
+      margin-bottom: var(--space-5);
+    }
+
+    .profile-section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .mini-note {
+      margin-top: var(--space-6);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+    }
+
+    .empty-card {
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      border-top: 1px solid var(--color-border-soft);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-grid {
+      width: min(100%, 960px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .bottom-tab {
+      min-height: 56px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .bottom-tab.active {
+      background: var(--color-surface-accent);
+      color: var(--color-primary);
+      border-color: #cde7ee;
+    }
+
+    .bottom-tab svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .loading-state,
+    .error-state {
+      max-width: 720px;
+      margin: 48px auto;
+      padding: var(--space-8);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .loading-state h1,
+    .error-state h1 {
+      color: var(--color-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .loading-state p,
+    .error-state p {
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    @media (min-width: 768px) {
+      .filters-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .discovery-shell {
+        padding-left: var(--space-6);
+        padding-right: var(--space-6);
+      }
+
+      .discovery-hero,
+      .toolbar-card,
+      .profile-card,
+      .section-card,
+      .empty-card {
+        padding: var(--space-5);
+      }
+
+      .profile-top {
+        flex-direction: column;
+      }
+
+      .profile-price {
+        margin-left: 0;
+        text-align: left;
+      }
+
+      .bottom-tab {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" id="brandLink" class="logo">Care2Match</a>
+    <div class="top-actions">
+      <a href="onboarding-caregiver.html" id="editProfileLink" class="small-link">Edit profile</a>
+      <button type="button" class="login-btn" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="loading-state">
+      <h1>Loading Discovery</h1>
+      <p>We are checking your account and preparing your Discovery feed.</p>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-grid">
+      <a class="bottom-tab active" href="discovery.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Discovery</span>
+      </a>
+      <a class="bottom-tab" href="community.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
+          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
+          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
+          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
+        </svg>
+        <span>Community</span>
+      </a>
+      <a class="bottom-tab" href="bookings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+        </svg>
+        <span>Bookings</span>
+      </a>
+      <a class="bottom-tab" href="messages.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Messages</span>
+      </a>
+      <a class="bottom-tab" href="#" id="dashboardTab">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+    <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+    <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+  </svg>
+  <span>Dashboard</span>
+</a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+  const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+  const app = document.getElementById("app");
+  const brandLink = document.getElementById("brandLink");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const editProfileLink = document.getElementById("editProfileLink");
+  const dashboardTab = document.getElementById("dashboardTab");
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function formatCurrency(value) {
+    const number = Number(value || 0);
+    return new Intl.NumberFormat("en-CA", {
+      style: "currency",
+      currency: "CAD",
+      maximumFractionDigits: 0
+    }).format(number);
+  }
+
+  async function createSignedPhotoUrl(path) {
+    if (!path) return "";
+    const { data, error } = await supabaseClient
+      .storage
+      .from("profile-photos")
+      .createSignedUrl(path, 3600);
+
+    if (error) {
+      console.error("Signed photo URL error:", error);
+      return "";
+    }
+
+    return data?.signedUrl || "";
+  }
+
+  async function routeBrandLink() {
+    const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const { data: profile } = await supabaseClient
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (!profile) {
+      window.location.href = "complete-profile.html";
+      return;
+    }
+
+    if (profile.role === "family") {
+      window.location.href = "family-dashboard.html";
+    } else if (profile.role === "caregiver") {
+      window.location.href = "caregiver-dashboard.html";
+    } else {
+      window.location.href = "complete-profile.html";
+    }
+  }
+
+  function renderError(message) {
+    app.innerHTML = `
+      <div class="error-state">
+        <h1>Unable to load Discovery</h1>
+        <p>${escapeHtml(message)}</p>
+      </div>
+    `;
+  }
+
+  function getInitials(name) {
+    return String(name || "CM")
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || "")
+      .join("") || "CM";
+  }
+
+  function getPlaceholderDiscovery(role) {
+    if (role === "family") {
+      return [
+        {
+          name: "Ava M.",
+          location: "Windsor, ON",
+          rate: 28,
+          bio: "Calm, experienced caregiver with after-school support and respite care experience.",
+          badges: ["CPR", "Evenings", "Autism support"],
+          note: "Great fit for families looking for steady weekday support."
+        },
+        {
+          name: "Jordan T.",
+          location: "LaSalle, ON",
+          rate: 25,
+          bio: "Friendly caregiver focused on routine-based care, companionship, and activity support.",
+          badges: ["Weekends", "Community outings", "3+ years experience"],
+          note: "Strong option for social outings and flexible weekend help."
+        },
+        {
+          name: "Priya S.",
+          location: "Amherstburg, ON",
+          rate: 30,
+          bio: "Warm caregiver with experience supporting children and adults with varied care needs.",
+          badges: ["First Aid", "Transportation", "Meal support"],
+          note: "Best for families who need a broader mix of household and care support."
+        }
+      ];
+    }
+
+    return [
+      {
+        name: "The Martin family",
+        location: "Windsor, ON",
+        rate: 27,
+        bio: "Seeking after-school support three afternoons per week and occasional weekend respite coverage.",
+        badges: ["After school", "Flexible schedule", "Long-term fit"],
+        note: "Good opportunity if you prefer recurring weekly care."
+      },
+      {
+        name: "The Chen family",
+        location: "Essex, ON",
+        rate: 29,
+        bio: "Looking for calm, routine-friendly support for evening care and activity transitions.",
+        badges: ["Evenings", "Routine support", "Part-time"],
+        note: "Strong fit for caregivers available in the late afternoon and evenings."
+      },
+      {
+        name: "The Brown family",
+        location: "Amherstburg, ON",
+        rate: 31,
+        bio: "Needs weekend respite help, light meal prep, and dependable communication with caregivers.",
+        badges: ["Weekends", "Respite", "Reliable communication"],
+        note: "Best for caregivers who want higher-rate weekend blocks."
+      }
+    ];
+  }
+
+  function renderDiscoveryPage(profile, cards) {
+    const isFamily = profile.role === "family";
+    const firstName = profile.first_name || (isFamily ? "there" : "caregiver");
+    const title = isFamily
+      ? `Find caregivers who fit your family's needs, ${escapeHtml(firstName)}.`
+      : `Find family care opportunities that fit your strengths, ${escapeHtml(firstName)}.`;
+    const subtext = isFamily
+      ? "Browse caregiver profiles, compare rates and strengths, and start building your shortlist."
+      : "Browse family care opportunities, review schedules and fit, and decide where you want to reach out first.";
+    const eyebrow = isFamily ? "Family discovery" : "Caregiver discovery";
+    const secondaryNote = isFamily
+      ? "These are starter profile cards while your matching system is still being connected."
+      : "These are starter opportunity cards while your matching system is still being connected.";
+    const toolbarText = isFamily
+      ? "Use search and quick filters to narrow down caregiver options."
+      : "Use search and quick filters to narrow down family opportunities.";
+
+    app.innerHTML = `
+      <section class="discovery-shell">
+        <section class="discovery-hero">
+          <div class="discovery-eyebrow">${escapeHtml(eyebrow)}</div>
+          <h1 class="discovery-title">${title}</h1>
+          <p class="discovery-subtext">${subtext}</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="${isFamily ? "onboarding-family.html" : "onboarding-caregiver.html"}">${isFamily ? "Update family profile" : "Update caregiver profile"}</a>
+            <a class="secondary-btn" href="messages.html">Open messages</a>
+          </div>
+        </section>
+
+        <section class="toolbar-card">
+          <div class="toolbar-head">
+            <h2 class="toolbar-title">Search and filter</h2>
+            <p class="toolbar-subtext">${toolbarText}</p>
+          </div>
+
+          <div class="filters-grid">
+            <div class="field" style="margin-bottom:0;">
+              <label for="searchInput">Search</label>
+              <input
+                id="searchInput"
+                class="search-input"
+                type="text"
+                placeholder="${isFamily ? "Search by caregiver name, support type, or location" : "Search by family, care type, or location"}"
+              />
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label>Quick filters</label>
+              <div class="chip-row">
+                <button type="button" class="filter-chip active">All</button>
+                <button type="button" class="filter-chip">Nearby</button>
+                <button type="button" class="filter-chip">Evenings</button>
+                <button type="button" class="filter-chip">Weekends</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="results-head">
+            <div>
+              <h2 class="results-title">${isFamily ? "Suggested caregivers" : "Suggested opportunities"}</h2>
+              <p class="results-subtext">${secondaryNote}</p>
+            </div>
+            <div class="results-count">${cards.length} shown</div>
+          </div>
+
+          <div class="results-grid" id="resultsGrid">
+            ${cards.map((card) => `
+              <article class="profile-card">
+                <div class="profile-top">
+                  <div class="profile-avatar">
+                    ${card.photoUrl
+                      ? `<img src="${escapeHtml(card.photoUrl)}" alt="${escapeHtml(card.name)}" />`
+                      : `<span>${escapeHtml(getInitials(card.name))}</span>`}
+                  </div>
+
+                  <div>
+                    <h3 class="profile-name">${escapeHtml(card.name)}</h3>
+                    <div class="profile-meta">${escapeHtml(card.location)}</div>
+                  </div>
+
+                  <div class="profile-price">${formatCurrency(card.rate)}/hr</div>
+                </div>
+
+                <p class="profile-bio">${escapeHtml(card.bio)}</p>
+
+                <div class="profile-section-label">${isFamily ? "Highlights" : "Opportunity details"}</div>
+                <div class="chip-row">
+                  ${card.badges.map((badge) => `<span class="chip">${escapeHtml(badge)}</span>`).join("")}
+                </div>
+
+                <p class="mini-note">${escapeHtml(card.note)}</p>
+
+                <div class="profile-actions">
+                  <button type="button" class="primary-btn">${isFamily ? "View profile" : "View details"}</button>
+                  <button type="button" class="secondary-btn">${isFamily ? "Message caregiver" : "Message family"}</button>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      </section>
+    `;
+
+    const chips = app.querySelectorAll(".filter-chip");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", function () {
+        chips.forEach((item) => item.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const resultsGrid = document.getElementById("resultsGrid");
+
+    searchInput.addEventListener("input", function () {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = cards.filter((card) => {
+        const haystack = [
+          card.name,
+          card.location,
+          card.bio,
+          ...(card.badges || []),
+          card.note
+        ].join(" ").toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      resultsGrid.innerHTML = filtered.length
+        ? filtered.map((card) => `
+            <article class="profile-card">
+              <div class="profile-top">
+                <div class="profile-avatar">
+                  ${card.photoUrl
+                    ? `<img src="${escapeHtml(card.photoUrl)}" alt="${escapeHtml(card.name)}" />`
+                    : `<span>${escapeHtml(getInitials(card.name))}</span>`}
+                </div>
+
+                <div>
+                  <h3 class="profile-name">${escapeHtml(card.name)}</h3>
+                  <div class="profile-meta">${escapeHtml(card.location)}</div>
+                </div>
+
+                <div class="profile-price">${formatCurrency(card.rate)}/hr</div>
+              </div>
+
+              <p class="profile-bio">${escapeHtml(card.bio)}</p>
+
+              <div class="profile-section-label">${isFamily ? "Highlights" : "Opportunity details"}</div>
+              <div class="chip-row">
+                ${card.badges.map((badge) => `<span class="chip">${escapeHtml(badge)}</span>`).join("")}
+              </div>
+
+              <p class="mini-note">${escapeHtml(card.note)}</p>
+
+              <div class="profile-actions">
+                <button type="button" class="primary-btn">${isFamily ? "View profile" : "View details"}</button>
+                <button type="button" class="secondary-btn">${isFamily ? "Message caregiver" : "Message family"}</button>
+              </div>
+            </article>
+          `).join("")
+        : `
+          <div class="empty-card">
+            No results match that search yet. Try another keyword or clear the search.
+          </div>
+        `;
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", async function () {
+    brandLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      routeBrandLink();
+    });
+
+    logoutBtn.addEventListener("click", async function () {
+      await supabaseClient.auth.signOut();
+      window.location.href = "login.html";
+    });
+
+    try {
+      const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+
+      if (sessionError || !session) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const user = session.user;
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profileError) {
+        renderError(profileError.message || "We could not load your profile.");
+        return;
+      }
+
+      if (!profile) {
+        window.location.href = "complete-profile.html";
+        return;
+      }
+
+      if (profile.role === "family") {
+        editProfileLink.href = "onboarding-family.html";
+        dashboardTab.href = "family-dashboard.html";
+        if (!profile.minimum_profile_complete) {
+          window.location.href = "onboarding-family.html";
+          return;
+        }
+      } else if (profile.role === "caregiver") {
+        editProfileLink.href = "onboarding-caregiver.html";
+        dashboardTab.href = "caregiver-dashboard.html";
+        if (!profile.onboarding_complete) {
+          window.location.href = "onboarding-caregiver.html";
+          return;
+        }
+      } else {
+        dashboardTab.href = "complete-profile.html";
+        window.location.href = "complete-profile.html";
+        return;
+      }
+
+      const placeholderCards = getPlaceholderDiscovery(profile.role);
+      const hydratedCards = await Promise.all(
+        placeholderCards.map(async (card) => {
+          const photoUrl = "";
+          return { ...card, photoUrl };
+        })
+      );
+
+      renderDiscoveryPage(profile, hydratedCards);
+    } catch (error) {
+      console.error("Discovery load error:", error);
+      renderError(error.message || "Something went wrong while loading Discovery.");
+    }
+  });
+</script>
+</body>
+</html>
