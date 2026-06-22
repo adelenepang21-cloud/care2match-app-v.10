@@ -206,122 +206,17 @@
       background: #0f3f4d;
     }
 
-    .cropper-modal {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(15, 23, 42, 0.96) !important;
-  z-index: 99999 !important;
-  backdrop-filter: blur(2px);
-}
+    #previewAvatar {
+      border-radius: 50% !important;
+      overflow: hidden !important;
+    }
 
-.cropper-modal.open {
-  display: flex !important;
-}
-
-.cropper-panel {
-  position: relative;
-  width: min(920px, 100%);
-  max-height: 92vh;
-  overflow: auto;
-  background: #ffffff !important;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
-  opacity: 1 !important;
-  isolation: isolate;
-}
-
-.cropper-stage {
-  position: relative;
-  width: 100%;
-  height: min(60vh, 520px);
-  overflow: hidden;
-  background: #ffffff !important;
-  border-radius: 12px;
-  margin: 14px 0;
-}
-
-.cropper-stage img {
-  display: block;
-  max-width: 100%;
-}
-
-.cropper-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cropper-left,
-.cropper-right {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.cropper-container {
-  width: 100% !important;
-  height: 100% !important;
-  background: #ffffff !important;
-  opacity: 1 !important;
-}
-
-.cropper-wrap-box,
-.cropper-canvas {
-  background: #ffffff !important;
-  opacity: 1 !important;
-}
-
-.cropper-canvas img,
-.cropper-view-box img {
-  opacity: 1 !important;
-}
-
-.cropper-drag-box {
-  background: rgba(0, 0, 0, 0.08) !important;
-}
-
-.cropper-crop-box {
-  opacity: 1 !important;
-}
-
-.cropper-view-box {
-  outline: 9999px solid rgba(15, 23, 42, 0.62) !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
-}
-
-.cropper-face {
-  background-color: transparent !important;
-}
-
-.cropper-line,
-.cropper-point {
-  background-color: #ffffff !important;
-}
-
-@media (max-width: 640px) {
-  .cropper-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .cropper-left,
-  .cropper-right {
-    width: 100%;
-  }
-
-  .cropper-left > *,
-  .cropper-right > * {
-    flex: 1 1 auto;
-  }
-}
+    #previewAvatar .cropper-preview {
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
   </style>
 </head>
 <body>
@@ -745,6 +640,7 @@
       let cropper = null;
       let croppedPhotoBlob = null;
       let localPreviewUrl = "";
+      let cropperInitTimer = null;
       let identityStatus = "not_started";
       let profilePhotoPath = "";
       let profilePhotoUrl = "";
@@ -845,6 +741,25 @@
           btn.addEventListener("click", function () {
             onRemove(btn.dataset.value);
           });
+        });
+      }
+
+      function renderCareTypeEditor() {
+        renderEditableChips(selectedCareTypes, careTypeChips, function (value) {
+          selectedCareTypes = removeValueCaseInsensitive(selectedCareTypes, value);
+          syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
+          renderCareTypeEditor();
+          renderPreview();
+        });
+      }
+
+      function renderInterestEditor() {
+        renderEditableChips(selectedInterests, interestChips, function (value) {
+          selectedInterests = removeValueCaseInsensitive(selectedInterests, value);
+          syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+          renderInterestEditor();
+          updateInterestCount();
+          renderPreview();
         });
       }
 
@@ -978,11 +893,10 @@
             });
 
             if (blocked) {
-              setMessage(`Please upload proof for ${btn.dataset.name} before submitting it.`, true);
+              alert("Please attach a proof document before submitting this qualification.");
               return;
             }
 
-            setMessage("");
             renderQualifications();
             renderPreview();
           });
@@ -990,360 +904,57 @@
 
         document.querySelectorAll(".remove-qualification-btn").forEach((btn) => {
           btn.addEventListener("click", function () {
-            qualifications = qualifications.filter((qualification) => qualification.name !== btn.dataset.name);
-            syncActiveButtons(
-              qualificationButtons,
-              qualifications.map((q) => q.name),
-              "data-qualification"
-            );
+            qualifications = qualifications.filter((q) => q.name !== btn.dataset.name);
+            syncActiveButtons(qualificationButtons, qualifications.map(q => q.name), "data-qualification");
             renderQualifications();
             renderPreview();
           });
         });
       }
 
-      function addQualification(name) {
-        const cleaned = name.trim();
-        if (!cleaned) return;
-
-        const exists = qualifications.some(
-          (qualification) => qualification.name.toLowerCase() === cleaned.toLowerCase()
-        );
-
-        if (exists) {
-          customQualificationInput.value = "";
-          return;
-        }
-
-        qualifications = [
-          ...qualifications,
-          {
-            name: cleaned,
-            status: "listed",
-            file: null,
-            file_name: "",
-            file_path: "",
-            file_url: ""
-          }
-        ];
-
-        syncActiveButtons(
-          qualificationButtons,
-          qualifications.map((q) => q.name),
-          "data-qualification"
-        );
-        customQualificationInput.value = "";
-        renderQualifications();
-        renderPreview();
-      }
-
-      function setIdentityStatus(status) {
-        identityStatus = status;
-
-        let text = "Not started";
-        let className = "pill";
-
-        if (status === "pending") {
-          text = "Pending Stripe verification";
-          className = "pill pending";
-        }
-
-        if (status === "verified") {
-          text = "ID verified";
-          className = "pill verified";
-        }
-
-        identityStatusPill.className = className;
-        previewIdentityPill.className = className;
-        identityStatusPill.textContent = text;
-        previewIdentityPill.textContent = text;
-      }
-
-      function renderAvailability() {
-        availabilityWrap.innerHTML = "";
-
-        availability.forEach((entry, index) => {
-          const row = document.createElement("div");
-          row.className = "availability-day";
-          row.innerHTML = `
-            <div class="availability-header">
-              <strong>${entry.day}</strong>
-              <label class="toggle-row">
-                <input type="checkbox" data-day-index="${index}" class="day-enabled" ${entry.enabled ? "checked" : ""} />
-                Available
-              </label>
-            </div>
-            <div class="availability-time-grid">
-              <div class="field">
-                <label>Start time</label>
-                <input type="time" value="${entry.start}" data-day-index="${index}" class="day-start" ${entry.enabled ? "" : "disabled"} />
-              </div>
-              <div class="field">
-                <label>End time</label>
-                <input type="time" value="${entry.end}" data-day-index="${index}" class="day-end" ${entry.enabled ? "" : "disabled"} />
-              </div>
-            </div>
-          `;
-          availabilityWrap.appendChild(row);
-        });
-
-        availabilityWrap.querySelectorAll(".day-enabled").forEach((checkbox) => {
-          checkbox.addEventListener("change", function () {
-            const index = Number(checkbox.dataset.dayIndex);
-            availability[index].enabled = checkbox.checked;
-            renderAvailability();
-            renderPreview();
-          });
-        });
-
-        availabilityWrap.querySelectorAll(".day-start").forEach((input) => {
-          input.addEventListener("change", function () {
-            const index = Number(input.dataset.dayIndex);
-            availability[index].start = input.value;
-            renderPreview();
-          });
-        });
-
-        availabilityWrap.querySelectorAll(".day-end").forEach((input) => {
-          input.addEventListener("change", function () {
-            const index = Number(input.dataset.dayIndex);
-            availability[index].end = input.value;
-            renderPreview();
-          });
-        });
-      }
-
-      function renderPreview() {
-        const fullName = [firstName.value.trim(), lastName.value.trim()].filter(Boolean).join(" ");
-        previewName.textContent = fullName || "Your name";
-
-        previewLocation.textContent = locationInput.value.trim()
-          ? `${locationInput.value.trim()} • Age ${age.value || "—"} • ${gender.value || "Gender not set"}`
-          : "Location, age, and gender will appear here";
-
-        previewBio.textContent = bio.value.trim() || "Your bio will appear here.";
-
-        if (localPreviewUrl) {
-          previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
-        } else if (profilePhotoUrl) {
-          previewAvatar.innerHTML = `<img src="${profilePhotoUrl}" alt="Profile preview" />`;
-        } else {
-          previewAvatar.textContent = "No photo";
-        }
-
-        renderChipList(selectedCareTypes, previewCareTypes);
-        renderChipList(selectedInterests, previewInterests);
-
-        const activeAvailability = availability.filter((entry) => entry.enabled);
-        if (!activeAvailability.length) {
-          previewAvailability.innerHTML = '<div class="empty-state">No availability added yet.</div>';
-        } else {
-          previewAvailability.innerHTML = activeAvailability
-            .map((entry) => `<div>${entry.day}: ${entry.start} - ${entry.end}</div>`)
-            .join("");
-        }
-      }
-
-      function openCropperWithFile(file) {
-        if (!file || !file.type.startsWith("image/")) {
-          setMessage("Please choose a valid image file.", true);
-          return;
-        }
+      function handlePhotoSelection(file) {
+        if (!file) return;
 
         const reader = new FileReader();
-
-        reader.onload = function (event) {
-          cropperImage.src = event.target.result;
+        reader.onload = function (e) {
+          cropperImage.src = e.target.result;
           cropperModal.classList.add("open");
-          document.body.style.overflow = "hidden";
 
           if (cropper) {
             cropper.destroy();
-            cropper = null;
           }
 
-          cropper = new Cropper(cropperImage, {
-            aspectRatio: 1,
-            viewMode: 1,
-            dragMode: "move",
-            autoCropArea: 1,
-            responsive: true,
-            background: false,
-            modal: true,
-            guides: true,
-            center: true,
-            highlight: true,
-            movable: true,
-            zoomable: true,
-            scalable: false,
-            rotatable: true
-          });
-        };
+          if (cropperInitTimer) {
+            clearTimeout(cropperInitTimer);
+          }
 
+          cropperInitTimer = setTimeout(() => {
+            cropper = new Cropper(cropperImage, {
+              aspectRatio: 1,
+              viewMode: 1,
+              background: false,
+              autoCropArea: 1,
+              responsive: true,
+              restore: false
+            });
+          }, 50);
+        };
         reader.readAsDataURL(file);
       }
 
-      function setPreviewFromBlob(blob) {
-        if (localPreviewUrl) {
-          URL.revokeObjectURL(localPreviewUrl);
-        }
-
-        localPreviewUrl = URL.createObjectURL(blob);
-        photoPreview.src = localPreviewUrl;
-        photoPreview.style.display = "block";
-        photoPlaceholder.style.display = "none";
-        previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Profile preview" />`;
-      }
-
-      function rerenderCareTypeChips() {
-        renderEditableChips(selectedCareTypes, careTypeChips, function (valueToRemove) {
-          selectedCareTypes = removeValueCaseInsensitive(selectedCareTypes, valueToRemove);
-          syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
-          rerenderCareTypeChips();
-          renderPreview();
-        });
-      }
-
-      function rerenderInterestChips() {
-        renderEditableChips(selectedInterests, interestChips, function (valueToRemove) {
-          selectedInterests = removeValueCaseInsensitive(selectedInterests, valueToRemove);
-          syncActiveButtons(interestButtons, selectedInterests, "data-interest");
-          rerenderInterestChips();
-          interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
-          renderPreview();
-        });
-      }
-
-      async function loadExistingProfile() {
-        const { data, error } = await supabaseClient
-          .from("profiles")
-          .select("*")
-          .eq("id", currentUser.id)
-          .maybeSingle();
-
-        if (error || !data) return;
-
-        firstName.value = data.first_name || "";
-        lastName.value = data.last_name || "";
-        age.value = data.age || "";
-        gender.value = data.gender || "";
-        locationInput.value = data.location || "";
-        bio.value = data.bio || "";
-        hourlyRate.value = data.hourly_rate || 25;
-        acceptTerms.checked = !!data.accepted_terms;
-
-        selectedInterests = Array.isArray(data.interests) ? data.interests : [];
-        selectedCareTypes = Array.isArray(data.care_types_provided) ? data.care_types_provided : [];
-        qualifications = Array.isArray(data.qualifications) ? data.qualifications : [];
-        identityStatus = data.identity_status || "not_started";
-        profilePhotoUrl = data.profile_photo_url || "";
-        profilePhotoPath = data.profile_photo_path || "";
-
-        if (Array.isArray(data.availability)) {
-          data.availability.forEach((savedDay, index) => {
-            if (!availability[index]) return;
-            availability[index] = {
-              day: savedDay.day || availability[index].day,
-              enabled: !!savedDay.enabled,
-              start: savedDay.start || "09:00",
-              end: savedDay.end || "17:00"
-            };
-          });
-        }
-
-        if (profilePhotoUrl) {
-          photoPreview.src = profilePhotoUrl;
-          photoPreview.style.display = "block";
-          photoPlaceholder.style.display = "none";
-        }
-
-        syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
-        syncActiveButtons(interestButtons, selectedInterests, "data-interest");
-        syncActiveButtons(
-          qualificationButtons,
-          qualifications.map((q) => q.name),
-          "data-qualification"
-        );
-
-        rerenderCareTypeChips();
-        rerenderInterestChips();
-        renderQualifications();
-        renderAvailability();
-        updateHourlyRateLabel();
-        setIdentityStatus(identityStatus);
-        renderPreview();
-      }
-
-      async function uploadProfilePhoto(userId) {
-        if (!croppedPhotoBlob) {
-          return { path: profilePhotoPath, url: profilePhotoUrl };
-        }
-
-        const profilePhotoBucket = "profile-photos";
-        const nextPath = `${userId}/profile-${Date.now()}.jpg`;
-        const profilePhotoFile = new File([croppedPhotoBlob], "profile.jpg", { type: "image/jpeg" });
-
-        const { error: uploadError } = await supabaseClient.storage
-          .from(profilePhotoBucket)
-          .upload(nextPath, profilePhotoFile, {
-            cacheControl: "3600",
-            upsert: true
-          });
-
-        if (uploadError) throw uploadError;
-
-        const { data: publicUrlData } = supabaseClient.storage
-          .from(profilePhotoBucket)
-          .getPublicUrl(nextPath);
-
-        return {
-          path: nextPath,
-          url: publicUrlData.publicUrl
-        };
-      }
-
-      async function uploadQualificationFiles(userId) {
-        const qualificationBucket = "qualification-files";
-        const uploadedQualifications = [];
-
-        for (const qualification of qualifications) {
-          let filePath = qualification.file_path || "";
-          let fileUrl = "";
-
-          if (qualification.file) {
-            const safeFileName = qualification.file.name.replace(/\s+/g, "-");
-            const qualificationPath = `${userId}/qualifications/${Date.now()}-${safeFileName}`;
-
-            const { error: qualificationUploadError } = await supabaseClient.storage
-              .from(qualificationBucket)
-              .upload(qualificationPath, qualification.file, {
-                cacheControl: "3600",
-                upsert: true
-              });
-
-            if (qualificationUploadError) {
-              throw new Error(`Failed to upload qualification file for ${qualification.name}: ${qualificationUploadError.message}`);
-            }
-
-            filePath = qualificationPath;
-            fileUrl = "";
+      const photoCircle = document.getElementById("photoCircle");
+      if (photoCircle) {
+        photoCircle.addEventListener("click", function (e) {
+          if (e.target.id !== "profilePhotoInput") {
+            profilePhotoInput.click();
           }
-
-          uploadedQualifications.push({
-            name: qualification.name,
-            status: qualification.status,
-            file_name: qualification.file_name || "",
-            file_path: filePath,
-            file_url: fileUrl
-          });
-        }
-
-        return uploadedQualifications;
+        });
       }
 
       profilePhotoInput.addEventListener("change", function () {
-        const file = profilePhotoInput.files[0];
-        if (file) openCropperWithFile(file);
+        if (this.files && this.files[0]) {
+          handlePhotoSelection(this.files[0]);
+        }
       });
 
       changePhotoBtn.addEventListener("click", function () {
@@ -1351,21 +962,20 @@
       });
 
       removePhotoBtn.addEventListener("click", function () {
+        profilePhotoInput.value = "";
         croppedPhotoBlob = null;
         profilePhotoPath = "";
         profilePhotoUrl = "";
-        profilePhotoInput.value = "";
-        photoPreview.removeAttribute("src");
-        photoPreview.style.display = "none";
-        photoPlaceholder.style.display = "block";
-        previewAvatar.textContent = "No photo";
 
         if (localPreviewUrl) {
           URL.revokeObjectURL(localPreviewUrl);
           localPreviewUrl = "";
         }
 
-        renderPreview();
+        photoPreview.src = "";
+        photoPreview.style.display = "none";
+        photoPlaceholder.style.display = "block";
+        previewAvatar.innerHTML = "No photo";
       });
 
       zoomInBtn.addEventListener("click", function () {
@@ -1382,271 +992,438 @@
 
       cancelCropBtn.addEventListener("click", function () {
         cropperModal.classList.remove("open");
-        document.body.style.overflow = "";
-
         if (cropper) {
           cropper.destroy();
           cropper = null;
         }
-
-        if (!croppedPhotoBlob) {
-          profilePhotoInput.value = "";
-        }
+        profilePhotoInput.value = "";
       });
 
       saveCropBtn.addEventListener("click", function () {
         if (!cropper) return;
+        const canvas = cropper.getCroppedCanvas({ width: 300, height: 300 });
 
-        cropper.getCroppedCanvas({
-          width: 600,
-          height: 600,
-          imageSmoothingQuality: "high",
-          fillColor: "#ffffff"
-        }).toBlob((blob) => {
-          if (!blob) {
-            setMessage("Unable to crop image. Please try again.", true);
-            return;
+        canvas.toBlob((blob) => {
+          croppedPhotoBlob = blob;
+          if (localPreviewUrl) {
+            URL.revokeObjectURL(localPreviewUrl);
+          }
+          localPreviewUrl = URL.createObjectURL(blob);
+
+          photoPreview.src = localPreviewUrl;
+          photoPreview.style.display = "block";
+          photoPlaceholder.style.display = "none";
+
+          const liveSidebarAvatar = document.getElementById("previewAvatar");
+          if (liveSidebarAvatar) {
+            liveSidebarAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Live Preview" style="width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 50% !important;" />`;
           }
 
-          croppedPhotoBlob = blob;
-          setPreviewFromBlob(blob);
           cropperModal.classList.remove("open");
-          document.body.style.overflow = "";
-
           cropper.destroy();
           cropper = null;
-          setMessage("");
-        }, "image/jpeg", 0.92);
+        }, "image/jpeg");
       });
 
-      hourlyRate.addEventListener("input", function () {
-        updateHourlyRateLabel();
-        renderPreview();
+      function updateIdentityPill(status) {
+        identityStatus = status;
+
+        let label = "Not started";
+        let css = "pill";
+
+        if (status === "pending") {
+          label = "Pending";
+          css = "pill pending";
+        } else if (status === "verified") {
+          label = "Verified";
+          css = "pill verified";
+        }
+
+        identityStatusPill.textContent = label;
+        identityStatusPill.className = css;
+
+        previewIdentityPill.textContent = label;
+        previewIdentityPill.className = css;
+      }
+
+      startIdentityBtn.addEventListener("click", function () {
+        updateIdentityPill("verified");
       });
 
-      [firstName, lastName, age, gender, locationInput, bio].forEach((field) => {
-        field.addEventListener("input", renderPreview);
-        field.addEventListener("change", renderPreview);
+      markIdentityPendingBtn.addEventListener("click", function () {
+        updateIdentityPill("pending");
       });
 
-      careTypeButtons.forEach((button) => {
-        button.addEventListener("click", function () {
-          const value = button.dataset.type;
-          const exists = selectedCareTypes.some((item) => item.toLowerCase() === value.toLowerCase());
+      resetIdentityBtn.addEventListener("click", function () {
+        updateIdentityPill("not_started");
+      });
 
-          selectedCareTypes = exists
-            ? removeValueCaseInsensitive(selectedCareTypes, value)
-            : addUniqueValue(selectedCareTypes, value);
+      firstName.addEventListener("input", renderPreview);
+      lastName.addEventListener("input", renderPreview);
+      locationInput.addEventListener("input", renderPreview);
+      bio.addEventListener("input", renderPreview);
+      hourlyRate.addEventListener("input", updateHourlyRateLabel);
 
+      careTypeButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const type = btn.dataset.type;
+          if (selectedCareTypes.includes(type)) {
+            selectedCareTypes = removeValueCaseInsensitive(selectedCareTypes, type);
+          } else {
+            selectedCareTypes = addUniqueValue(selectedCareTypes, type);
+          }
           syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
-          rerenderCareTypeChips();
+          renderCareTypeEditor();
           renderPreview();
         });
       });
 
       addCareTypeBtn.addEventListener("click", function () {
-        selectedCareTypes = addUniqueValue(selectedCareTypes, customCareTypeInput.value);
+        const val = customCareTypeInput.value;
+        if (!val.trim()) return;
+        selectedCareTypes = addUniqueValue(selectedCareTypes, val);
         customCareTypeInput.value = "";
         syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
-        rerenderCareTypeChips();
+        renderCareTypeEditor();
         renderPreview();
       });
 
-      customCareTypeInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          addCareTypeBtn.click();
-        }
-      });
-
-      interestButtons.forEach((button) => {
-        button.addEventListener("click", function () {
-          const value = button.dataset.interest;
-          const exists = selectedInterests.some((item) => item.toLowerCase() === value.toLowerCase());
-
-          selectedInterests = exists
-            ? removeValueCaseInsensitive(selectedInterests, value)
-            : addUniqueValue(selectedInterests, value);
-
+      interestButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const interest = btn.dataset.interest;
+          if (selectedInterests.includes(interest)) {
+            selectedInterests = removeValueCaseInsensitive(selectedInterests, interest);
+          } else {
+            selectedInterests = addUniqueValue(selectedInterests, interest);
+          }
           syncActiveButtons(interestButtons, selectedInterests, "data-interest");
-          rerenderInterestChips();
-          interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+          renderInterestEditor();
+          updateInterestCount();
           renderPreview();
         });
       });
 
       addInterestBtn.addEventListener("click", function () {
-        selectedInterests = addUniqueValue(selectedInterests, customInterestInput.value);
+        const val = customInterestInput.value;
+        if (!val.trim()) return;
+        selectedInterests = addUniqueValue(selectedInterests, val);
         customInterestInput.value = "";
         syncActiveButtons(interestButtons, selectedInterests, "data-interest");
-        rerenderInterestChips();
-        interestCountText.textContent = `Selected interests: ${selectedInterests.length}`;
+        renderInterestEditor();
+        updateInterestCount();
         renderPreview();
       });
 
-      customInterestInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          addInterestBtn.click();
+      function updateInterestCount() {
+        const count = selectedInterests.length;
+        if (count >= 3) {
+          interestCountText.textContent = `Selected ${count} interests. Minimum requirement met.`;
+          interestCountText.style.color = "#166534";
+        } else {
+          interestCountText.textContent = `Select at least 3 interests to complete your minimum profile. (${count} selected)`;
+          interestCountText.style.color = "#b45309";
         }
-      });
+      }
 
-      qualificationButtons.forEach((button) => {
-        button.addEventListener("click", function () {
-          const name = button.dataset.qualification;
-          const exists = qualifications.some(
-            (qualification) => qualification.name.toLowerCase() === name.toLowerCase()
-          );
+      qualificationButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const name = btn.dataset.qualification;
+          const exists = qualifications.some((q) => q.name.toLowerCase() === name.toLowerCase());
 
           if (exists) {
-            qualifications = qualifications.filter(
-              (qualification) => qualification.name.toLowerCase() !== name.toLowerCase()
-            );
+            qualifications = qualifications.filter((q) => q.name.toLowerCase() !== name.toLowerCase());
           } else {
-            qualifications = [
-              ...qualifications,
-              {
-                name,
-                status: "listed",
-                file: null,
-                file_name: "",
-                file_path: "",
-                file_url: ""
-              }
-            ];
+            qualifications.push({
+              name,
+              status: "listed",
+              file: null,
+              file_name: "",
+              file_path: ""
+            });
           }
 
-          syncActiveButtons(
-            qualificationButtons,
-            qualifications.map((q) => q.name),
-            "data-qualification"
-          );
+          syncActiveButtons(qualificationButtons, qualifications.map(q => q.name), "data-qualification");
           renderQualifications();
           renderPreview();
         });
       });
 
       addQualificationBtn.addEventListener("click", function () {
-        addQualification(customQualificationInput.value);
-      });
+        const val = customQualificationInput.value;
+        if (!val.trim()) return;
 
-      customQualificationInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          addQualificationBtn.click();
+        const exists = qualifications.some((q) => q.name.toLowerCase() === val.trim().toLowerCase());
+        if (!exists) {
+          qualifications.push({
+            name: val.trim(),
+            status: "listed",
+            file: null,
+            file_name: "",
+            file_path: ""
+          });
         }
+
+        customQualificationInput.value = "";
+        syncActiveButtons(qualificationButtons, qualifications.map(q => q.name), "data-qualification");
+        renderQualifications();
+        renderPreview();
       });
 
-      startIdentityBtn.addEventListener("click", function () {
-        setIdentityStatus("pending");
-      });
+      function renderAvailability() {
+        availabilityWrap.innerHTML = "";
 
-      markIdentityPendingBtn.addEventListener("click", function () {
-        setIdentityStatus("pending");
-      });
+        availability.forEach((row, index) => {
+          const div = document.createElement("div");
+          div.className = "availability-day";
+          div.innerHTML = `
+            <div class="availability-header">
+              <div class="toggle-row">
+                <input type="checkbox" id="avail-enable-${index}" ${row.enabled ? "checked" : ""} />
+                <label for="avail-enable-${index}" style="margin:0;">${row.day}</label>
+              </div>
+            </div>
 
-      resetIdentityBtn.addEventListener("click", function () {
-        setIdentityStatus("not_started");
-      });
+            <div class="availability-time-grid" id="avail-times-${index}" style="display: ${row.enabled ? "grid" : "none"};">
+              <div class="field" style="margin:0;">
+                <label for="avail-start-${index}">Start time</label>
+                <input type="time" id="avail-start-${index}" value="${row.start}" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="avail-end-${index}">End time</label>
+                <input type="time" id="avail-end-${index}" value="${row.end}" />
+              </div>
+            </div>
+          `;
+          availabilityWrap.appendChild(div);
 
-      renderAvailability();
-      renderQualifications();
-      renderPreview();
-      updateHourlyRateLabel();
-      setIdentityStatus("not_started");
-      await loadExistingProfile();
+          const checkbox = div.querySelector(`#avail-enable-${index}`);
+          const timesGrid = div.querySelector(`#avail-times-${index}`);
+          const startInput = div.querySelector(`#avail-start-${index}`);
+          const endInput = div.querySelector(`#avail-end-${index}`);
+
+          checkbox.addEventListener("change", function () {
+            availability[index].enabled = checkbox.checked;
+            timesGrid.style.display = checkbox.checked ? "grid" : "none";
+            renderPreview();
+          });
+
+          startInput.addEventListener("input", function () {
+            availability[index].start = startInput.value;
+            renderPreview();
+          });
+
+          endInput.addEventListener("input", function () {
+            availability[index].end = endInput.value;
+            renderPreview();
+          });
+        });
+      }
+
+      function renderPreview() {
+        const fName = firstName.value.trim();
+        const lName = lastName.value.trim();
+        previewName.textContent = fName || lName ? `${fName} ${lName}`.trim() : "Your Name";
+
+        previewLocation.textContent = locationInput.value.trim() || "Location will appear here";
+        previewBio.textContent = bio.value.trim() || "Your bio will appear here.";
+        previewBio.classList.toggle("empty-state", !bio.value.trim());
+
+        renderChipList(selectedCareTypes, previewCareTypes);
+        renderChipList(selectedInterests, previewInterests);
+
+        const activeAvails = availability.filter((a) => a.enabled);
+        previewAvailability.innerHTML = "";
+
+        if (!activeAvails.length) {
+          previewAvailability.innerHTML = '<span class="empty-state">No availability added yet.</span>';
+        } else {
+          activeAvails.forEach((a) => {
+            const p = document.createElement("p");
+            p.style.fontSize = "14px";
+            p.style.marginBottom = "4px";
+            p.innerHTML = `<strong>${a.day}:</strong> ${a.start} &ndash; ${a.end}`;
+            previewAvailability.appendChild(p);
+          });
+        }
+      }
+
+      async function uploadFileToStorage(bucket, path, file) {
+        const { error } = await supabaseClient.storage.from(bucket).upload(path, file, {
+          cacheControl: "3600",
+          upsert: true
+        });
+
+        if (error) throw error;
+      }
+
+      async function createSignedPhotoUrl(path) {
+        if (!path) return "";
+
+        const { data, error } = await supabaseClient
+          .storage
+          .from("profile-photos")
+          .createSignedUrl(path, 60 * 60);
+
+        if (error) throw error;
+        return data?.signedUrl || "";
+      }
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const requiredMissing = [];
-
-        if (!croppedPhotoBlob && !profilePhotoUrl) requiredMissing.push("profile photo");
-        if (!firstName.value.trim()) requiredMissing.push("first name");
-        if (!lastName.value.trim()) requiredMissing.push("last name");
-        if (!age.value.trim()) requiredMissing.push("age");
-        if (!gender.value) requiredMissing.push("gender");
-        if (!locationInput.value.trim()) requiredMissing.push("location");
-        if (!hourlyRate.value) requiredMissing.push("hourly rate");
-        if (selectedInterests.length < 3) requiredMissing.push("at least 3 interests");
-        if (!acceptTerms.checked) requiredMissing.push("accepted terms");
-
-        const invalidAvailability = availability.some(
-          (entry) => entry.enabled && entry.start >= entry.end
-        );
-
-        if (invalidAvailability) {
-          setMessage("Each available day must have an end time later than the start time.", true);
+        if (!acceptTerms.checked) {
+          setMessage("You must accept the terms and requirements to save your profile.", true);
           return;
         }
 
-        const missingQualificationProof = qualifications.find(
-          (qualification) => qualification.status === "submitted" && !qualification.file && !qualification.file_path
-        );
-
-        if (missingQualificationProof) {
-          setMessage(`Please upload proof for ${missingQualificationProof.name}.`, true);
+        if (selectedInterests.length < 3) {
+          setMessage("Minimum profile requirement failed: You must select at least 3 interests.", true);
           return;
         }
 
-        if (requiredMissing.length) {
-          setMessage("Please complete the required fields: " + requiredMissing.join(", ") + ".", true);
+        if (!croppedPhotoBlob && !profilePhotoPath) {
+          setMessage("Minimum profile requirement failed: Please add a profile photo.", true);
           return;
         }
-
-        setMessage("Uploading files and saving profile...");
 
         try {
-          const uploadedPhoto = await uploadProfilePhoto(currentUser.id);
-          profilePhotoPath = uploadedPhoto.path;
-          profilePhotoUrl = uploadedPhoto.url;
+          setMessage("Saving your caregiver profile...");
 
-          const uploadedQualifications = await uploadQualificationFiles(currentUser.id);
+          if (croppedPhotoBlob) {
+            const fileExt = "jpg";
+            const filePath = `${currentUser.id}/avatar_${Date.now()}.${fileExt}`;
 
-          const profilePayload = {
+            await uploadFileToStorage("profile-photos", filePath, croppedPhotoBlob);
+            profilePhotoPath = filePath;
+          }
+
+          for (let i = 0; i < qualifications.length; i++) {
+            const q = qualifications[i];
+            if (q.file) {
+              const fileExt = q.file.name.split(".").pop();
+              const filePath = `${currentUser.id}/qualification_${i}_${Date.now()}.${fileExt}`;
+
+              await uploadFileToStorage("qualification-files", filePath, q.file);
+
+              qualifications[i].file_path = filePath;
+              qualifications[i].file_name = q.file.name;
+              delete qualifications[i].file;
+            }
+          }
+
+          const profileData = {
             id: currentUser.id,
-            role: "caregiver",
             first_name: firstName.value.trim(),
             last_name: lastName.value.trim(),
-            age: Number(age.value),
-            gender: gender.value,
+            age: age.value ? parseInt(age.value, 10) : null,
+            gender: gender.value || null,
             location: locationInput.value.trim(),
             bio: bio.value.trim(),
-            hourly_rate: Number(hourlyRate.value),
-            profile_photo_url: profilePhotoUrl,
-            profile_photo_path: profilePhotoPath,
-            interests: selectedInterests,
+            hourly_rate: hourlyRate.value ? parseInt(hourlyRate.value, 10) : null,
             care_types_provided: selectedCareTypes,
-            qualifications: uploadedQualifications,
+            interests: selectedInterests,
+            qualifications: qualifications,
             identity_status: identityStatus,
             availability: availability,
-            ratings_summary: {
-              average: null,
-              count: 0
-            },
-            reviews: [],
-            accepted_terms: true,
+            profile_photo_path: profilePhotoPath,
+            accepted_terms: acceptTerms.checked,
             onboarding_complete: true,
             minimum_profile_complete: true,
             updated_at: new Date().toISOString()
           };
 
-          const { error: profileError } = await supabaseClient
+          const { error } = await supabaseClient
             .from("profiles")
-            .upsert(profilePayload, { onConflict: "id" });
+            .upsert(profileData, { onConflict: "id" });
 
-          if (profileError) {
-            setMessage(profileError.message, true);
-            return;
+          if (error) throw error;
+
+          if (profilePhotoPath) {
+            try {
+              profilePhotoUrl = await createSignedPhotoUrl(profilePhotoPath);
+            } catch (signedErr) {
+              console.error("Signed URL refresh failed:", signedErr);
+            }
           }
 
-          setMessage("Profile completed successfully.");
-          window.location.href = "caregiver-dashboard.html";
+          setMessage("Caregiver profile saved successfully! Redirecting to dashboard...");
+          setTimeout(() => {
+            window.location.href = "caregiver-dashboard.html";
+          }, 1500);
+
         } catch (err) {
           console.error(err);
-          setMessage(err.message || "Unexpected error.", true);
+          setMessage("An error occurred while saving: " + err.message, true);
         }
       });
+
+      try {
+        const { data: profile, error } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (profile) {
+          firstName.value = profile.first_name || "";
+          lastName.value = profile.last_name || "";
+          age.value = profile.age || "";
+          gender.value = profile.gender || "";
+          locationInput.value = profile.location || "";
+          bio.value = profile.bio || "";
+
+          if (profile.hourly_rate) {
+            hourlyRate.value = profile.hourly_rate;
+          }
+
+          selectedCareTypes = Array.isArray(profile.care_types_provided) ? profile.care_types_provided : [];
+          selectedInterests = Array.isArray(profile.interests) ? profile.interests : [];
+          qualifications = Array.isArray(profile.qualifications) ? profile.qualifications : [];
+
+          if (profile.identity_status) {
+            updateIdentityPill(profile.identity_status);
+          }
+
+          if (Array.isArray(profile.availability) && profile.availability.length === DAYS.length) {
+            profile.availability.forEach((row, i) => {
+              availability[i] = { ...row };
+            });
+          }
+
+          if (profile.profile_photo_path) {
+            profilePhotoPath = profile.profile_photo_path;
+
+            try {
+              profilePhotoUrl = await createSignedPhotoUrl(profile.profile_photo_path);
+
+              if (profilePhotoUrl) {
+                photoPreview.src = profilePhotoUrl;
+                photoPreview.style.display = "block";
+                photoPlaceholder.style.display = "none";
+                previewAvatar.innerHTML = `<img src="${profilePhotoUrl}" alt="Live Preview" style="width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 50% !important;" />`;
+              }
+            } catch (photoErr) {
+              console.error("Error creating signed photo URL:", photoErr);
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Error fetching initial profile:", err);
+      }
+
+      updateHourlyRateLabel();
+      updateInterestCount();
+      renderCareTypeEditor();
+      renderInterestEditor();
+      syncActiveButtons(careTypeButtons, selectedCareTypes, "data-type");
+      syncActiveButtons(interestButtons, selectedInterests, "data-interest");
+      syncActiveButtons(qualificationButtons, qualifications.map(q => q.name), "data-qualification");
+
+      renderQualifications();
+      renderAvailability();
+      renderPreview();
     });
   </script>
 </body>

@@ -83,11 +83,13 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
     html {
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
     }
+
     body {
       margin: 0;
       min-height: 100dvh;
@@ -97,11 +99,24 @@
       color: var(--color-text);
       background: var(--color-bg);
     }
-    img, svg { display: block; max-width: 100%; }
-    button, input, select, textarea { font: inherit; }
-    a, button {
-      transition: background var(--transition-interactive), color var(--transition-interactive), border-color var(--transition-interactive), box-shadow var(--transition-interactive);
+
+    img, svg {
+      display: block;
+      max-width: 100%;
     }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    a, button {
+      transition:
+        background var(--transition-interactive),
+        color var(--transition-interactive),
+        border-color var(--transition-interactive),
+        box-shadow var(--transition-interactive);
+    }
+
     :focus-visible {
       outline: 2px solid var(--color-primary);
       outline-offset: 3px;
@@ -123,7 +138,7 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
@@ -597,6 +612,22 @@
     const initialTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     setTheme(initialTheme);
 
+    async function createSignedPhotoUrl(path) {
+      if (!path) return "";
+
+      const { data, error } = await supabaseClient
+        .storage
+        .from("profile-photos")
+        .createSignedUrl(path, 60 * 60);
+
+      if (error) {
+        console.error("Signed photo URL error:", error);
+        return "";
+      }
+
+      return data?.signedUrl || "";
+    }
+
     document.addEventListener("DOMContentLoaded", async function () {
       const app = document.getElementById("app");
 
@@ -632,29 +663,35 @@
           .replace(/'/g, "&#039;");
       }
 
-     let currentUser = null;
-let profile = null;
+      let currentUser = null;
+      let profile = null;
 
-try {
-  const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+      try {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
 
-  if (authError || !authData.user) {
-    window.location.href = "login.html";
-    return;
-  }
+        if (sessionError) {
+          console.error("Session error:", sessionError);
+          window.location.href = "login.html";
+          return;
+        }
 
-  currentUser = authData.user;
-  setupBrandLinkRouting(supabaseClient);
-} catch (error) {
-  renderError("Session error", "We could not verify your session. Please sign in again.");
-  return;
-}
+        if (!sessionData.session) {
+          window.location.href = "login.html";
+          return;
+        }
 
-const { data: profileData, error: profileError } = await supabaseClient
-  .from("profiles")
-  .select("*")
-  .eq("id", currentUser.id)
-  .maybeSingle();
+        currentUser = sessionData.session.user;
+      } catch (error) {
+        console.error("Session bootstrap error:", error);
+        window.location.href = "login.html";
+        return;
+      }
+
+      const { data: profileData, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
 
       if (profileError) {
         renderError("Profile error", profileError.message || "We could not load your caregiver profile.");
@@ -678,11 +715,15 @@ const { data: profileData, error: profileError } = await supabaseClient
         return;
       }
 
+      const profilePhotoUrl = profile.profile_photo_path
+        ? await createSignedPhotoUrl(profile.profile_photo_path)
+        : "";
+
       const firstName = profile.first_name || "Caregiver";
       const profilePercent = Math.min(
         100,
         [
-          !!profile.profile_photo_url,
+          !!profile.profile_photo_path,
           !!profile.first_name,
           !!profile.last_name,
           !!profile.age,
@@ -696,6 +737,7 @@ const { data: profileData, error: profileError } = await supabaseClient
 
       const availability = Array.isArray(profile.availability) ? profile.availability : [];
       const activeAvailability = availability.filter((entry) => entry && entry.enabled);
+
       const qualifications = Array.isArray(profile.qualifications) ? profile.qualifications : [];
       const verifiedQualifications = qualifications.filter((q) => q.status === "verified").length;
       const submittedQualifications = qualifications.filter((q) => q.status === "submitted").length;
@@ -731,7 +773,7 @@ const { data: profileData, error: profileError } = await supabaseClient
       ];
 
       const needsAttention = [];
-      if (!profile.profile_photo_url) needsAttention.push("Add a profile photo");
+      if (!profile.profile_photo_path) needsAttention.push("Add a profile photo");
       if (!profile.bio) needsAttention.push("Write a short bio");
       if (verifiedQualifications === 0) needsAttention.push("Submit one qualification for verification");
       if (!activeAvailability.length) needsAttention.push("Set at least one available day");
@@ -742,7 +784,7 @@ const { data: profileData, error: profileError } = await supabaseClient
 
       app.innerHTML = `
         <header class="topbar">
-          <a href="#" id="brandLink" class="logo">Care2Match</a>
+          <a href="#" id="brandLink" class="brand">
             <span class="brand-mark" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
@@ -770,7 +812,7 @@ const { data: profileData, error: profileError } = await supabaseClient
               <article class="panel hero-card">
                 <div class="hero-top">
                   <div>
-                    <div class="status-pill ${profile.onboarding_complete ? 'success' : 'warning'}">
+                    <div class="status-pill ${profile.onboarding_complete ? "success" : "warning"}">
                       ${profile.onboarding_complete ? "Profile complete" : "Profile incomplete"}
                     </div>
                     <h2 style="margin-top:12px;">${nextShift ? "Your next shift is lined up." : "You’re ready to take new requests."}</h2>
@@ -825,7 +867,7 @@ const { data: profileData, error: profileError } = await supabaseClient
                     <div class="booking-card">
                       <div class="booking-top">
                         <div class="booking-name">${escapeHtml(booking.name)}</div>
-                        <span class="chip ${booking.status === 'Confirmed' ? 'success' : 'warning'}">${escapeHtml(booking.status)}</span>
+                        <span class="chip ${booking.status === "Confirmed" ? "success" : "warning"}">${escapeHtml(booking.status)}</span>
                       </div>
                       <div class="muted">${escapeHtml(booking.service)}</div>
                       <div class="row-between">
@@ -867,7 +909,7 @@ const { data: profileData, error: profileError } = await supabaseClient
                     <h2>Profile completion</h2>
                     <p class="muted" style="margin:8px 0 0;">Users must complete their caregiver profile before using the app fully.</p>
                   </div>
-                  <span class="chip ${profilePercent >= 100 ? 'success' : 'warning'}">${Math.round(profilePercent)}%</span>
+                  <span class="chip ${profilePercent >= 100 ? "success" : "warning"}">${Math.round(profilePercent)}%</span>
                 </div>
 
                 <div class="progress-wrap">
@@ -885,23 +927,23 @@ const { data: profileData, error: profileError } = await supabaseClient
 
                 <div class="task-list">
                   <div class="task-item">
-                    <span class="task-dot ${profile.profile_photo_url ? 'done' : 'pending'}"></span>
+                    <span class="task-dot ${profile.profile_photo_path ? "done" : "pending"}"></span>
                     <span>Profile photo</span>
                   </div>
                   <div class="task-item">
-                    <span class="task-dot ${(profile.first_name && profile.last_name) ? 'done' : 'pending'}"></span>
+                    <span class="task-dot ${(profile.first_name && profile.last_name) ? "done" : "pending"}"></span>
                     <span>Name details</span>
                   </div>
                   <div class="task-item">
-                    <span class="task-dot ${Array.isArray(profile.interests) && profile.interests.length >= 3 ? 'done' : 'pending'}"></span>
+                    <span class="task-dot ${Array.isArray(profile.interests) && profile.interests.length >= 3 ? "done" : "pending"}"></span>
                     <span>At least 3 interests</span>
                   </div>
                   <div class="task-item">
-                    <span class="task-dot ${activeAvailability.length ? 'done' : 'pending'}"></span>
+                    <span class="task-dot ${activeAvailability.length ? "done" : "pending"}"></span>
                     <span>Availability added</span>
                   </div>
                   <div class="task-item">
-                    <span class="task-dot ${profile.identity_status === 'verified' ? 'done' : 'pending'}"></span>
+                    <span class="task-dot ${profile.identity_status === "verified" ? "done" : "pending"}"></span>
                     <span>ID verification</span>
                   </div>
                 </div>
@@ -947,8 +989,14 @@ const { data: profileData, error: profileError } = await supabaseClient
                   <div class="mini-card">
                     <div class="row-between">
                       <strong>ID status</strong>
-                      <span class="chip ${profile.identity_status === 'verified' ? 'success' : 'warning'}">
-                        ${profile.identity_status === 'verified' ? 'Verified' : profile.identity_status === 'pending' ? 'Pending' : 'Not started'}
+                      <span class="chip ${profile.identity_status === "verified" ? "success" : "warning"}">
+                        ${
+                          profile.identity_status === "verified"
+                            ? "Verified"
+                            : profile.identity_status === "pending"
+                            ? "Pending"
+                            : "Not started"
+                        }
                       </span>
                     </div>
                   </div>
@@ -996,6 +1044,26 @@ const { data: profileData, error: profileError } = await supabaseClient
                     `
                 }
               </article>
+
+              ${
+                profilePhotoUrl
+                  ? `
+                    <article class="panel">
+                      <div class="panel-header">
+                        <div>
+                          <h2>Profile photo</h2>
+                          <p class="muted" style="margin:8px 0 0;">Loaded from your private storage bucket with a signed URL.</p>
+                        </div>
+                      </div>
+                      <img
+                        src="${escapeHtml(profilePhotoUrl)}"
+                        alt="Caregiver profile photo"
+                        style="width:120px; height:120px; object-fit:cover; border-radius:999px; border:1px solid var(--color-border);"
+                      />
+                    </article>
+                  `
+                  : ""
+              }
             </aside>
           </section>
         </main>
@@ -1003,6 +1071,7 @@ const { data: profileData, error: profileError } = await supabaseClient
 
       const toggle = document.querySelector("[data-theme-toggle]");
       let theme = initialTheme;
+
       if (toggle) {
         toggle.addEventListener("click", function () {
           theme = theme === "dark" ? "light" : "dark";
@@ -1011,46 +1080,47 @@ const { data: profileData, error: profileError } = await supabaseClient
       }
 
       const brandLink = document.getElementById("brandLink");
-if (brandLink) {
-  brandLink.addEventListener("click", async function (event) {
-    event.preventDefault();
+      if (brandLink) {
+        brandLink.addEventListener("click", async function (event) {
+          event.preventDefault();
 
-    const {
-      data: { user },
-      error: userError
-    } = await supabaseClient.auth.getUser();
+          const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
 
-    if (userError || !user) {
-      window.location.href = "index.html";
-      return;
-    }
+          if (sessionError || !sessionData.session) {
+            window.location.href = "index.html";
+            return;
+          }
 
-    const { data: profile, error: profileError } = await supabaseClient
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
+          const user = sessionData.session.user;
 
-    if (profileError || !profile) {
-      window.location.href = "index.html";
-      return;
-    }
+          const { data: roleProfile, error: profileLookupError } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .maybeSingle();
 
-    if (profile.role === "caregiver") {
-      window.location.href = "caregiver-dashboard.html";
-    } else if (profile.role === "family") {
-      window.location.href = "family-dashboard.html";
-    } else {
-      window.location.href = "index.html";
-    }
-  });
-}
+          if (profileLookupError || !roleProfile) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          if (roleProfile.role === "caregiver") {
+            window.location.href = "caregiver-dashboard.html";
+          } else if (roleProfile.role === "family") {
+            window.location.href = "family-dashboard.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+      }
 
       const scrollAvailabilityBtn = document.getElementById("scrollAvailabilityBtn");
       if (scrollAvailabilityBtn) {
         scrollAvailabilityBtn.addEventListener("click", function () {
           const section = document.getElementById("availabilitySection");
-          if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (section) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         });
       }
 

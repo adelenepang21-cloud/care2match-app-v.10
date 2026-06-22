@@ -85,6 +85,9 @@ body {
 img,
 svg {
   display: block;
+}
+
+img:not(#cropperImage) {
   max-width: 100%;
 }
 
@@ -477,24 +480,53 @@ main {
 .photo-circle {
   width: 150px;
   height: 150px;
-  border-radius: 50%;
+  border-radius: 50% !important;
   border: 2px dashed #93c5fd;
   background: var(--color-surface-blue);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: hidden !important; /* Prevents image corners from bleeding out */
   cursor: pointer;
   color: var(--color-primary);
   text-align: center;
   font-weight: 600;
-  padding: 14px;
+  padding: 0 !important; /* CRITICAL: Removed 14px padding that was forcing the white gap */
 }
 
+/* Core sizing adjustments for the image tag inside the upload circle */
 .photo-circle img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover !important; 
+  object-position: center !important;
+}
+
+/* Forces the sidebar preview container card to clip correctly */
+.preview-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50% !important;
+  background: #dbeafe;
+  overflow: hidden !important; /* Fixed: Prevents the square canvas from leaking out */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-align: center;
+  padding: 0 !important; /* Fixed: Removed layout gap padding */
+}
+
+/* Forces the image inside the sidebar preview to scale edge-to-edge */
+.preview-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
 }
 
 .photo-actions,
@@ -615,6 +647,10 @@ main {
 
 /* Cropper */
 
+/* ==========================================================================
+   Cropper Modal Overlay (Solid Background Fix)
+   ========================================================================== */
+
 .cropper-modal {
   position: fixed;
   inset: 0;
@@ -622,14 +658,19 @@ main {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(15, 23, 42, 0.96) !important;
-  z-index: 99999 !important;
+  /* Completely solid dark fill to entirely hide the background layout */
+  background: #111827 !important;
+  opacity: 1 !important;
+  /* Safe stack depth over sticky bars, headers, and form inputs */
+  z-index: 999999 !important;
 }
 
+/* Keeps the modal visible when the .open class is injected by JavaScript */
 .cropper-modal.open {
   display: flex !important;
 }
 
+/* The white content container box */
 .cropper-panel {
   position: relative;
   width: min(920px, 100%);
@@ -638,79 +679,33 @@ main {
   background: #ffffff !important;
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
-  opacity: 1 !important;
-  isolation: isolate;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
+/* Container where the image asset is manipulated */
 .cropper-stage {
   position: relative;
   width: 100%;
   height: min(60vh, 520px);
   overflow: hidden;
-  background: #ffffff !important;
+  background: #1f2937; /* Dark backdrop for the image workspace */
   border-radius: 12px;
   margin: 14px 0;
 }
 
-.cropper-stage > img,
 #cropperImage {
-  display: block !important;
-  max-width: none !important;
-  width: auto !important;
-  height: auto !important;
-  opacity: 1 !important;
-}
-
-.cropper-container {
-  width: 100% !important;
-  height: 100% !important;
-  background: #ffffff !important;
-  opacity: 1 !important;
-}
-
-.cropper-wrap-box,
-.cropper-canvas {
-  background: #ffffff !important;
-  opacity: 1 !important;
-}
-
-.cropper-canvas img,
-.cropper-wrap-box img,
-.cropper-view-box img {
-  max-width: none !important;
-  opacity: 1 !important;
-}
-
-.cropper-drag-box {
-  background: rgba(15, 23, 42, 0.08) !important;
-}
-
-.cropper-crop-box {
-  opacity: 1 !important;
-}
-
-.cropper-view-box {
-  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.62) !important;
-  outline: 0 !important;
-  opacity: 1 !important;
-}
-
-.cropper-face {
-  background-color: transparent !important;
-}
-
-.cropper-line,
-.cropper-point {
-  background-color: #ffffff !important;
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
 }
 
 .cropper-actions {
   display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
 }
 
 .cropper-left,
@@ -720,35 +715,20 @@ main {
   flex-wrap: wrap;
 }
 
-.cropper-container,
-.cropper-wrap-box,
-.cropper-canvas,
-.cropper-drag-box,
-.cropper-crop-box,
 .cropper-view-box {
-  opacity: 1 !important;
+  outline: 1px solid #ffffff;
+  outline-color: rgba(255, 255, 255, 0.9);
 }
 
-.cropper-container,
-.cropper-wrap-box,
-.cropper-canvas {
-  background: #ffffff !important;
-  background-color: #ffffff !important;
-  border-radius: 12px;
+.cropper-face {
+  background-color: transparent;
 }
 
-.cropper-drag-box {
-  background-color: rgba(255, 255, 255, 0.06) !important;
+.cropper-line,
+.cropper-point {
+  background-color: #ffffff;
 }
 
-.cropper-crop-box,
-.cropper-view-box {
-  border-radius: 12px;
-}
-
-.cropper-view-box {
-  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58) !important;
-}
 
 /* Tablet */
 
@@ -904,4 +884,23 @@ main {
   .cropper-right > * {
     flex: 1 1 auto;
   }
+}
+/* ==========================================================================
+   Cropper Workspace Circular Mask
+   ========================================================================== */
+
+/* Forces the clear selection box to be round */
+.cropper-view-box {
+  outline: 1px solid #ffffff !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  
+  /* Creates a giant dark shadow masking out everything outside the circle */
+  box-shadow: 0 0 0 4000px rgba(17, 24, 39, 0.85) !important;
+}
+
+/* Makes the transparent click-and-drag area circular */
+.cropper-face {
+  border-radius: 50% !important;
+  background-color: transparent !important;
 }
