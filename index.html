@@ -1,362 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Home</title>
-  <style>
-    :root {
-      --color-bg: #f4f7fb;
-      --color-surface: #ffffff;
-      --color-surface-soft: #eef4ff;
-      --color-text: #111827;
-      --color-text-muted: #4b5563;
-      --color-primary: #2563eb;
-      --color-primary-hover: #1d4ed8;
-      --color-border: #e5e7eb;
-
-      --radius-md: 8px;
-      --radius-lg: 16px;
-
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 20px;
-      --space-6: 24px;
-      --space-8: 32px;
-      --space-10: 40px;
-      --space-12: 48px;
-
-      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
-
-      --text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.95rem);
-      --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-      --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
-      --text-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--color-bg);
-      color: var(--color-text);
-      line-height: 1.6;
-    }
-
-    a,
-    button {
-      transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--color-primary);
-      outline-offset: 3px;
-      border-radius: var(--radius-md);
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-4);
-      padding: var(--space-5) var(--space-6);
-      background: var(--color-surface);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      font-size: var(--text-lg);
-      font-weight: 700;
-      color: var(--color-primary-hover);
-    }
-
-    .logo:hover {
-      color: var(--color-primary);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: var(--text-sm);
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      color: var(--color-primary);
-      background: transparent;
-    }
-
-    .btn-secondary:hover {
-      text-decoration: underline;
-    }
-
-    .btn-primary {
-      background: var(--color-primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--color-primary-hover);
-    }
-
-    .page-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: var(--space-12) var(--space-5) 60px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: var(--space-8) 0 var(--space-6);
-    }
-
-    .hero h1 {
-      margin: 0 0 var(--space-4);
-      font-size: var(--text-xl);
-      line-height: 1.15;
-    }
-
-    .hero p {
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: var(--text-base);
-      color: var(--color-text-muted);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      align-items: center;
-      margin-top: var(--space-8);
-    }
-
-    .hero-actions .btn {
-      width: 100%;
-      max-width: 320px;
-    }
-
-    .cta-grid,
-    .info-section {
-      display: grid;
-      gap: var(--space-5);
-    }
-
-    .cta-grid {
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      margin-top: var(--space-10);
-    }
-
-    .info-section {
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      margin-top: var(--space-12);
-    }
-
-    .card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-6);
-      box-shadow: var(--shadow-card);
-    }
-
-    .card h2,
-    .card h3 {
-      margin: 0 0 var(--space-3);
-      line-height: 1.25;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--color-text-muted);
-    }
-
-    .card .card-link {
-      display: inline-block;
-      margin-top: var(--space-4);
-      color: var(--color-primary);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .card .card-link:hover {
-      text-decoration: underline;
-    }
-
-    .section-heading {
-      margin: 0 0 var(--space-4);
-      font-size: var(--text-lg);
-      text-align: center;
-    }
-
-    .section-intro {
-      max-width: 760px;
-      margin: 0 auto;
-      text-align: center;
-      color: var(--color-text-muted);
-    }
-
-    .how-it-works {
-      margin-top: var(--space-12);
-    }
-
-    .trust-strip {
-      margin-top: var(--space-12);
-      padding: var(--space-6);
-      background: var(--color-surface-soft);
-      border-radius: var(--radius-lg);
-      text-align: center;
-    }
-
-    .trust-strip p {
-      margin: 0;
-      color: var(--color-text-muted);
-      font-size: var(--text-sm);
-    }
-
-    .footer {
-      margin-top: var(--space-12);
-      text-align: center;
-      color: var(--color-text-muted);
-      font-size: var(--text-sm);
-    }
-
-    @media (min-width: 768px) {
-      .topbar {
-        padding: var(--space-6) var(--space-8);
-      }
-
-      .page-wrap {
-        padding: 56px var(--space-8) 72px;
-      }
-
-      .hero-actions {
-        flex-direction: row;
-        justify-content: center;
-      }
-
-      .hero-actions .btn {
-        width: auto;
-        min-width: 220px;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .topbar {
-        padding: var(--space-6) var(--space-10);
-      }
-
-      .page-wrap {
-        padding: 72px var(--space-10) 88px;
-      }
-
-      .hero {
-        padding-top: var(--space-10);
-      }
-    }
-  </style>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a href="#" id="brandLink" class="logo" aria-label="Care2Match home">Care2Match</a>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
 
-    <div class="top-actions" id="topActions">
-      <a href="login.html" class="btn btn-secondary">Log in</a>
-      <a href="signup.html" class="btn btn-primary">Sign up</a>
+  <header class="topbar">
+    <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
     </div>
   </header>
 
-  <main class="page-wrap">
-    <section class="hero">
-      <h1>Find the right care, or find the right family.</h1>
-      <p>
-        Care2Match helps families connect with caregivers through a simple, trusted experience designed for phones, tablets, and desktop browsers.
-      </p>
+  <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
 
-      <div class="hero-actions">
-        <a href="signup-family.html" class="btn btn-primary">I am seeking care</a>
-        <a href="signup-caregiver.html" class="btn btn-secondary">I am providing care</a>
+  <main id="mainContent" class="home-shell">
+    <section class="home-hero">
+      <div class="home-hero-card">
+        <div class="home-eyebrow">Care matching made simpler</div>
+        <h1 class="home-title">Find the right support for your family, or offer care with confidence.</h1>
+        <p class="home-subtext">
+          Care2Match helps families and caregivers connect through trusted profiles, thoughtful matching,
+          and a simple path from discovery to booking.
+        </p>
+
+        <div class="home-actions">
+          <a class="primary-btn btn-link" href="signup.html">Get started</a>
+          <a class="secondary-btn btn-link" href="login.html">Existing account</a>
+        </div>
       </div>
     </section>
 
-    <section class="cta-grid" aria-label="Primary paths">
-      <article class="card">
-        <h2>For families</h2>
-        <p>
-          Create an account, verify your email, and begin your search for a caregiver who matches your needs.
+    <section class="home-section">
+      <div class="home-section-head">
+        <h2 class="home-section-title">Choose your path</h2>
+        <p class="home-section-intro">
+          Families can search for support and manage care needs, while caregivers can showcase experience,
+          availability, and trust signals in one place.
         </p>
-        <a href="signup-family.html" class="card-link">Sign up as a family</a>
-      </article>
+      </div>
 
-      <article class="card">
-        <h2>For caregivers</h2>
-        <p>
-          Create your profile, verify your email, and prepare to showcase your experience and availability.
-        </p>
-        <a href="signup-caregiver.html" class="card-link">Sign up as a caregiver</a>
-      </article>
-    </section>
-
-    <section class="how-it-works" aria-labelledby="how-it-works-heading">
-      <h2 id="how-it-works-heading" class="section-heading">How it works</h2>
-      <p class="section-intro">
-        The process is designed to stay simple from signup through account access.
-      </p>
-
-      <div class="info-section">
-        <article class="card">
-          <h3>Create your account</h3>
-          <p>
-            Choose your role and complete signup with your name, email address, and password.
-          </p>
+      <div class="home-paths">
+        <article class="home-card">
+          <h3>For families</h3>
+          <p>Create a household profile, share care needs, and explore caregivers who fit your schedule and budget.</p>
+          <a class="card-link" href="signup-family.html">Create a family account</a>
         </article>
 
-        <article class="card">
-          <h3>Verify your email</h3>
-          <p>
-            We send a verification link after signup so only confirmed users can continue to log in.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Continue your journey</h3>
-          <p>
-            Families can move toward finding care, and caregivers can continue toward profile setup and onboarding.
-          </p>
+        <article class="home-card">
+          <h3>For caregivers</h3>
+          <p>Build a profile that highlights your strengths, qualifications, and availability for matching.</p>
+          <a class="card-link" href="signup-caregiver.html">Create a caregiver account</a>
         </article>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Trust message">
-      <p>
-        Built for a clear, responsive experience with consistent navigation, accessible interactions, and mobile-first layouts.
-      </p>
+    <section class="home-section">
+      <div class="home-section-head">
+        <h2 class="home-section-title">How it works</h2>
+      </div>
+
+      <div class="home-info-grid">
+        <article class="home-card">
+          <h3>Build a profile</h3>
+          <p>Add the details that matter most, from care needs and schedule preferences to experience and credentials.</p>
+        </article>
+        <article class="home-card">
+          <h3>Discover matches</h3>
+          <p>Browse profiles, compare fit, and focus on people who align with availability, interests, and support needs.</p>
+        </article>
+        <article class="home-card">
+          <h3>Move toward care</h3>
+          <p>Use messages, bookings, and dashboard views to keep the next steps organized and clear.</p>
+        </article>
+      </div>
     </section>
 
-    <footer class="footer">
+    <section class="home-trust">
+      <p>Designed to support safer, more transparent matching between families and caregivers.</p>
+    </section>
+
+    <footer class="home-footer">
       <p>Care2Match</p>
     </footer>
   </main>
@@ -366,117 +108,139 @@
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  </script>
 
-    async function getProfileForUser(userId) {
-      const { data, error } = await supabaseClient
-        .from("profiles")
-        .select("role, onboarding_complete")
-        .eq("id", userId)
-        .maybeSingle();
+  <script>
+    function createThemeToggleMarkup(mode) {
+      return mode === "dark"
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    }
 
-      if (error) {
-        console.error("PROFILE LOOKUP ERROR:", error);
+    function setTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      const toggle = document.querySelector("[data-theme-toggle]");
+      if (toggle) {
+        toggle.innerHTML = createThemeToggleMarkup(mode);
+        toggle.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+    }
+
+    const initialTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    setTheme(initialTheme);
+
+    async function getCurrentUserSafe() {
+      try {
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
+        if (error) {
+          console.error("Auth lookup error:", error);
+          return null;
+        }
+        return user || null;
+      } catch (error) {
+        console.error("Auth lookup failed:", error);
+        return null;
+      }
+    }
+
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) status.textContent = message;
+    }
+
+    async function wireHeaderAuth(options = {}) {
+      const {
+        protectedPage = false,
+        loginHref = "login.html",
+        logoutRedirect = "login.html"
+      } = options;
+
+      const authBtn = document.getElementById("authActionBtn");
+      const brandLink = document.getElementById("brandLink");
+
+      const user = await getCurrentUserSafe();
+
+      if (protectedPage && !user) {
+        window.location.href = loginHref;
         return null;
       }
 
-      return data;
-    }
+      if (authBtn) {
+        if (user) {
+          authBtn.textContent = "Log out";
+          authBtn.setAttribute("href", "#");
+          authBtn.setAttribute("role", "button");
+          authBtn.onclick = async function (event) {
+            event.preventDefault();
+            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
 
-    async function routeSignedInUser(user) {
-      const profile = await getProfileForUser(user.id);
+            if (error) {
+              console.error("Logout error:", error);
+              setStatusMessage("We could not log you out. Please try again.");
+              return;
+            }
 
-      if (!profile) {
-        window.location.href = "login.html";
-        return;
-      }
-
-      if (profile.role === "caregiver") {
-        window.location.href = profile.onboarding_complete
-          ? "caregiver-dashboard.html"
-          : "onboarding-caregiver.html";
-        return;
-      }
-
-      if (profile.role === "family") {
-        window.location.href = profile.onboarding_complete
-          ? "family-dashboard.html"
-          : "onboarding-family.html";
-        return;
-      }
-
-      window.location.href = "login.html";
-    }
-
-    function renderSignedOutActions() {
-      const topActions = document.getElementById("topActions");
-      topActions.innerHTML = `
-        <a href="login.html" class="btn btn-secondary">Log in</a>
-        <a href="signup.html" class="btn btn-primary">Sign up</a>
-      `;
-    }
-
-    function renderSignedInActions(profile) {
-      const topActions = document.getElementById("topActions");
-
-      let dashboardHref = "login.html";
-      if (profile?.role === "caregiver") {
-        dashboardHref = profile.onboarding_complete ? "caregiver-dashboard.html" : "onboarding-caregiver.html";
-      } else if (profile?.role === "family") {
-        dashboardHref = profile.onboarding_complete ? "family-dashboard.html" : "onboarding-family.html";
-      }
-
-      topActions.innerHTML = `
-        <a href="${dashboardHref}" class="btn btn-secondary">My account</a>
-        <button type="button" id="logoutBtn" class="btn btn-primary">Log out</button>
-      `;
-
-      const logoutBtn = document.getElementById("logoutBtn");
-      logoutBtn.addEventListener("click", async function () {
-        const { error } = await supabaseClient.auth.signOut({ scope: "local" });
-
-        if (error) {
-          console.error("SIGN OUT ERROR:", error);
-          return;
+            setStatusMessage("You have been logged out.");
+            window.location.href = logoutRedirect;
+          };
+        } else {
+          authBtn.textContent = "Log in";
+          authBtn.setAttribute("href", loginHref);
+          authBtn.removeAttribute("role");
+          authBtn.onclick = null;
         }
+      }
 
-        window.location.href = "index.html";
-      });
-    }
+      if (brandLink) {
+        brandLink.addEventListener("click", async function (event) {
+          event.preventDefault();
 
-    document.addEventListener("DOMContentLoaded", async function () {
-      const brandLink = document.getElementById("brandLink");
+          const currentUser = await getCurrentUserSafe();
 
-      brandLink.addEventListener("click", async function (event) {
-        event.preventDefault();
-
-        try {
-          const { data, error } = await supabaseClient.auth.getUser();
-
-          if (error || !data.user) {
+          if (!currentUser) {
             window.location.href = "index.html";
             return;
           }
 
-          await routeSignedInUser(data.user);
-        } catch (err) {
-          console.error("BRAND ROUTE ERROR:", err);
-          window.location.href = "index.html";
-        }
+          const { data: roleProfile, error: profileLookupError } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+          if (profileLookupError || !roleProfile) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          if (roleProfile.role === "caregiver") {
+            window.location.href = "caregiver-dashboard.html";
+          } else if (roleProfile.role === "family") {
+            window.location.href = "family-dashboard.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+      }
+
+      return user;
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      await wireHeaderAuth({
+        protectedPage: false,
+        loginHref: "login.html",
+        logoutRedirect: "login.html"
       });
 
-      try {
-        const { data, error } = await supabaseClient.auth.getUser();
+      const toggle = document.querySelector("[data-theme-toggle]");
+      let theme = initialTheme;
 
-        if (error || !data.user) {
-          renderSignedOutActions();
-          return;
-        }
-
-        const profile = await getProfileForUser(data.user.id);
-        renderSignedInActions(profile);
-      } catch (err) {
-        console.error("LANDING SESSION ERROR:", err);
-        renderSignedOutActions();
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          setTheme(theme);
+        });
       }
     });
   </script>

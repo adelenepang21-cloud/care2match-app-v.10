@@ -6,231 +6,32 @@
   <title>Care2Match | Caregiver Onboarding</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
-  <style>
-    .subtext {
-      color: #4b5563;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .help-text {
-      margin-top: 6px;
-      font-size: 13px;
-      color: #6b7280;
-    }
-
-    .range-value {
-      font-size: 14px;
-      font-weight: 700;
-      color: #1d4ed8;
-      margin-top: 6px;
-    }
-
-    .status-card {
-      border: 1px solid #dbeafe;
-      background: #f8fbff;
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      background: #e5e7eb;
-      color: #374151;
-    }
-
-    .pill.pending {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .pill.verified {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .qualification-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .qualification-item {
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 14px;
-      background: #fafafa;
-    }
-
-    .qualification-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .qualification-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .qualification-meta {
-      font-size: 13px;
-      color: #6b7280;
-      line-height: 1.5;
-    }
-
-    .verified-check {
-      color: #15803d;
-      font-weight: 700;
-    }
-
-    .availability-day {
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: #fafafa;
-    }
-
-    .availability-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .availability-time-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: #374151;
-    }
-
-    .toggle-row input {
-      width: auto;
-      min-height: auto;
-    }
-
-    .ratings-box {
-      border: 1px dashed #cbd5e1;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 14px;
-      color: #475569;
-      line-height: 1.6;
-    }
-
-    .preview-name {
-      font-size: 22px;
-      font-weight: 800;
-      margin: 0 0 6px;
-    }
-
-    .preview-sub {
-      color: #4b5563;
-      margin: 0 0 6px;
-      line-height: 1.5;
-    }
-
-    .preview-section {
-      margin-top: 18px;
-    }
-
-    .preview-section h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .empty-state {
-      color: #9ca3af;
-      font-style: italic;
-    }
-
-    .hidden-input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .submit-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      background: #124c5f;
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 14px 18px;
-    }
-
-    .submit-btn:hover {
-      background: #0f3f4d;
-    }
-
-    #previewAvatar {
-      border-radius: 50% !important;
-      overflow: hidden !important;
-    }
-
-    #previewAvatar .cropper-preview {
-      border-radius: 50% !important;
-      overflow: hidden !important;
-      width: 100% !important;
-      height: 100% !important;
-    }
-  </style>
 </head>
 <body>
   <header class="topbar">
-    <a href="#" id="brandLink" class="logo">Care2Match</a>
-    <div class="top-actions">
-      <a href="login.html" class="login-btn">Log in</a>
+    <a href="#" id="brandLink" class="logo brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6.75-4.35-9.25-8.2C.7 9.63 2.2 5.6 5.86 4.72c2.16-.52 4.12.31 5.22 1.93 1.1-1.62 3.06-2.45 5.22-1.93 3.66.88 5.16 4.91 3.11 8.08C18.75 16.65 12 21 12 21z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="top-actions topbar-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href="login.html" class="header-pill-link">Log in</a>
     </div>
   </header>
 
-  <main class="page-wrap">
-    <div class="layout">
-      <section class="card">
-        <h1>Caregiver Profile Setup</h1>
+  <main class="page-wrap onboarding-page">
+    <div class="layout onboarding-layout">
+      <section class="card onboarding-card">
+        <h1 id="caregiverProfileHeading">Caregiver Profile Setup</h1>
         <p class="subtext">
           Build your full profile here. Fields marked with <span class="required">*</span> are required to complete your minimum profile and unlock the app.
         </p>
@@ -239,13 +40,13 @@
           <strong>Minimum profile requirement:</strong> every field with <span class="required">*</span> must be completed before your profile can be saved as complete.
         </div>
 
-        <form id="caregiverProfileForm">
+        <form id="caregiverProfileForm" aria-labelledby="caregiverProfileHeading">
           <div class="section-block">
             <h2>Profile Photo <span class="required">*</span></h2>
             <div class="photo-upload-wrap">
               <label for="profilePhotoInput" class="photo-circle" id="photoCircle">
                 <span id="photoPlaceholder">Add profile photo</span>
-                <img id="photoPreview" alt="Profile preview" style="display:none;" />
+                <img id="photoPreview" alt="Profile preview" hidden />
               </label>
 
               <input
@@ -441,16 +242,16 @@
           <div class="section-block">
             <div class="field toggle-row">
               <input type="checkbox" id="acceptTerms" />
-              <label for="acceptTerms" style="margin:0;">I accept the terms and requirements <span class="required">*</span></label>
+              <label for="acceptTerms" class="label-inline-reset">I accept the terms and requirements <span class="required">*</span></label>
             </div>
 
             <button type="submit" class="submit-btn">Save caregiver profile</button>
-            <div id="message" class="message"></div>
+            <div id="message" class="message" role="status" aria-live="polite"></div>
           </div>
         </form>
       </section>
 
-      <aside class="preview-card">
+      <aside class="preview-card onboarding-preview-card">
         <h2>Profile Preview</h2>
         <p class="subtext">This is how your profile will appear to clients.</p>
 
@@ -533,6 +334,46 @@
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
+    function setThemeIcon(button, theme) {
+      if (!button) return;
+
+      button.innerHTML = theme === "dark"
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <circle cx="12" cy="12" r="5"></circle>
+             <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M18.01 18.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M18.01 5.99l1.77-1.77"></path>
+           </svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+           </svg>`;
+
+      button.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+
+    function initThemeToggle() {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (!root.getAttribute("data-theme")) {
+        root.setAttribute("data-theme", prefersDark ? "dark" : "light");
+      }
+
+      setThemeIcon(themeToggle, root.getAttribute("data-theme"));
+
+      if (themeToggle && !themeToggle.dataset.bound) {
+        themeToggle.addEventListener("click", function () {
+          const currentTheme = root.getAttribute("data-theme") || "light";
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", nextTheme);
+          setThemeIcon(themeToggle, nextTheme);
+        });
+        themeToggle.dataset.bound = "true";
+      }
+    }
+
     async function routeToDashboardFromBrand() {
       const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
 
@@ -543,7 +384,7 @@
 
       const { data: profile, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("role")
+        .select("role, onboarding_complete, minimum_profile_complete")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -553,12 +394,20 @@
       }
 
       if (profile.role === "caregiver") {
-        window.location.href = "caregiver-dashboard.html";
-      } else if (profile.role === "family") {
-        window.location.href = "family-dashboard.html";
-      } else {
-        window.location.href = "login.html";
+        window.location.href = profile.onboarding_complete
+          ? "caregiver-dashboard.html"
+          : "onboarding-caregiver.html";
+        return;
       }
+
+      if (profile.role === "family") {
+        window.location.href = profile.minimum_profile_complete
+          ? "family-dashboard.html"
+          : "onboarding-family.html";
+        return;
+      }
+
+      window.location.href = "login.html";
     }
 
     function setupBrandLinkRouting() {
@@ -574,6 +423,8 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", async function () {
+      initThemeToggle();
+
       const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
       const form = document.getElementById("caregiverProfileForm");
@@ -732,7 +583,7 @@
           chip.className = "chip";
           chip.innerHTML = `
             <span>${value}</span>
-            <button type="button" class="chip-remove" data-value="${value}">&times;</button>
+            <button type="button" class="chip-remove" data-value="${value}" aria-label="Remove ${value}">&times;</button>
           `;
           container.appendChild(chip);
         });
@@ -839,9 +690,9 @@
           qualificationList.appendChild(item);
 
           const previewRow = document.createElement("div");
-          previewRow.style.marginBottom = "8px";
+          previewRow.className = "preview-qualification-row";
           previewRow.innerHTML = `
-            <div class="chip" style="margin-bottom:6px;">
+            <div class="chip preview-qualification-chip">
               <span>${qualification.name}</span>
             </div>
             <div class="help-text">
@@ -973,9 +824,9 @@
         }
 
         photoPreview.src = "";
-        photoPreview.style.display = "none";
-        photoPlaceholder.style.display = "block";
-        previewAvatar.innerHTML = "No photo";
+        photoPreview.hidden = true;
+        photoPlaceholder.hidden = false;
+        previewAvatar.textContent = "No photo";
       });
 
       zoomInBtn.addEventListener("click", function () {
@@ -1011,12 +862,11 @@
           localPreviewUrl = URL.createObjectURL(blob);
 
           photoPreview.src = localPreviewUrl;
-          photoPreview.style.display = "block";
-          photoPlaceholder.style.display = "none";
+          photoPreview.hidden = false;
+          photoPlaceholder.hidden = true;
 
-          const liveSidebarAvatar = document.getElementById("previewAvatar");
-          if (liveSidebarAvatar) {
-            liveSidebarAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Live Preview" style="width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 50% !important;" />`;
+          if (previewAvatar) {
+            previewAvatar.innerHTML = `<img src="${localPreviewUrl}" alt="Live Preview" class="preview-avatar-image" />`;
           }
 
           cropperModal.classList.remove("open");
@@ -1116,12 +966,14 @@
 
       function updateInterestCount() {
         const count = selectedInterests.length;
+        interestCountText.classList.remove("interest-count-met", "interest-count-warning");
+
         if (count >= 3) {
           interestCountText.textContent = `Selected ${count} interests. Minimum requirement met.`;
-          interestCountText.style.color = "#166534";
+          interestCountText.classList.add("interest-count-met");
         } else {
           interestCountText.textContent = `Select at least 3 interests to complete your minimum profile. (${count} selected)`;
-          interestCountText.style.color = "#b45309";
+          interestCountText.classList.add("interest-count-warning");
         }
       }
 
@@ -1179,16 +1031,16 @@
             <div class="availability-header">
               <div class="toggle-row">
                 <input type="checkbox" id="avail-enable-${index}" ${row.enabled ? "checked" : ""} />
-                <label for="avail-enable-${index}" style="margin:0;">${row.day}</label>
+                <label for="avail-enable-${index}" class="label-inline-reset">${row.day}</label>
               </div>
             </div>
 
-            <div class="availability-time-grid" id="avail-times-${index}" style="display: ${row.enabled ? "grid" : "none"};">
-              <div class="field" style="margin:0;">
+            <div class="availability-time-grid ${row.enabled ? "" : "is-hidden"}" id="avail-times-${index}">
+              <div class="field field-no-margin">
                 <label for="avail-start-${index}">Start time</label>
                 <input type="time" id="avail-start-${index}" value="${row.start}" />
               </div>
-              <div class="field" style="margin:0;">
+              <div class="field field-no-margin">
                 <label for="avail-end-${index}">End time</label>
                 <input type="time" id="avail-end-${index}" value="${row.end}" />
               </div>
@@ -1203,7 +1055,7 @@
 
           checkbox.addEventListener("change", function () {
             availability[index].enabled = checkbox.checked;
-            timesGrid.style.display = checkbox.checked ? "grid" : "none";
+            timesGrid.classList.toggle("is-hidden", !checkbox.checked);
             renderPreview();
           });
 
@@ -1239,8 +1091,7 @@
         } else {
           activeAvails.forEach((a) => {
             const p = document.createElement("p");
-            p.style.fontSize = "14px";
-            p.style.marginBottom = "4px";
+            p.className = "preview-availability-line";
             p.innerHTML = `<strong>${a.day}:</strong> ${a.start} &ndash; ${a.end}`;
             previewAvailability.appendChild(p);
           });
@@ -1350,7 +1201,6 @@
           setTimeout(() => {
             window.location.href = "caregiver-dashboard.html";
           }, 1500);
-
         } catch (err) {
           console.error(err);
           setMessage("An error occurred while saving: " + err.message, true);
@@ -1400,9 +1250,9 @@
 
               if (profilePhotoUrl) {
                 photoPreview.src = profilePhotoUrl;
-                photoPreview.style.display = "block";
-                photoPlaceholder.style.display = "none";
-                previewAvatar.innerHTML = `<img src="${profilePhotoUrl}" alt="Live Preview" style="width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 50% !important;" />`;
+                photoPreview.hidden = false;
+                photoPlaceholder.hidden = true;
+                previewAvatar.innerHTML = `<img src="${profilePhotoUrl}" alt="Live Preview" class="preview-avatar-image" />`;
               }
             } catch (photoErr) {
               console.error("Error creating signed photo URL:", photoErr);

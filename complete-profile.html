@@ -3,172 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Care2Match | Complete Your Profile</title>
+  <title>Care2Match | Complete your profile</title>
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      margin: 0;
-      padding: 0;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 24px;
-      background: white;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1d4ed8;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .back-link,
-    .logout-link {
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      color: #2563eb;
-      cursor: pointer;
-    }
-
-    .logout-link {
-      border: none;
-      background: none;
-      padding: 0;
-    }
-
-    .auth-page {
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    .auth-card {
-      background: white;
-      border-radius: 14px;
-      padding: 30px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    h1 {
-      margin-top: 0;
-      color: #111827;
-    }
-
-    .auth-subtext,
-    .verification-help,
-    .role-line,
-    .message {
-      color: #4b5563;
-      line-height: 1.6;
-    }
-
-    .verification-box {
-      margin-top: 20px;
-      padding: 22px;
-      border-radius: 12px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-    }
-
-    .verification-note {
-      font-weight: 700;
-      color: #92400e;
-      background: #fef3c7;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-top: 0;
-    }
-
-    .verification-steps {
-      padding-left: 20px;
-      color: #374151;
-      line-height: 1.7;
-    }
-
-    .verification-actions {
-      margin-top: 20px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .primary-btn {
-      padding: 12px 18px;
-      border-radius: 8px;
-      border: none;
-      background: #2563eb;
-      color: white;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .primary-btn:hover {
-      background: #1d4ed8;
-    }
-
-    .small-link {
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      color: #2563eb;
-    }
-
-    .requirements-box {
-      margin-top: 22px;
-      padding: 18px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-    }
-
-    .requirements-box h2 {
-      margin-top: 0;
-      font-size: 18px;
-      color: #1e3a8a;
-    }
-
-    .requirements-box ul {
-      padding-left: 20px;
-      color: #1f2937;
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-  </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">Care2Match</div>
-    <div class="top-actions">
-      <a href="#" id="brandLink" class="logo">Care2Match</a>
-      <button id="logoutBtn" class="logout-link" type="button">Log out</button>
+    <a href="#" id="brandLink" class="logo brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6.75-4.35-9.25-8.2C.7 9.63 2.2 5.6 5.86 4.72c2.16-.52 4.12.31 5.22 1.93 1.1-1.62 3.06-2.45 5.22-1.93 3.66.88 5.16 4.91 3.11 8.08C18.75 16.65 12 21 12 21z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="top-actions topbar-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href="index.html" class="header-pill-link">Back to home</a>
+      <button id="logoutBtn" class="ghost-btn" type="button">Log out</button>
     </div>
   </header>
 
-  <main class="auth-page">
-    <section class="auth-card">
+  <main class="profile-gate-page">
+    <section class="auth-card profile-gate-card">
       <h1>Complete your profile</h1>
       <p class="auth-subtext">
         Before you can start using Care2Match, you need to complete the minimum profile requirements.
       </p>
 
-      <p id="roleLine" class="role-line">Checking account type...</p>
+      <p id="roleLine" class="role-line" role="status" aria-live="polite">Checking account type...</p>
 
-      <div class="verification-box">
+      <div class="verification-box profile-gate-box">
         <p class="verification-note">
           Your account is active, but your profile is not complete yet.
         </p>
@@ -183,14 +52,14 @@
           This helps us create safer and more useful matches for caregivers and families.
         </p>
 
-        <div class="verification-actions">
+        <div class="verification-actions profile-gate-actions">
           <button class="primary-btn auth-submit" id="completeProfileBtn" type="button">
             Complete profile
           </button>
           <a href="index.html" class="small-link">Back to home</a>
         </div>
 
-        <div id="message" class="message"></div>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
       </div>
 
       <div class="requirements-box">
@@ -214,22 +83,118 @@
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
-  </script>
 
-  <script>
+    function setThemeIcon(button, theme) {
+      if (!button) return;
+
+      button.innerHTML = theme === "dark"
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <circle cx="12" cy="12" r="5"></circle>
+             <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M18.01 18.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M18.01 5.99l1.77-1.77"></path>
+           </svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+           </svg>`;
+
+      button.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+
+    function initThemeToggle() {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (!root.getAttribute("data-theme")) {
+        root.setAttribute("data-theme", prefersDark ? "dark" : "light");
+      }
+
+      setThemeIcon(themeToggle, root.getAttribute("data-theme"));
+
+      if (themeToggle && !themeToggle.dataset.bound) {
+        themeToggle.addEventListener("click", function () {
+          const currentTheme = root.getAttribute("data-theme") || "light";
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", nextTheme);
+          setThemeIcon(themeToggle, nextTheme);
+        });
+        themeToggle.dataset.bound = "true";
+      }
+    }
+
+    async function getProfileForUser(userId) {
+      const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("role, onboarding_complete, minimum_profile_complete")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (error) {
+        console.error("PROFILE LOOKUP ERROR:", error);
+        return null;
+      }
+
+      return data;
+    }
+
+    async function routeBrandClick(user) {
+      const profile = await getProfileForUser(user.id);
+
+      if (!profile) {
+        window.location.href = "signup.html";
+        return;
+      }
+
+      if (profile.role === "caregiver") {
+        window.location.href = profile.onboarding_complete
+          ? "caregiver-dashboard.html"
+          : "onboarding-caregiver.html";
+        return;
+      }
+
+      if (profile.role === "family") {
+        window.location.href = profile.minimum_profile_complete
+          ? "family-dashboard.html"
+          : "onboarding-family.html";
+        return;
+      }
+
+      window.location.href = "signup.html";
+    }
+
     document.addEventListener("DOMContentLoaded", async function () {
+      initThemeToggle();
+
       const completeProfileBtn = document.getElementById("completeProfileBtn");
       const roleLine = document.getElementById("roleLine");
       const logoutBtn = document.getElementById("logoutBtn");
       const message = document.getElementById("message");
+      const brandLink = document.getElementById("brandLink");
 
       let currentRole = "caregiver";
 
+      brandLink.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        try {
+          const { data, error } = await supabaseClient.auth.getUser();
+
+          if (error || !data.user) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          await routeBrandClick(data.user);
+        } catch (err) {
+          console.error("BRAND ROUTE ERROR:", err);
+          window.location.href = "index.html";
+        }
+      });
+
       try {
         const { data, error } = await supabaseClient.auth.getUser();
-
-        console.log("COMPLETE PROFILE USER DATA:", data);
-        console.log("COMPLETE PROFILE USER ERROR:", error);
 
         if (error || !data.user) {
           window.location.href = "login.html";
@@ -237,9 +202,10 @@
         }
 
         const user = data.user;
+        const profile = await getProfileForUser(user.id);
         const metadata = user.user_metadata || {};
-        currentRole = metadata.role || "caregiver";
 
+        currentRole = profile?.role || metadata.role || "caregiver";
         roleLine.textContent = "Account type: " + currentRole;
       } catch (err) {
         console.error("COMPLETE PROFILE PAGE ERROR:", err);

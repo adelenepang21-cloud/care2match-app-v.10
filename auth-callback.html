@@ -4,143 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Confirming your account</title>
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border-soft: #e5e7eb;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.08);
-      --text-base: 16px;
-      --text-lg: 28px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 24px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--primary-hover);
-      text-decoration: none;
-    }
-
-    .logo:hover {
-      color: var(--primary);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .top-link {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .top-link:hover {
-      text-decoration: underline;
-    }
-
-    .callback-page {
-      padding: 48px 20px;
-    }
-
-    .callback-card {
-      max-width: 520px;
-      margin: 0 auto;
-      background: var(--surface);
-      padding: 30px;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: var(--text-lg);
-    }
-
-    .status-text {
-      margin: 0 0 16px;
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: var(--text-base);
-    }
-
-    .helper-link {
-      display: inline-block;
-      margin-top: 10px;
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .helper-link:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 640px) {
-      .topbar {
-        padding: 16px 20px;
-      }
-
-      .callback-page {
-        padding: 32px 16px;
-      }
-
-      .callback-card {
-        padding: 24px;
-      }
-
-      h1 {
-        font-size: 24px;
-      }
-    }
-  </style>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <a href="index.html" class="logo">Care2Match</a>
-    <div class="top-actions">
-      <a href="login.html" class="top-link">Log in</a>
+    <a href="#" id="brandLink" class="logo brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="top-actions topbar-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href="login.html" class="ghost-btn btn-link">Log in</a>
     </div>
   </header>
 
-  <main class="callback-page">
-    <section class="callback-card">
+  <main class="auth-shell auth-shell-compact">
+    <section class="auth-card callback-card">
+      <div class="eyebrow">Account verification</div>
       <h1>Confirming your account</h1>
-      <p id="statusText" class="status-text">
+      <p id="statusText" class="muted callback-status" role="status" aria-live="polite">
         Please wait while we verify your email and prepare your account.
       </p>
-      <a id="fallbackLink" href="login.html" class="helper-link" style="display: none;">Go to log in</a>
+      <a id="fallbackLink" href="login.html" class="primary-btn btn-link is-hidden">Go to log in</a>
     </section>
   </main>
 
@@ -150,10 +45,50 @@
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
+    function setThemeIcon(button, theme) {
+      if (!button) return;
+
+      button.innerHTML = theme === "dark"
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <circle cx="12" cy="12" r="5"></circle>
+             <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M18.01 18.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M18.01 5.99l1.77-1.77"></path>
+           </svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+           </svg>`;
+
+      button.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+
+    function initThemeToggle() {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (!root.getAttribute("data-theme")) {
+        root.setAttribute("data-theme", prefersDark ? "dark" : "light");
+      }
+
+      setThemeIcon(themeToggle, root.getAttribute("data-theme"));
+
+      if (themeToggle && !themeToggle.dataset.bound) {
+        themeToggle.addEventListener("click", function () {
+          const currentTheme = root.getAttribute("data-theme") || "light";
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", nextTheme);
+          setThemeIcon(themeToggle, nextTheme);
+        });
+        themeToggle.dataset.bound = "true";
+      }
+    }
+
     async function getProfileForUser(userId) {
       const { data, error } = await supabaseClient
         .from("profiles")
-        .select("role, onboarding_complete")
+        .select("role, onboarding_complete, minimum_profile_complete")
         .eq("id", userId)
         .maybeSingle();
 
@@ -181,7 +116,7 @@
       }
 
       if (profile.role === "family") {
-        window.location.href = profile.onboarding_complete
+        window.location.href = profile.minimum_profile_complete
           ? "family-dashboard.html"
           : "onboarding-family.html";
         return;
@@ -191,29 +126,51 @@
     }
 
     document.addEventListener("DOMContentLoaded", async function () {
+      initThemeToggle();
+
       const statusText = document.getElementById("statusText");
       const fallbackLink = document.getElementById("fallbackLink");
+      const brandLink = document.getElementById("brandLink");
       const params = new URLSearchParams(window.location.search);
       const code = params.get("code");
+
+      brandLink.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        try {
+          const { data, error } = await supabaseClient.auth.getUser();
+
+          if (error || !data.user) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          await routeSignedInUser(data.user);
+        } catch (err) {
+          console.error("BRAND ROUTE ERROR:", err);
+          window.location.href = "index.html";
+        }
+      });
 
       try {
         if (code) {
           statusText.textContent = "Verification received. Signing you in...";
+
           const { error } = await supabaseClient.auth.exchangeCodeForSession(code);
 
           if (error) {
             console.error("CODE EXCHANGE ERROR:", error);
             statusText.textContent = error.message || "We could not complete verification. Please try logging in.";
-            fallbackLink.style.display = "inline-block";
+            fallbackLink.classList.remove("is-hidden");
             return;
           }
         }
 
         const { data, error } = await supabaseClient.auth.getUser();
 
-        if (error || !data.user) {
+        if (error || !data?.user) {
           statusText.textContent = "Your email may be verified, but we could not find an active session. Please log in.";
-          fallbackLink.style.display = "inline-block";
+          fallbackLink.classList.remove("is-hidden");
           return;
         }
 
@@ -222,36 +179,9 @@
       } catch (err) {
         console.error("AUTH CALLBACK ERROR:", err);
         statusText.textContent = err.message || "Something went wrong while confirming your account.";
-        fallbackLink.style.display = "inline-block";
+        fallbackLink.classList.remove("is-hidden");
       }
     });
   </script>
 </body>
-</html>create or replace function public.create_user_profile()
-returns trigger
-language plpgsql
-security definer
-set search_path = public
-as $function$
-begin
-  insert into public.profiles (
-    id,
-    email,
-    role,
-    first_name,
-    last_name,
-    onboarding_complete
-  )
-  values (
-    new.id,
-    new.email,
-    new.raw_user_meta_data ->> 'role',
-    new.raw_user_meta_data ->> 'first_name',
-    new.raw_user_meta_data ->> 'last_name',
-    false
-  )
-  on conflict (id) do nothing;
-
-  return new;
-end;
-$function$;
+</html>

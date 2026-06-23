@@ -4,199 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Sign up as a caregiver</title>
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --label: #374151;
-      --border: #d1d5db;
-      --border-soft: #e5e7eb;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --focus: rgba(37, 99, 235, 0.12);
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.08);
-      --text-sm: 14px;
-      --text-base: 16px;
-      --text-lg: 28px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 24px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--primary-hover);
-      text-decoration: none;
-    }
-
-    .logo:hover {
-      color: var(--primary);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .top-link,
-    .small-link {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .top-link:hover,
-    .small-link:hover {
-      text-decoration: underline;
-    }
-
-    .top-link:focus-visible,
-    .small-link:focus-visible,
-    .primary-btn:focus-visible,
-    .logo:focus-visible,
-    input:focus-visible {
-      outline: 3px solid var(--primary);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-
-    .auth-page {
-      padding: 48px 20px;
-    }
-
-    .auth-card {
-      max-width: 420px;
-      margin: 0 auto;
-      background: var(--surface);
-      padding: 30px;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: var(--text-lg);
-      text-align: center;
-      color: var(--text);
-    }
-
-    .auth-subtext {
-      margin: 0 0 24px;
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 600;
-      color: var(--label);
-    }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: var(--text-base);
-      color: var(--text);
-      background: #ffffff;
-    }
-
-    input:focus-visible {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--focus);
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: var(--primary);
-      color: #ffffff;
-      font-size: var(--text-base);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .primary-btn:hover {
-      background: var(--primary-hover);
-    }
-
-    .message {
-      min-height: 20px;
-      margin-top: 16px;
-      text-align: center;
-      font-size: var(--text-sm);
-      color: var(--text);
-    }
-
-    .auth-links {
-      margin-top: 18px;
-      text-align: center;
-      font-size: var(--text-sm);
-    }
-
-    .switch-text {
-      margin: 10px 0;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    @media (max-width: 640px) {
-      .topbar {
-        padding: 16px 20px;
-      }
-
-      .auth-page {
-        padding: 32px 16px;
-      }
-
-      .auth-card {
-        padding: 24px;
-      }
-
-      h1 {
-        font-size: 24px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <a href="#" id="brandLink" class="logo">Care2Match</a>
-    <div class="top-actions">
-      <a href="login.html" class="top-link">Log in</a>
-      <a href="signup.html" class="top-link">Back</a>
+    <a href="#" id="brandLink" class="logo brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6.75-4.35-9.25-8.2C.7 9.63 2.2 5.6 5.86 4.72c2.16-.52 4.12.31 5.22 1.93 1.1-1.62 3.06-2.45 5.22-1.93 3.66.88 5.16 4.91 3.11 8.08C18.75 16.65 12 21 12 21z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="top-actions topbar-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href="login.html" class="header-pill-link">Log in</a>
+      <a href="signup.html" class="header-pill-link">Back</a>
     </div>
   </header>
 
@@ -207,23 +35,31 @@
         Create your account to share your experience and connect with families.
       </p>
 
-      <form id="caregiverSignupForm">
-        <label for="caregiver-first-name">First name</label>
-        <input type="text" id="caregiver-first-name" name="firstName" required />
+      <form id="caregiverSignupForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="caregiver-first-name">First name</label>
+          <input type="text" id="caregiver-first-name" name="firstName" autocomplete="given-name" required />
+        </div>
 
-        <label for="caregiver-last-name">Last name</label>
-        <input type="text" id="caregiver-last-name" name="lastName" required />
+        <div class="field">
+          <label for="caregiver-last-name">Last name</label>
+          <input type="text" id="caregiver-last-name" name="lastName" autocomplete="family-name" required />
+        </div>
 
-        <label for="caregiver-email">Email address</label>
-        <input type="email" id="caregiver-email" name="email" required />
+        <div class="field">
+          <label for="caregiver-email">Email address</label>
+          <input type="email" id="caregiver-email" name="email" autocomplete="email" required />
+        </div>
 
-        <label for="caregiver-password">Password</label>
-        <input type="password" id="caregiver-password" name="password" required />
+        <div class="field">
+          <label for="caregiver-password">Password</label>
+          <input type="password" id="caregiver-password" name="password" autocomplete="new-password" required />
+        </div>
 
-        <button type="submit" class="primary-btn">Create caregiver account</button>
+        <button type="submit" class="primary-btn auth-submit">Create caregiver account</button>
       </form>
 
-      <div id="caregiverSignupMessage" class="message"></div>
+      <div id="caregiverSignupMessage" class="message" aria-live="polite"></div>
 
       <div class="auth-links">
         <p class="switch-text">
@@ -244,10 +80,50 @@
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
+    function setThemeIcon(button, theme) {
+      if (!button) return;
+
+      button.innerHTML = theme === "dark"
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <circle cx="12" cy="12" r="5"></circle>
+             <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M18.01 18.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M18.01 5.99l1.77-1.77"></path>
+           </svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+           </svg>`;
+
+      button.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+
+    function initThemeToggle() {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (!root.getAttribute("data-theme")) {
+        root.setAttribute("data-theme", prefersDark ? "dark" : "light");
+      }
+
+      setThemeIcon(themeToggle, root.getAttribute("data-theme"));
+
+      if (themeToggle && !themeToggle.dataset.bound) {
+        themeToggle.addEventListener("click", function () {
+          const currentTheme = root.getAttribute("data-theme") || "light";
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", nextTheme);
+          setThemeIcon(themeToggle, nextTheme);
+        });
+        themeToggle.dataset.bound = "true";
+      }
+    }
+
     async function getProfileForUser(userId) {
       const { data, error } = await supabaseClient
         .from("profiles")
-        .select("role, onboarding_complete")
+        .select("role, onboarding_complete, minimum_profile_complete")
         .eq("id", userId)
         .maybeSingle();
 
@@ -275,7 +151,7 @@
       }
 
       if (profile.role === "family") {
-        window.location.href = profile.onboarding_complete
+        window.location.href = profile.minimum_profile_complete
           ? "family-dashboard.html"
           : "onboarding-family.html";
         return;
@@ -285,6 +161,8 @@
     }
 
     document.addEventListener("DOMContentLoaded", async function () {
+      initThemeToggle();
+
       const caregiverSignupForm = document.getElementById("caregiverSignupForm");
       const caregiverSignupMessage = document.getElementById("caregiverSignupMessage");
       const brandLink = document.getElementById("brandLink");

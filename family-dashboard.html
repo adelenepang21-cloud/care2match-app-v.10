@@ -1,472 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Family Dashboard</title>
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    .dashboard-shell {
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      min-height: calc(100vh - 72px);
-    }
-
-    .sidebar {
-      border-right: 1px solid #e5e7eb;
-      background: #ffffff;
-      padding: 24px 18px;
-    }
-
-    .sidebar h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .sidebar p {
-      color: #6b7280;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .side-nav {
-      display: grid;
-      gap: 10px;
-    }
-
-    .side-nav a,
-    .side-nav button {
-      width: 100%;
-      text-align: left;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: #fff;
-      color: #1f2937;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .side-nav a:hover,
-    .side-nav button:hover {
-      background: #f9fafb;
-    }
-
-    .dashboard-main {
-      padding: 24px;
-      background: #f8fafc;
-    }
-
-    .hero-card,
-    .panel,
-    .mini-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-    }
-
-    .hero-card {
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .hero-name {
-      font-size: 28px;
-      font-weight: 800;
-      margin: 0 0 8px;
-    }
-
-    .hero-sub {
-      color: #475569;
-      margin: 0 0 6px;
-      line-height: 1.6;
-    }
-
-    .dashboard-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .mini-card {
-      padding: 18px;
-    }
-
-    .mini-label {
-      font-size: 13px;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
-
-    .mini-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .content-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 18px;
-    }
-
-    .stack {
-      display: grid;
-      gap: 18px;
-    }
-
-    .panel {
-      padding: 20px;
-    }
-
-    .panel h3 {
-      margin: 0 0 10px;
-      font-size: 18px;
-    }
-
-    .muted {
-      color: #64748b;
-      line-height: 1.6;
-    }
-
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: #eff6ff;
-      color: #1e40af;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .list {
-      display: grid;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .list-item {
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 14px;
-      background: #fafafa;
-    }
-
-    .list-item strong {
-      display: block;
-      margin-bottom: 6px;
-      color: #111827;
-    }
-
-    .empty-state {
-      border: 1px dashed #cbd5e1;
-      border-radius: 14px;
-      padding: 18px;
-      color: #64748b;
-      background: #f8fafc;
-      line-height: 1.6;
-    }
-
-    .avatar-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-
-    .avatar {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #e5e7eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b7280;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .topbar-spacer {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 980px) {
-      .dashboard-shell {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        border-right: none;
-        border-bottom: 1px solid #e5e7eb;
-      }
-
-      .grid-3,
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar topbar-spacer">
-    <a href="#" id="brandLink" class="logo">Care2Match</a>
-    <div class="top-actions">
-      <button type="button" class="login-btn" id="logoutBtn">Log out</button>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+  <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <div id="app">
+    <div class="loading-screen" aria-busy="true">
+      <div class="loading-card">
+        <h1>Loading family dashboard</h1>
+        <div class="loading-lines">
+          <div class="shimmer" style="width: 48%;"></div>
+          <div class="shimmer" style="width: 100%;"></div>
+          <div class="shimmer" style="width: 92%;"></div>
+          <div class="shimmer" style="width: 80%;"></div>
+        </div>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="dashboard-shell">
-    <aside class="sidebar">
-      <h2>Family Dashboard</h2>
-      <p>Manage your care needs, review your profile details, and track future matches and bookings here.</p>
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-grid">
+      <a class="bottom-tab" href="discovery.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Discovery</span>
+      </a>
 
-      <nav class="side-nav">
-        <a href="#overview">Overview</a>
-        <a href="#care-needs">Care needs</a>
-        <a href="#availability">Availability</a>
-        <a href="onboarding-family.html">Edit profile</a>
-        <button type="button" id="goToCompleteProfileBtn">Profile requirements</button>
-      </nav>
-    </aside>
+      <a class="bottom-tab" href="community.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
+          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
+          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
+          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
+        </svg>
+        <span>Community</span>
+      </a>
 
-    <section class="dashboard-main">
-      <div class="hero-card" id="overview">
-        <div class="hero-top">
-          <div>
-            <p class="hero-name" id="heroName">Loading your dashboard...</p>
-            <p class="hero-sub" id="heroSub">We’re pulling in your family profile now.</p>
-            <p class="hero-sub" id="heroBudget">Budget will appear here.</p>
-          </div>
-          <span class="dashboard-pill" id="profileStatusPill">Checking profile</span>
-        </div>
+      <a class="bottom-tab" href="bookings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+        </svg>
+        <span>Bookings</span>
+      </a>
 
-        <div class="avatar-row">
-          <div class="avatar" id="familyAvatar">No photo</div>
-          <div>
-            <p class="hero-sub" id="heroLocation">Location will appear here.</p>
-            <p class="hero-sub" id="heroIdentity">ID verification status will appear here.</p>
-          </div>
-        </div>
-      </div>
+      <a class="bottom-tab" href="messages.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Messages</span>
+      </a>
 
-      <div class="grid-3">
-        <div class="mini-card">
-          <div class="mini-label">Budget</div>
-          <div class="mini-value" id="budgetCard">$--/hr</div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-label">Care needs selected</div>
-          <div class="mini-value" id="careNeedsCount">0</div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-label">Available days</div>
-          <div class="mini-value" id="availableDaysCount">0</div>
-        </div>
-      </div>
-
-      <div class="content-grid">
-        <div class="stack">
-          <div class="panel" id="care-needs">
-            <h3>Care needs</h3>
-            <p class="muted" id="bioText">Your household summary will appear here.</p>
-
-            <div class="chips-wrap" id="careNeedsWrap"></div>
-
-            <div class="list">
-              <div class="list-item">
-                <strong>Care recipient age</strong>
-                <span id="careRecipientAgeText">Not added yet.</span>
-              </div>
-              <div class="list-item">
-                <strong>Household notes</strong>
-                <span id="householdNotesText">No notes added yet.</span>
-              </div>
-              <div class="list-item">
-                <strong>Interests for matching</strong>
-                <div class="chips-wrap" id="interestsWrap"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>Matches</h3>
-            <div class="empty-state">
-              Caregiver matches will appear here after you connect your matching queries and scores.
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>Messages</h3>
-            <div class="empty-state">
-              Your future family-caregiver conversations can show here once your messages table is connected.
-            </div>
-          </div>
-        </div>
-
-        <div class="stack">
-          <div class="panel" id="availability">
-            <h3>Availability</h3>
-            <div class="list" id="availabilityList">
-              <div class="empty-state">No availability added yet.</div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>Bookings</h3>
-            <div class="empty-state">
-              Upcoming booking requests and confirmed care sessions will appear here after you connect your bookings table.
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>Profile completion</h3>
-            <div class="list">
-              <div class="list-item"><strong>Required fields</strong><span id="requirementsText">Checking required fields...</span></div>
-              <div class="list-item"><strong>Next action</strong><span id="nextActionText">Loading...</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      <a class="bottom-tab active" href="family-dashboard.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  </script>
 
-    const brandLink = document.getElementById("brandLink");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const goToCompleteProfileBtn = document.getElementById("goToCompleteProfileBtn");
-
-    const heroName = document.getElementById("heroName");
-    const heroSub = document.getElementById("heroSub");
-    const heroBudget = document.getElementById("heroBudget");
-    const heroLocation = document.getElementById("heroLocation");
-    const heroIdentity = document.getElementById("heroIdentity");
-    const profileStatusPill = document.getElementById("profileStatusPill");
-    const familyAvatar = document.getElementById("familyAvatar");
-
-    const budgetCard = document.getElementById("budgetCard");
-    const careNeedsCount = document.getElementById("careNeedsCount");
-    const availableDaysCount = document.getElementById("availableDaysCount");
-
-    const bioText = document.getElementById("bioText");
-    const careNeedsWrap = document.getElementById("careNeedsWrap");
-    const careRecipientAgeText = document.getElementById("careRecipientAgeText");
-    const householdNotesText = document.getElementById("householdNotesText");
-    const interestsWrap = document.getElementById("interestsWrap");
-    const availabilityList = document.getElementById("availabilityList");
-
-    const requirementsText = document.getElementById("requirementsText");
-    const nextActionText = document.getElementById("nextActionText");
-
-    function renderChips(items, target, emptyText) {
-      target.innerHTML = "";
-
-      if (!Array.isArray(items) || !items.length) {
-        target.innerHTML = `<div class="empty-state">${emptyText}</div>`;
-        return;
-      }
-
-      items.forEach((item) => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
-        chip.textContent = item;
-        target.appendChild(chip);
-      });
+  <script>
+    function createThemeToggleMarkup(mode) {
+      return mode === "dark"
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
     }
 
-    function renderAvailability(availability) {
-      availabilityList.innerHTML = "";
-
-      const activeDays = Array.isArray(availability)
-        ? availability.filter((entry) => entry && entry.enabled)
-        : [];
-
-      if (!activeDays.length) {
-        availabilityList.innerHTML = '<div class="empty-state">No availability added yet.</div>';
-        return 0;
-      }
-
-      activeDays.forEach((entry) => {
-        const item = document.createElement("div");
-        item.className = "list-item";
-        item.innerHTML = `
-          <strong>${entry.day || "Day"}</strong>
-          <span>${entry.start || "--:--"} - ${entry.end || "--:--"}</span>
-        `;
-        availabilityList.appendChild(item);
-      });
-
-      return activeDays.length;
-    }
-
-    function setProfileStatus(isComplete) {
-      if (isComplete) {
-        profileStatusPill.textContent = "Profile complete";
-        profileStatusPill.style.background = "#dcfce7";
-        profileStatusPill.style.color = "#166534";
-        requirementsText.textContent = "All minimum profile requirements are complete.";
-        nextActionText.textContent = "You can now use the family side of the app.";
-      } else {
-        profileStatusPill.textContent = "Profile incomplete";
-        profileStatusPill.style.background = "#fef3c7";
-        profileStatusPill.style.color = "#92400e";
-        requirementsText.textContent = "Some required profile fields are still missing.";
-        nextActionText.textContent = "Finish onboarding to fully unlock the app.";
+    function setTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      const toggle = document.querySelector("[data-theme-toggle]");
+      if (toggle) {
+        toggle.innerHTML = createThemeToggleMarkup(mode);
+        toggle.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
       }
     }
+
+    const initialTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    setTheme(initialTheme);
 
     async function createSignedPhotoUrl(path) {
       if (!path) return "";
 
-      const { data, error } = await supabaseClient.storage
+      const { data, error } = await supabaseClient
+        .storage
         .from("profile-photos")
-        .createSignedUrl(path, 3600);
+        .createSignedUrl(path, 60 * 60);
 
       if (error) {
         console.error("Signed photo URL error:", error);
@@ -476,177 +114,599 @@
       return data?.signedUrl || "";
     }
 
-    async function routeBrandLink() {
-      const { data: { user }, error } = await supabaseClient.auth.getUser();
+    async function getCurrentUserSafe() {
+      try {
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
+        if (error) {
+          console.error("Auth lookup error:", error);
+          return null;
+        }
+        return user || null;
+      } catch (error) {
+        console.error("Auth lookup failed:", error);
+        return null;
+      }
+    }
 
-      if (error || !user) {
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) status.textContent = message;
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const app = document.getElementById("app");
+      const currentUser = await getCurrentUserSafe();
+
+      if (!currentUser) {
         window.location.href = "login.html";
         return;
       }
 
-      const { data: profile } = await supabaseClient
+      function renderError(title, text) {
+        setStatusMessage(title + ". " + text);
+        app.innerHTML = `
+          <div class="loading-screen">
+            <div class="error-card">
+              <h1>${title}</h1>
+              <p>${text}</p>
+              <div class="inline-actions">
+                <a class="primary-btn btn-link" href="login.html">Go to login</a>
+                <a class="ghost-btn btn-link" href="onboarding-family.html">Go to profile setup</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function formatCurrency(value) {
+        const numeric = Number(value || 0);
+        if (!numeric) return "$0";
+        return new Intl.NumberFormat("en-CA", {
+          style: "currency",
+          currency: "CAD",
+          maximumFractionDigits: 0
+        }).format(numeric);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      const { data: profileData, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("role")
-        .eq("id", user.id)
+        .select("*")
+        .eq("id", currentUser.id)
         .maybeSingle();
 
-      if (!profile) {
+      if (profileError) {
+        renderError("Profile error", profileError.message || "We could not load your family profile.");
+        return;
+      }
+
+      if (!profileData) {
+        window.location.href = "onboarding-family.html";
+        return;
+      }
+
+      const profile = profileData;
+
+      if (profile.role !== "family") {
+        renderError("Access restricted", "This dashboard is currently for family accounts only.");
+        return;
+      }
+
+      if (!profile.minimum_profile_complete) {
         window.location.href = "complete-profile.html";
         return;
       }
 
-      if (profile.role === "family") {
-        window.location.href = "family-dashboard.html";
-      } else if (profile.role === "caregiver") {
-        window.location.href = "caregiver-dashboard.html";
-      } else {
-        window.location.href = "complete-profile.html";
+      const profilePhotoUrl = profile.profile_photo_path
+        ? await createSignedPhotoUrl(profile.profile_photo_path)
+        : "";
+
+      const firstName = profile.first_name || "Family";
+      const fullName = [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Family profile";
+
+      const careNeeds = Array.isArray(profile.care_needs) ? profile.care_needs : [];
+      const interests = Array.isArray(profile.interests) ? profile.interests : [];
+      const availability = Array.isArray(profile.availability) ? profile.availability : [];
+      const activeAvailability = availability.filter((entry) => entry && entry.enabled);
+
+      const profilePercent = Math.min(
+        100,
+        [
+          !!profile.profile_photo_path,
+          !!profile.first_name,
+          !!profile.last_name,
+          !!profile.location,
+          !!profile.bio,
+          !!profile.budget,
+          careNeeds.length > 0,
+          activeAvailability.length > 0,
+          !!profile.minimum_profile_complete
+        ].filter(Boolean).length / 9 * 100
+      );
+
+      const identityStatusMap = {
+        not_started: "Not started",
+        pending: "Pending",
+        verified: "Verified"
+      };
+
+      const mockMatches = [
+        {
+          name: "Maya L.",
+          fit: "92% match",
+          summary: "Experienced with after-school support and evening routines."
+        },
+        {
+          name: "Jordan P.",
+          fit: "88% match",
+          summary: "Flexible weekday schedule with respite care experience."
+        }
+      ];
+
+      const recentMessages = [
+        {
+          name: "Maya L.",
+          preview: "Thanks for sharing your care schedule. I’m available Thursday evening.",
+          time: "18 min ago"
+        },
+        {
+          name: "Care2Match team",
+          preview: "Your family profile is visible to eligible caregivers.",
+          time: "Yesterday"
+        }
+      ];
+
+      const needsAttention = [];
+      if (!profile.profile_photo_path) needsAttention.push("Add a household profile photo");
+      if (!profile.bio) needsAttention.push("Write a short family summary");
+      if (!profile.budget) needsAttention.push("Set your hourly budget");
+      if (!careNeeds.length) needsAttention.push("Choose at least one care need");
+      if (!activeAvailability.length) needsAttention.push("Add at least one available day");
+      if (profile.identity_status !== "verified") needsAttention.push("Complete ID verification");
+
+      const nextBooking = {
+        title: "Discovery and caregiver outreach",
+        subtitle: mockMatches.length
+          ? `You currently have ${mockMatches.length} strong potential caregiver matches to review.`
+          : "Finish your family profile details to improve caregiver matching."
+      };
+
+      app.innerHTML = `
+        <header class="topbar">
+          <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+              </svg>
+            </span>
+            <span class="brand-text">Care2Match</span>
+          </a>
+
+          <div class="topbar-actions">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">${createThemeToggleMarkup(initialTheme)}</button>
+            <a class="ghost-btn btn-link" href="onboarding-family.html">Edit profile</a>
+            <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
+          </div>
+        </header>
+
+        <main class="app-shell" id="mainContent">
+          <section class="page-head">
+            <div class="eyebrow">Family workspace</div>
+            <h1>Welcome back, ${escapeHtml(firstName)}.</h1>
+            <p class="page-subtext">This dashboard keeps your care needs, availability, profile progress, and caregiver activity in one place so your household can move faster.</p>
+          </section>
+
+          <section class="dashboard-grid">
+            <div class="stack">
+              <article class="panel hero-card">
+                <div class="hero-top">
+                  <div>
+                    <div class="status-pill ${profile.minimum_profile_complete ? "success" : "warning"}">
+                      ${profile.minimum_profile_complete ? "Profile complete" : "Profile incomplete"}
+                    </div>
+                    <h2 class="mt-12">${escapeHtml(nextBooking.title)}</h2>
+                    <p class="muted mt-10">${escapeHtml(nextBooking.subtitle)}</p>
+                  </div>
+
+                  <div class="hero-actions">
+                    <a class="primary-btn btn-link" href="onboarding-family.html">Update profile</a>
+                    <button type="button" class="ghost-btn" id="scrollAvailabilityBtn">View availability</button>
+                  </div>
+                </div>
+
+                <div class="stats-grid">
+                  <div class="stat-card">
+                    <div class="stat-label">Budget</div>
+                    <div class="stat-value">${formatCurrency(profile.budget)}</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">Care needs</div>
+                    <div class="stat-value">${careNeeds.length}</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">Available days</div>
+                    <div class="stat-value">${activeAvailability.length}</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">Potential matches</div>
+                    <div class="stat-value">${mockMatches.length}</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Care needs</h2>
+                    <p class="muted mt-8">The key profile details caregivers should understand first.</p>
+                  </div>
+                  <span class="chip primary">${careNeeds.length} selected</span>
+                </div>
+
+                <div class="card-list">
+                  <div class="mini-card">
+                    <div class="row-between">
+                      <strong>Family name</strong>
+                      <span>${escapeHtml(fullName)}</span>
+                    </div>
+                  </div>
+
+                  <div class="mini-card">
+                    <strong>Household summary</strong>
+                    <p class="muted mt-8">${escapeHtml(profile.bio || "Your family summary has not been added yet.")}</p>
+                  </div>
+
+                  <div class="mini-card">
+                    <strong>Care recipient age</strong>
+                    <p class="muted mt-8">${escapeHtml(profile.care_recipient_age || "Not added yet.")}</p>
+                  </div>
+
+                  <div class="mini-card">
+                    <strong>Household notes</strong>
+                    <p class="muted mt-8">${escapeHtml(profile.household_notes || "No notes added yet.")}</p>
+                  </div>
+
+                  <div class="mini-card">
+                    <strong>Selected care needs</strong>
+                    <div class="chips-wrap mt-12">
+                      ${
+                        careNeeds.length
+                          ? careNeeds.map((item) => `<span class="chip primary">${escapeHtml(item)}</span>`).join("")
+                          : '<div class="empty-state">No care needs have been added yet.</div>'
+                      }
+                    </div>
+                  </div>
+
+                  <div class="mini-card">
+                    <strong>Interests for matching</strong>
+                    <div class="chips-wrap mt-12">
+                      ${
+                        interests.length
+                          ? interests.map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join("")
+                          : '<div class="empty-state">No interests have been added yet.</div>'
+                      }
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Matches</h2>
+                    <p class="muted mt-8">A first version of potential caregivers your family can review.</p>
+                  </div>
+                  <span class="chip">${mockMatches.length} matches</span>
+                </div>
+
+                ${
+                  mockMatches.length
+                    ? `
+                      <div class="card-list">
+                        ${mockMatches.map((match) => `
+                          <div class="booking-card">
+                            <div class="booking-top">
+                              <div class="booking-name">${escapeHtml(match.name)}</div>
+                              <span class="chip success">${escapeHtml(match.fit)}</span>
+                            </div>
+                            <div class="muted">${escapeHtml(match.summary)}</div>
+                          </div>
+                        `).join("")}
+                      </div>
+                    `
+                    : `
+                      <div class="empty-state">
+                        Caregiver matches will appear here once your matching workflow is connected.
+                      </div>
+                    `
+                }
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Messages</h2>
+                    <p class="muted mt-8">Recent conversations and family-side updates.</p>
+                  </div>
+                  <span class="chip">${recentMessages.length} threads</span>
+                </div>
+
+                <div class="card-list">
+                  ${recentMessages.map((message) => `
+                    <div class="message-card">
+                      <div class="message-top">
+                        <div class="message-name">${escapeHtml(message.name)}</div>
+                        <span class="muted">${escapeHtml(message.time)}</span>
+                      </div>
+                      <div class="muted">${escapeHtml(message.preview)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </article>
+            </div>
+
+            <aside class="stack">
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Profile completion</h2>
+                    <p class="muted mt-8">Complete household details help you unlock the full family experience.</p>
+                  </div>
+                  <span class="chip ${profilePercent >= 100 ? "success" : "warning"}">${Math.round(profilePercent)}%</span>
+                </div>
+
+                <div class="progress-wrap">
+                  <div class="progress-bar" aria-hidden="true">
+                    <div class="progress-fill" style="--progress:${profilePercent}%;"></div>
+                  </div>
+                  <div class="muted">
+                    ${
+                      profile.minimum_profile_complete
+                        ? "Your minimum family profile requirements are complete."
+                        : "Finish the remaining required details to unlock the full experience."
+                    }
+                  </div>
+                </div>
+
+                <div class="task-list">
+                  <div class="task-item">
+                    <span class="task-dot ${profile.profile_photo_path ? "done" : "pending"}"></span>
+                    <span>Profile photo</span>
+                  </div>
+                  <div class="task-item">
+                    <span class="task-dot ${(profile.first_name && profile.last_name) ? "done" : "pending"}"></span>
+                    <span>Name details</span>
+                  </div>
+                  <div class="task-item">
+                    <span class="task-dot ${!!profile.location ? "done" : "pending"}"></span>
+                    <span>Location added</span>
+                  </div>
+                  <div class="task-item">
+                    <span class="task-dot ${careNeeds.length ? "done" : "pending"}"></span>
+                    <span>Care needs selected</span>
+                  </div>
+                  <div class="task-item">
+                    <span class="task-dot ${activeAvailability.length ? "done" : "pending"}"></span>
+                    <span>Availability added</span>
+                  </div>
+                  <div class="task-item">
+                    <span class="task-dot ${profile.identity_status === "verified" ? "done" : "pending"}"></span>
+                    <span>ID verification</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel" id="availabilitySection">
+                <div class="panel-header">
+                  <div>
+                    <h2>Availability</h2>
+                    <p class="muted mt-8">Availability helps the matching flow surface caregivers who fit your family schedule.</p>
+                  </div>
+                </div>
+
+                ${
+                  activeAvailability.length
+                    ? `
+                      <div class="availability-list">
+                        ${activeAvailability.map((entry) => `
+                          <div class="availability-row">
+                            <strong>${escapeHtml(entry.day)}</strong>
+                            <span class="muted">${escapeHtml(entry.start)} – ${escapeHtml(entry.end)}</span>
+                          </div>
+                        `).join("")}
+                      </div>
+                    `
+                    : `
+                      <div class="empty-state">
+                        No availability is set yet. Add at least one available day on your family profile.
+                      </div>
+                    `
+                }
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Trust and verification</h2>
+                    <p class="muted mt-8">Verification improves confidence for families and caregivers on both sides.</p>
+                  </div>
+                </div>
+
+                <div class="card-list">
+                  <div class="mini-card">
+                    <div class="row-between">
+                      <strong>ID status</strong>
+                      <span class="chip ${profile.identity_status === "verified" ? "success" : "warning"}">
+                        ${escapeHtml(identityStatusMap[profile.identity_status] || "Not started")}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="mini-card">
+                    <div class="row-between">
+                      <strong>Location</strong>
+                      <span>${escapeHtml(profile.location || "Not added")}</span>
+                    </div>
+                  </div>
+
+                  <div class="mini-card">
+                    <div class="row-between">
+                      <strong>Budget status</strong>
+                      <span>${profile.budget ? "Set" : "Missing"}</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Needs attention</h2>
+                    <p class="muted mt-8">A short checklist so your family profile keeps moving forward.</p>
+                  </div>
+                </div>
+
+                ${
+                  needsAttention.length
+                    ? `
+                      <div class="task-list">
+                        ${needsAttention.map((item) => `
+                          <div class="task-item">
+                            <span class="task-dot pending"></span>
+                            <span>${escapeHtml(item)}</span>
+                          </div>
+                        `).join("")}
+                      </div>
+                    `
+                    : `
+                      <div class="empty-state">
+                        Everything important is in good shape right now.
+                      </div>
+                    `
+                }
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Bookings</h2>
+                    <p class="muted mt-8">Upcoming booking requests and confirmed care sessions will appear here next.</p>
+                  </div>
+                </div>
+
+                <div class="empty-state">
+                  Booking requests and confirmed care sessions will appear here once your bookings flow is connected.
+                </div>
+              </article>
+
+              ${
+                profilePhotoUrl
+                  ? `
+                    <article class="panel">
+                      <div class="panel-header">
+                        <div>
+                          <h2>Profile photo</h2>
+                          <p class="muted mt-8">Loaded from your private storage bucket with a signed URL.</p>
+                        </div>
+                      </div>
+                      <img
+                        src="${escapeHtml(profilePhotoUrl)}"
+                        alt="Family profile photo"
+                        class="profile-photo-lg"
+                      />
+                    </article>
+                  `
+                  : ""
+              }
+            </aside>
+          </section>
+        </main>
+      `;
+
+      setStatusMessage("Family dashboard loaded.");
+
+      const toggle = document.querySelector("[data-theme-toggle]");
+      let theme = initialTheme;
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          setTheme(theme);
+        });
       }
-    }
 
-    brandLink.addEventListener("click", function (event) {
-      event.preventDefault();
-      routeBrandLink();
-    });
+      const brandLink = document.getElementById("brandLink");
+      if (brandLink) {
+        brandLink.addEventListener("click", async function (event) {
+          event.preventDefault();
 
-    goToCompleteProfileBtn.addEventListener("click", function () {
-      window.location.href = "complete-profile.html";
-    });
+          const user = await getCurrentUserSafe();
 
-    logoutBtn.addEventListener("click", async function () {
-      await supabaseClient.auth.signOut();
-      window.location.href = "login.html";
-    });
-
-    document.addEventListener("DOMContentLoaded", async function () {
-      try {
-        const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
-
-        if (userError || !user) {
-          window.location.href = "login.html";
-          return;
-        }
-
-        const { data: profile, error: profileError } = await supabaseClient
-          .from("profiles")
-          .select("*")
-          .eq("id", user.id)
-          .maybeSingle();
-
-        if (profileError) {
-          throw profileError;
-        }
-
-        if (!profile) {
-          window.location.href = "complete-profile.html";
-          return;
-        }
-
-        if (profile.role !== "family") {
-          window.location.href = profile.role === "caregiver"
-            ? "caregiver-dashboard.html"
-            : "complete-profile.html";
-          return;
-        }
-
-        const fullName = [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Family profile";
-        const isComplete = !!profile.minimum_profile_complete;
-
-        heroName.textContent = fullName;
-        heroSub.textContent = profile.bio || "Your family summary has not been added yet.";
-        heroBudget.textContent = profile.budget ? `$${profile.budget}/hour budget` : "Budget not added yet.";
-        heroLocation.textContent = profile.location
-          ? `${profile.location} • Age ${profile.age || "—"} • ${profile.gender || "Gender not set"}`
-          : "Location, age, and gender are not complete yet.";
-
-        const identityStatusMap = {
-          not_started: "ID verification not started",
-          pending: "ID verification pending",
-          verified: "ID verified"
-        };
-        heroIdentity.textContent = identityStatusMap[profile.identity_status] || "ID verification not started";
-
-        budgetCard.textContent = profile.budget ? `$${profile.budget}/hr` : "$--/hr";
-
-        const careNeeds = Array.isArray(profile.care_needs) ? profile.care_needs : [];
-        const interests = Array.isArray(profile.interests) ? profile.interests : [];
-        const activeDays = renderAvailability(profile.availability);
-
-        careNeedsCount.textContent = String(careNeeds.length);
-        availableDaysCount.textContent = String(activeDays);
-
-        bioText.textContent = profile.bio || "Your household summary will appear here once added.";
-        careRecipientAgeText.textContent = profile.care_recipient_age || "Not added yet.";
-        householdNotesText.textContent = profile.household_notes || "No notes added yet.";
-
-        renderChips(careNeeds, careNeedsWrap, "No care needs added yet.");
-        renderChips(interests, interestsWrap, "No interests added yet.");
-
-        setProfileStatus(isComplete);
-
-        if (!isComplete) {
-          setTimeout(function () {
-            window.location.href = "complete-profile.html";
-          }, 1500);
-        }
-
-        if (profile.profile_photo_path) {
-          const signedUrl = await createSignedPhotoUrl(profile.profile_photo_path);
-          if (signedUrl) {
-            familyAvatar.innerHTML = `<img src="${signedUrl}" alt="Family profile photo" />`;
+          if (!user) {
+            window.location.href = "index.html";
+            return;
           }
-        }
-      } catch (err) {
-        console.error("Family dashboard error:", err);
-        heroName.textContent = "Unable to load dashboard";
-        heroSub.textContent = err.message || "Something went wrong while loading your profile.";
-        setProfileStatus(false);
+
+          const { data: roleProfile, error: profileLookupError } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .maybeSingle();
+
+          if (profileLookupError || !roleProfile) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          if (roleProfile.role === "caregiver") {
+            window.location.href = "caregiver-dashboard.html";
+          } else if (roleProfile.role === "family") {
+            window.location.href = "family-dashboard.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+      }
+
+      const authActionBtn = document.getElementById("authActionBtn");
+      if (authActionBtn) {
+        authActionBtn.textContent = "Log out";
+        authActionBtn.setAttribute("href", "#");
+        authActionBtn.setAttribute("role", "button");
+        authActionBtn.onclick = async function (event) {
+          event.preventDefault();
+
+          const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+
+          if (error) {
+            console.error("Logout error:", error);
+            setStatusMessage("We could not log you out. Please try again.");
+            return;
+          }
+
+          setStatusMessage("You have been logged out.");
+          window.location.href = "login.html";
+        };
+      }
+
+      const scrollAvailabilityBtn = document.getElementById("scrollAvailabilityBtn");
+      if (scrollAvailabilityBtn) {
+        scrollAvailabilityBtn.addEventListener("click", function () {
+          const section = document.getElementById("availabilitySection");
+          if (section) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
       }
     });
   </script>
-<nav class="bottom-nav" aria-label="Primary">
-  <div class="bottom-nav-grid">
-    <a class="bottom-tab" href="discovery.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"></circle>
-        <path d="M20 20l-3.5-3.5"></path>
-      </svg>
-      <span>Discovery</span>
-    </a>
-
-    <a class="bottom-tab" href="community.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
-        <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
-        <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
-        <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
-      </svg>
-      <span>Community</span>
-    </a>
-
-    <a class="bottom-tab" href="bookings.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="17" rx="2"></rect>
-        <path d="M16 2v4M8 2v4M3 10h18"></path>
-      </svg>
-      <span>Bookings</span>
-    </a>
-
-    <a class="bottom-tab" href="messages.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
-      <span>Messages</span>
-    </a>
-
-    <a class="bottom-tab" href="family-dashboard.html" aria-current="page">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-    <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
-    <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
-    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-  </svg>
-  <span>Dashboard</span>
-</a>
 </body>
 </html>
