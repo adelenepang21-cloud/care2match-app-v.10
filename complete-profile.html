@@ -149,14 +149,14 @@
 
       if (profile.role === "caregiver") {
         window.location.href = profile.onboarding_complete
-          ? "caregiver-dashboard.html"
+          ? "dashboard-caregiver.html"
           : "onboarding-caregiver.html";
         return;
       }
 
       if (profile.role === "family") {
         window.location.href = profile.minimum_profile_complete
-          ? "family-dashboard.html"
+          ? "dashboard-family.html"
           : "onboarding-family.html";
         return;
       }

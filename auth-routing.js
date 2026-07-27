@@ -21,9 +21,9 @@ async function routeToDashboardFromBrand(supabaseClient) {
   }
 
   if (profile.role === "caregiver") {
-    window.location.href = "caregiver-dashboard.html";
+    window.location.href = "dashboard-caregiver.html";
   } else if (profile.role === "family") {
-    window.location.href = "family-dashboard.html";
+    window.location.href = "dashboard-family.html";
   } else {
     window.location.href = "login.html";
   }

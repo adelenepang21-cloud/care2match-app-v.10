@@ -127,14 +127,14 @@
 
       if (profile.role === "caregiver") {
         window.location.href = profile.onboarding_complete
-          ? "caregiver-dashboard.html"
+          ? "dashboard-caregiver.html"
           : "onboarding-caregiver.html";
         return;
       }
 
       if (profile.role === "family") {
         window.location.href = profile.minimum_profile_complete
-          ? "family-dashboard.html"
+          ? "dashboard-family.html"
           : "onboarding-family.html";
         return;
       }
@@ -161,9 +161,9 @@
 
       let accountHref = "login.html";
       if (profile?.role === "caregiver") {
-        accountHref = profile.onboarding_complete ? "caregiver-dashboard.html" : "onboarding-caregiver.html";
+        accountHref = profile.onboarding_complete ? "dashboard-caregiver.html" : "onboarding-caregiver.html";
       } else if (profile?.role === "family") {
-        accountHref = profile.minimum_profile_complete ? "family-dashboard.html" : "onboarding-family.html";
+        accountHref = profile.minimum_profile_complete ? "dashboard-family.html" : "onboarding-family.html";
       }
 
       topActions.innerHTML = `

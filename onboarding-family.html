@@ -24,7 +24,7 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-      <a href="login.html" class="header-pill-link">Log in</a>
+      <a href="login.html" class="header-pill-link" id="authActionBtn">Log in</a>
     </div>
   </header>
 
@@ -339,6 +339,37 @@
       }
     }
 
+    function applyLoggedInHeaderState() {
+      const authActionBtn = document.getElementById("authActionBtn");
+      if (!authActionBtn) return;
+
+      authActionBtn.textContent = "Log out";
+      authActionBtn.setAttribute("href", "#");
+      authActionBtn.setAttribute("role", "button");
+      authActionBtn.onclick = async function (event) {
+        event.preventDefault();
+
+        const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+
+        if (error) {
+          console.error("Logout error:", error);
+          return;
+        }
+
+        window.location.href = "login.html";
+      };
+    }
+
+    function applyLoggedOutHeaderState() {
+      const authActionBtn = document.getElementById("authActionBtn");
+      if (!authActionBtn) return;
+
+      authActionBtn.textContent = "Log in";
+      authActionBtn.setAttribute("href", "login.html");
+      authActionBtn.removeAttribute("role");
+      authActionBtn.onclick = null;
+    }
+
     async function routeToDashboardFromBrand() {
       const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
 
@@ -360,14 +391,14 @@
 
       if (profile.role === "caregiver") {
         window.location.href = profile.onboarding_complete
-          ? "caregiver-dashboard.html"
+          ? "dashboard-caregiver.html"
           : "onboarding-caregiver.html";
         return;
       }
 
       if (profile.role === "family") {
         window.location.href = profile.minimum_profile_complete
-          ? "family-dashboard.html"
+          ? "dashboard-family.html"
           : "onboarding-family.html";
         return;
       }
@@ -384,6 +415,13 @@
         routeToDashboardFromBrand();
       });
     }
+
+    supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        applyLoggedOutHeaderState();
+        window.location.href = "login.html";
+      }
+    });
   </script>
 
   <script>
@@ -485,6 +523,7 @@
         return;
       }
 
+      applyLoggedInHeaderState();
       setupBrandLinkRouting();
 
       function setMessage(text, isError = false) {
@@ -981,7 +1020,7 @@
 
           setMessage("Family profile saved successfully! Redirecting to dashboard...");
           setTimeout(function () {
-            window.location.href = "family-dashboard.html";
+            window.location.href = "dashboard-family.html";
           }, 1200);
         } catch (err) {
           console.error(err);

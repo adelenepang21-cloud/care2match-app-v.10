@@ -27,7 +27,7 @@
 
   <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-grid">
-      <a class="bottom-tab" href="discovery.html">
+      <a class="bottom-tab" href="discovery-family.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="M20 20l-3.5-3.5"></path>
@@ -60,7 +60,7 @@
         <span>Messages</span>
       </a>
 
-      <a class="bottom-tab active" href="family-dashboard.html" aria-current="page">
+      <a class="bottom-tab active" href="dashboard-family.html" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
@@ -667,9 +667,9 @@
           }
 
           if (roleProfile.role === "caregiver") {
-            window.location.href = "caregiver-dashboard.html";
+            window.location.href = "dashboard-caregiver.html";
           } else if (roleProfile.role === "family") {
-            window.location.href = "family-dashboard.html";
+            window.location.href = "dashboard-family.html";
           } else {
             window.location.href = "index.html";
           }
