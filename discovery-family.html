@@ -34,290 +34,349 @@
 
   <main id="mainContent" class="discovery-shell">
     <section class="discovery-hero">
-      <div class="discovery-eyebrow">Family discovery</div>
+      <div class="discovery-eyebrow">Discover Caregivers </div>
       <h1 class="discovery-title">Find caregivers who match your family’s needs.</h1>
-      <p class="discovery-subtext">
-        Search by care needs, compare rates and distance, and narrow the list by availability, verification, gender, and ratings.
-      </p>
+    
     </section>
 
     <section class="toolbar-card">
       <details class="filters-panel" open>
-  <summary class="filters-summary">
-    <div>
-      <h2 class="toolbar-title">Search and filter</h2>
-      <p class="toolbar-subtext">Expand to refine the caregiver list.</p>
-    </div>
-    <span class="filters-summary-icon" aria-hidden="true">⌄</span>
-  </summary>
+        <summary class="filters-summary">
+          <div>
+            <h2 class="toolbar-title">Search and Filter</h2>
+            <p class="toolbar-subtext">Expand to filter and refine your search criteria.</p>
+          </div>
+          <span class="filters-summary-icon" aria-hidden="true">⌄</span>
+        </summary>
 
-  <div class="filters-panel-body">
-    <div class="filters-grid">
-      <div class="field">
-        <label class="sr-only" for="searchInput">Search caregivers</label>
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="Search by name, qualifications, or care needs"
-        />
-      </div>
+        <div class="filters-panel-body">
+          <div class="filters-grid">
+            <div class="field">
+              <label class="sr-only" for="searchInput">Search caregivers</label>
+              <input
+                id="searchInput"
+                class="search-input"
+                type="search"
+                placeholder="Search by name, qualifications, or care needs"
+              />
+            </div>
 
-      <div class="field">
-        <label for="locationFilter">Maximum distance</label>
-        <div class="range-field">
-          <input
-            id="locationFilter"
-            class="rate-range"
-            type="range"
-            min="1"
-            max="50"
-            step="1"
-            value="25"
-          />
-          <div class="range-value" id="locationValue">Within 25 km</div>
+            <div class="field">
+              <label for="locationFilter">Maximum Distance</label>
+              <div class="range-field">
+                <input
+                  id="locationFilter"
+                  class="rate-range"
+                  type="range"
+                  min="1"
+                  max="50"
+                  step="1"
+                  value="50"
+                />
+                <div class="range-value" id="locationValue">Any distance</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rateFilter">Maximum Hourly Rate</label>
+              <div class="range-field">
+                <input
+                  id="rateFilter"
+                  class="rate-range"
+                  type="range"
+                  min="15"
+                  max="75"
+                  step="1"
+                  value="75"
+                />
+                <div class="range-value" id="rateValue">Any hourly rate</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="genderFilterLabel">Gender</div>
+              <div
+                class="filter-chip-group"
+                id="genderFilterGroup"
+                role="group"
+                aria-labelledby="genderFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="female" aria-pressed="false">Female</button>
+                <button type="button" class="filter-option" data-value="male" aria-pressed="false">Male</button>
+                <button type="button" class="filter-option" data-value="non-binary" aria-pressed="false">Non-binary</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="careTypeFilterLabel">Qualifications / Care Needs</div>
+              <div
+                class="filter-chip-group"
+                id="careTypeFilterGroup"
+                role="group"
+                aria-labelledby="careTypeFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="after-school" aria-pressed="false">After-school Care</button>
+                <button type="button" class="filter-option" data-value="respite" aria-pressed="false">Respite Care</button>
+                <button type="button" class="filter-option" data-value="routine" aria-pressed="false">Routine Support</button>
+                <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight Care</button>
+                <button type="button" class="filter-option" data-value="special needs" aria-pressed="false">Special Needs Support</button>
+                <button type="button" class="filter-option" data-value="mobility" aria-pressed="false">Mobility Assistance</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="availabilityFilterLabel">Availability</div>
+              <div
+                class="filter-chip-group"
+                id="availabilityFilterGroup"
+                role="group"
+                aria-labelledby="availabilityFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="mornings" aria-pressed="false">Mornings</button>
+                <button type="button" class="filter-option" data-value="afternoons" aria-pressed="false">Afternoons</button>
+                <button type="button" class="filter-option" data-value="evenings" aria-pressed="false">Evenings</button>
+                <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight</button>
+                <button type="button" class="filter-option" data-value="weekdays" aria-pressed="false">Weekdays</button>
+                <button type="button" class="filter-option" data-value="weekends" aria-pressed="false">Weekends</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="verificationFilterLabel">Identity Verification</div>
+              <div
+                class="filter-chip-group"
+                id="verificationFilterGroup"
+                role="group"
+                aria-labelledby="verificationFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="verified" aria-pressed="false">Verified</button>
+                <button type="button" class="filter-option" data-value="not verified" aria-pressed="false">Not verified</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="ratingFilterLabel">Minimum Rating</div>
+              <div
+                class="filter-chip-group"
+                id="ratingFilterGroup"
+                role="group"
+                aria-labelledby="ratingFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="1" aria-pressed="false">1+ star</button>
+                <button type="button" class="filter-option" data-value="2" aria-pressed="false">2+ stars</button>
+                <button type="button" class="filter-option" data-value="3" aria-pressed="false">3+ stars</button>
+                <button type="button" class="filter-option" data-value="4" aria-pressed="false">4+ stars</button>
+                <button type="button" class="filter-option" data-value="5" aria-pressed="false">5 stars only</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters-actions">
+            <button type="button" class="ghost-btn" id="resetFiltersBtn">Reset Filters</button>
+          </div>
         </div>
-      </div>
-
-      <div class="field">
-        <label for="rateFilter">Maximum hourly rate</label>
-        <div class="range-field">
-          <input
-            id="rateFilter"
-            class="rate-range"
-            type="range"
-            min="15"
-            max="75"
-            step="1"
-            value="30"
-          />
-          <div class="range-value" id="rateValue">$30/hr or less</div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="genderFilter">Gender</label>
-        <select id="genderFilter" class="search-input">
-          <option value="">Any gender</option>
-          <option value="female">Female</option>
-          <option value="male">Male</option>
-          <option value="non-binary">Non-binary</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <div class="filter-group-label" id="careTypeFilterLabel">Qualifications / care needs</div>
-        <div
-          class="filter-chip-group"
-          id="careTypeFilterGroup"
-          role="group"
-          aria-labelledby="careTypeFilterLabel"
-        >
-          <button type="button" class="filter-option" data-value="after-school" aria-pressed="false">After-school care</button>
-          <button type="button" class="filter-option" data-value="respite" aria-pressed="false">Respite care</button>
-          <button type="button" class="filter-option" data-value="routine" aria-pressed="false">Routine support</button>
-          <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight care</button>
-          <button type="button" class="filter-option" data-value="special needs" aria-pressed="false">Special needs support</button>
-          <button type="button" class="filter-option" data-value="mobility" aria-pressed="false">Mobility assistance</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <div class="filter-group-label" id="availabilityFilterLabel">Availability</div>
-        <div
-          class="filter-chip-group"
-          id="availabilityFilterGroup"
-          role="group"
-          aria-labelledby="availabilityFilterLabel"
-        >
-          <button type="button" class="filter-option" data-value="mornings" aria-pressed="false">Mornings</button>
-          <button type="button" class="filter-option" data-value="afternoons" aria-pressed="false">Afternoons</button>
-          <button type="button" class="filter-option" data-value="evenings" aria-pressed="false">Evenings</button>
-          <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight</button>
-          <button type="button" class="filter-option" data-value="weekdays" aria-pressed="false">Weekdays</button>
-          <button type="button" class="filter-option" data-value="weekends" aria-pressed="false">Weekends</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="verificationFilter">Identity verification</label>
-        <select id="verificationFilter" class="search-input">
-          <option value="">Any verification status</option>
-          <option value="verified">Verified</option>
-          <option value="not verified">Not verified</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="ratingFilter">Minimum rating</label>
-        <select id="ratingFilter" class="search-input">
-          <option value="1">1 star or higher</option>
-          <option value="2">2 stars or higher</option>
-          <option value="3">3 stars or higher</option>
-          <option value="4">4 stars or higher</option>
-          <option value="5">5 stars only</option>
-        </select>
-      </div>
-    </div>
-  </div>
-</details>
+      </details>
     </section>
 
     <section class="section-card">
       <div class="results-head">
         <div>
-          <h2 class="results-title">Available profiles</h2>
-          <p class="results-subtext">A sample view of caregivers your family can review.</p>
+          <h2 class="results-title">Available Profiles</h2>
+          <p class="results-subtext">Review the caregivers available for your family's needs.</p>
         </div>
         <div class="results-count" id="resultsCount">4 profiles</div>
       </div>
 
       <div class="results-grid">
         <article
-          class="profile-card"
-          data-rating="4"
-          data-gender="female"
-          data-distance="12"
-          data-verification="verified"
-        >
-          <div class="profile-top">
-            <div class="profile-avatar" aria-hidden="true">ML</div>
+  class="profile-card"
+  data-rating="4.7"
+  data-gender="female"
+  data-distance="12"
+  data-verification="verified"
+>
+  <div class="profile-top">
+    <div class="profile-avatar" aria-hidden="true">ML</div>
 
-            <div>
-              <h3 class="profile-name">Maya L.</h3>
-              <p class="profile-meta">After-school support · Evenings · Weekdays · Downtown Toronto · 4/5 rating · Verified</p>
-            </div>
+    <div>
+      <h3 class="profile-name">
+        Maya L. <span class="profile-pronouns">(she/her)</span>
+        <span class="profile-verified" aria-hidden="true">✓</span>
+      </h3>
 
-            <div class="profile-price">$28/hr</div>
-          </div>
-
-          <p class="profile-bio">
-            Experienced caregiver with a calm, structured approach to after-school care, routines, and family communication.
-          </p>
-
-          <div class="profile-section-label">Strengths</div>
-          <div class="chips-wrap">
-            <span class="chip primary">After-school care</span>
-            <span class="chip">Evenings</span>
-            <span class="chip">Weekdays</span>
-            <span class="chip">Special needs support</span>
-          </div>
-
-          <div class="profile-actions">
-            <a class="primary-btn btn-link" href="messages.html">Message</a>
-            <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
-          </div>
-        </article>
-
-        <article
-          class="profile-card"
-          data-rating="5"
-          data-gender="male"
-          data-distance="18"
-          data-verification="verified"
-        >
-          <div class="profile-top">
-            <div class="profile-avatar" aria-hidden="true">JP</div>
-
-            <div>
-              <h3 class="profile-name">Jordan P.</h3>
-              <p class="profile-meta">Flexible weekdays · Respite care · Mornings · North York · 5/5 rating · Verified</p>
-            </div>
-
-            <div class="profile-price">$30/hr</div>
-          </div>
-
-          <p class="profile-bio">
-            Caregiver with respite experience, strong communication habits, and flexible weekday availability for family support.
-          </p>
-
-          <div class="profile-section-label">Strengths</div>
-          <div class="chips-wrap">
-            <span class="chip primary">Respite care</span>
-            <span class="chip">Mornings</span>
-            <span class="chip">Weekdays</span>
-            <span class="chip">Mobility assistance</span>
-          </div>
-
-          <div class="profile-actions">
-            <a class="primary-btn btn-link" href="messages.html">Message</a>
-            <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
-          </div>
-        </article>
-
-        <article
-          class="profile-card"
-          data-rating="3"
-          data-gender="non-binary"
-          data-distance="30"
-          data-verification="not verified"
-        >
-          <div class="profile-top">
-            <div class="profile-avatar" aria-hidden="true">SR</div>
-
-            <div>
-              <h3 class="profile-name">Sofia R.</h3>
-              <p class="profile-meta">Overnight care · Weekends · Routine support · East York · 3/5 rating · Not verified</p>
-            </div>
-
-            <div class="profile-price">$35/hr</div>
-          </div>
-
-          <p class="profile-bio">
-            Supportive caregiver with overnight experience, weekend flexibility, and a steady approach to routines and family updates.
-          </p>
-
-          <div class="profile-section-label">Strengths</div>
-          <div class="chips-wrap">
-            <span class="chip primary">Routine support</span>
-            <span class="chip">Overnight</span>
-            <span class="chip">Weekends</span>
-          </div>
-
-          <div class="profile-actions">
-            <a class="primary-btn btn-link" href="messages.html">Message</a>
-            <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
-          </div>
-        </article>
-
-        <article
-          class="profile-card"
-          data-rating="5"
-          data-gender="female"
-          data-distance="8"
-          data-verification="verified"
-        >
-          <div class="profile-top">
-            <div class="profile-avatar" aria-hidden="true">AN</div>
-
-            <div>
-              <h3 class="profile-name">Aisha N.</h3>
-              <p class="profile-meta">Special needs support · Afternoons · Weekends · Scarborough · 5/5 rating · Verified</p>
-            </div>
-
-            <div class="profile-price">$42/hr</div>
-          </div>
-
-          <p class="profile-bio">
-            Warm, detail-oriented caregiver with experience supporting neurodiverse children and adapting care plans with families.
-          </p>
-
-          <div class="profile-section-label">Strengths</div>
-          <div class="chips-wrap">
-            <span class="chip primary">Special needs support</span>
-            <span class="chip">Afternoons</span>
-            <span class="chip">Weekends</span>
-            <span class="chip">Mobility assistance</span>
-          </div>
-
-          <div class="profile-actions">
-            <a class="primary-btn btn-link" href="messages.html">Message</a>
-            <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
-          </div>
-        </article>
+      <div class="profile-meta-row">
+        <span class="profile-rating">★ 4.7</span>
+        <span class="profile-meta-separator">·</span>
+        <span class="profile-location">Downtown Toronto</span>
       </div>
 
-      <p class="mini-note">Connect this page to live profile data once your search flow is ready.</p>
+      <p class="profile-meta">Weekdays · Evenings</p>
+    </div>
+
+    <div class="profile-price">$28/hr</div>
+  </div>
+
+  <p class="profile-bio">
+    Experienced caregiver with a calm, structured approach to after-school care, routines, and family communication.
+  </p>
+
+  <div class="profile-section-label">Strengths</div>
+  <div class="chips-wrap">
+    <span class="chip primary">After-school care</span>
+    <span class="chip">Special needs support</span>
+    <span class="chip">Routine support</span>
+  </div>
+
+  <div class="profile-actions">
+    <a class="primary-btn btn-link" href="messages.html">Message</a>
+    <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
+  </div>
+</article>
+
+       <article
+  class="profile-card"
+  data-rating="5"
+  data-gender="male"
+  data-distance="18"
+  data-verification="verified"
+>
+  <div class="profile-top">
+    <div class="profile-avatar" aria-hidden="true">JP</div>
+
+    <div>
+      <h3 class="profile-name">
+        Jordan P.
+        <span class="profile-pronouns">(he/him)</span>
+        <span class="profile-verified" aria-hidden="true">✓</span>
+      </h3>
+
+      <div class="profile-meta-row">
+        <span class="profile-rating">★ 4.9</span>
+        <span class="profile-meta-separator">·</span>
+        <span class="profile-location">North York</span>
+      </div>
+
+      <p class="profile-meta">Flexible weekdays · Mornings</p>
+    </div>
+
+    <div class="profile-price">$30/hr</div>
+  </div>
+
+  <p class="profile-bio">
+    Caregiver with respite experience, strong communication habits, and flexible weekday availability for family support.
+  </p>
+
+  <div class="profile-section-label">Strengths</div>
+  <div class="chips-wrap">
+    <span class="chip primary">Respite care</span>
+    <span class="chip">Mobility assistance</span>
+  </div>
+
+  <div class="profile-actions">
+    <a class="primary-btn btn-link" href="messages.html">Message</a>
+    <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
+  </div>
+</article>
+
+        <article
+  class="profile-card"
+  data-rating="3.2"
+  data-gender="female"
+  data-distance="22"
+  data-verification="not verified"
+>
+  <div class="profile-top">
+    <div class="profile-avatar" aria-hidden="true">SR</div>
+
+    <div>
+      <h3 class="profile-name">
+        Sofia R. <span class="profile-pronouns">(she/her)</span>
+      </h3>
+
+      <div class="profile-meta-row">
+        <span class="profile-rating">★ 3.2</span>
+        <span class="profile-meta-separator">·</span>
+        <span class="profile-location">East York</span>
+      </div>
+
+      <p class="profile-meta">Weekends · Overnight</p>
+    </div>
+
+    <div class="profile-price">$24/hr</div>
+  </div>
+
+  <p class="profile-bio">
+    Dependable caregiver for overnight and weekend routines, with a patient style and a focus on consistency for families.
+  </p>
+
+  <div class="profile-section-label">Strengths</div>
+  <div class="chips-wrap">
+    <span class="chip primary">Overnight care</span>
+    <span class="chip">Routine support</span>
+  </div>
+
+  <div class="profile-actions">
+    <a class="primary-btn btn-link" href="messages.html">Message</a>
+    <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
+  </div>
+</article>
+
+        <article
+  class="profile-card"
+  data-rating="4.8"
+  data-gender="female"
+  data-distance="27"
+  data-verification="verified"
+>
+  <div class="profile-top">
+    <div class="profile-avatar" aria-hidden="true">AN</div>
+
+    <div>
+      <h3 class="profile-name">
+        Aisha N. <span class="profile-pronouns">(she/her)</span>
+        <span class="profile-verified" aria-hidden="true">✓</span>
+      </h3>
+
+      <div class="profile-meta-row">
+        <span class="profile-rating">★ 4.8</span>
+        <span class="profile-meta-separator">·</span>
+        <span class="profile-location">Scarborough</span>
+      </div>
+
+      <p class="profile-meta">Weekends · Afternoons</p>
+    </div>
+
+    <div class="profile-price">$32/hr</div>
+  </div>
+
+  <p class="profile-bio">
+    Warm, attentive caregiver with experience supporting children with diverse needs and maintaining strong weekend routines.
+  </p>
+
+  <div class="profile-section-label">Strengths</div>
+  <div class="chips-wrap">
+    <span class="chip primary">Special needs support</span>
+    <span class="chip">Respite care</span>
+    <span class="chip">Mobility assistance</span>
+  </div>
+
+  <div class="profile-actions">
+    <a class="primary-btn btn-link" href="messages.html">Message</a>
+    <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
+  </div>
+</article>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state-icon" aria-hidden="true">🔎</div>
+        <h3 class="empty-state-title">No caregivers match these filters.</h3>
+        <p class="empty-state-text">
+          Try expanding your search criteria to match with more caregivers.
+        </p>
+        <button type="button" class="ghost-btn" id="emptyStateResetBtn">Reset filters</button>
+      </div>
+
+      
     </section>
   </main>
 
@@ -368,360 +427,455 @@
     </div>
   </nav>
 
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
-  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
-  const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
-  function createThemeToggleMarkup(mode) {
-    return mode === "dark"
-      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
-      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-  }
-
-  function setTheme(mode) {
-    document.documentElement.setAttribute("data-theme", mode);
-    const toggle = document.querySelector("[data-theme-toggle]");
-
-    if (toggle) {
-      toggle.innerHTML = createThemeToggleMarkup(mode);
-      toggle.setAttribute(
-        "aria-label",
-        mode === "dark" ? "Switch to light mode" : "Switch to dark mode"
-      );
+    function createThemeToggleMarkup(mode) {
+      return mode === "dark"
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
     }
-  }
 
-  const initialTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+    function setTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      const toggle = document.querySelector("[data-theme-toggle]");
 
-  setTheme(initialTheme);
+      if (toggle) {
+        toggle.innerHTML = createThemeToggleMarkup(mode);
+        toggle.setAttribute(
+          "aria-label",
+          mode === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        );
+      }
+    }
 
-  async function getCurrentUserSafe() {
-    try {
+    const initialTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+
+    setTheme(initialTheme);
+
+    async function getCurrentUserSafe() {
+      try {
+        const {
+          data: { user },
+          error
+        } = await supabaseClient.auth.getUser();
+
+        if (error) {
+          console.error("Auth lookup error:", error);
+          return null;
+        }
+
+        return user || null;
+      } catch (error) {
+        console.error("Auth lookup failed:", error);
+        return null;
+      }
+    }
+
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) {
+        status.textContent = message;
+      }
+    }
+
+    async function wireHeaderAuth(options = {}) {
       const {
-        data: { user },
-        error
-      } = await supabaseClient.auth.getUser();
+        protectedPage = false,
+        loginHref = "login.html",
+        logoutRedirect = "login.html"
+      } = options;
 
-      if (error) {
-        console.error("Auth lookup error:", error);
+      const authBtn = document.getElementById("authActionBtn");
+      const brandLink = document.getElementById("brandLink");
+      const user = await getCurrentUserSafe();
+
+      if (protectedPage && !user) {
+        window.location.href = loginHref;
         return null;
       }
 
-      return user || null;
-    } catch (error) {
-      console.error("Auth lookup failed:", error);
-      return null;
-    }
-  }
+      if (authBtn) {
+        if (user) {
+          authBtn.textContent = "Log out";
+          authBtn.setAttribute("href", "#");
+          authBtn.setAttribute("role", "button");
 
-  function setStatusMessage(message) {
-    const status = document.getElementById("appStatus");
-    if (status) {
-      status.textContent = message;
-    }
-  }
+          authBtn.onclick = async function (event) {
+            event.preventDefault();
 
-  async function wireHeaderAuth(options = {}) {
-    const {
-      protectedPage = false,
-      loginHref = "login.html",
-      logoutRedirect = "login.html"
-    } = options;
+            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
 
-    const authBtn = document.getElementById("authActionBtn");
-    const brandLink = document.getElementById("brandLink");
-    const user = await getCurrentUserSafe();
+            if (error) {
+              console.error("Logout error:", error);
+              setStatusMessage("We could not log you out. Please try again.");
+              return;
+            }
 
-    if (protectedPage && !user) {
-      window.location.href = loginHref;
-      return null;
-    }
+            setStatusMessage("You have been logged out.");
+            window.location.href = logoutRedirect;
+          };
+        } else {
+          authBtn.textContent = "Log in";
+          authBtn.setAttribute("href", loginHref);
+          authBtn.removeAttribute("role");
+          authBtn.onclick = null;
+        }
+      }
 
-    if (authBtn) {
-      if (user) {
-        authBtn.textContent = "Log out";
-        authBtn.setAttribute("href", "#");
-        authBtn.setAttribute("role", "button");
-
-        authBtn.onclick = async function (event) {
+      if (brandLink) {
+        brandLink.addEventListener("click", async function (event) {
           event.preventDefault();
+          const currentUser = await getCurrentUserSafe();
 
-          const { error } = await supabaseClient.auth.signOut({ scope: "local" });
-
-          if (error) {
-            console.error("Logout error:", error);
-            setStatusMessage("We could not log you out. Please try again.");
+          if (!currentUser) {
+            window.location.href = "index.html";
             return;
           }
 
-          setStatusMessage("You have been logged out.");
-          window.location.href = logoutRedirect;
-        };
-      } else {
-        authBtn.textContent = "Log in";
-        authBtn.setAttribute("href", loginHref);
-        authBtn.removeAttribute("role");
-        authBtn.onclick = null;
+          const { data: roleProfile, error: profileLookupError } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+          if (profileLookupError || !roleProfile) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          if (roleProfile.role === "caregiver") {
+            window.location.href = "dashboard-caregiver.html";
+          } else if (roleProfile.role === "family") {
+            window.location.href = "dashboard-family.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        });
       }
+
+      return user;
     }
 
-    if (brandLink) {
-      brandLink.addEventListener("click", async function (event) {
-        event.preventDefault();
-        const currentUser = await getCurrentUserSafe();
+    async function enforceFamilyAccess() {
+      const user = await getCurrentUserSafe();
 
-        if (!currentUser) {
-          window.location.href = "index.html";
-          return;
-        }
+      if (!user) {
+        window.location.href = "login.html";
+        return false;
+      }
 
-        const { data: roleProfile, error: profileLookupError } = await supabaseClient
-          .from("profiles")
-          .select("role")
-          .eq("id", currentUser.id)
-          .maybeSingle();
+      const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
 
-        if (profileLookupError || !roleProfile) {
-          window.location.href = "index.html";
-          return;
-        }
+      if (error || !profile) {
+        window.location.href = "login.html";
+        return false;
+      }
 
-        if (roleProfile.role === "caregiver") {
-          window.location.href = "dashboard-caregiver.html";
-        } else if (roleProfile.role === "family") {
-          window.location.href = "dashboard-family.html";
-        } else {
-          window.location.href = "index.html";
-        }
+      if (profile.role !== "family") {
+        window.location.href = "discovery-caregiver.html";
+        return false;
+      }
+
+      return true;
+    }
+
+    function setupToggleChipGroup(groupElement, onChange) {
+      if (!groupElement) return;
+
+      const buttons = Array.from(groupElement.querySelectorAll(".filter-option"));
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const isPressed = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", String(!isPressed));
+          button.classList.toggle("is-active", !isPressed);
+          onChange();
+        });
       });
     }
 
-    return user;
-  }
+    function setupSingleSelectChipGroup(groupElement, onChange) {
+      if (!groupElement) return;
 
-  async function enforceFamilyAccess() {
-    const user = await getCurrentUserSafe();
+      const buttons = Array.from(groupElement.querySelectorAll(".filter-option"));
 
-    if (!user) {
-      window.location.href = "login.html";
-      return false;
-    }
+      buttons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const isPressed = button.getAttribute("aria-pressed") === "true";
 
-    const { data: profile, error } = await supabaseClient
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
+          buttons.forEach((item) => {
+            item.setAttribute("aria-pressed", "false");
+            item.classList.remove("is-active");
+          });
 
-    if (error || !profile) {
-      window.location.href = "login.html";
-      return false;
-    }
+          if (!isPressed) {
+            button.setAttribute("aria-pressed", "true");
+            button.classList.add("is-active");
+          }
 
-    if (profile.role !== "family") {
-      window.location.href = "discovery-caregiver.html";
-      return false;
-    }
-
-    return true;
-  }
-
-  function setupToggleChipGroup(groupElement, onChange) {
-    if (!groupElement) return;
-
-    const buttons = Array.from(groupElement.querySelectorAll(".filter-option"));
-
-    buttons.forEach((button) => {
-      button.addEventListener("click", function () {
-        const isPressed = button.getAttribute("aria-pressed") === "true";
-        button.setAttribute("aria-pressed", String(!isPressed));
-        button.classList.toggle("is-active", !isPressed);
-        onChange();
+          onChange();
+        });
       });
-    });
-  }
-
-  function getPressedValues(groupElement) {
-    if (!groupElement) return [];
-
-    return Array.from(
-      groupElement.querySelectorAll('.filter-option[aria-pressed="true"]')
-    ).map((button) => (button.dataset.value || "").toLowerCase());
-  }
-
-  function applyDiscoveryFilters() {
-    const searchInput = document.getElementById("searchInput");
-    const locationFilter = document.getElementById("locationFilter");
-    const locationValue = document.getElementById("locationValue");
-    const rateFilter = document.getElementById("rateFilter");
-    const rateValue = document.getElementById("rateValue");
-    const genderFilter = document.getElementById("genderFilter");
-    const careTypeFilterGroup = document.getElementById("careTypeFilterGroup");
-    const availabilityFilterGroup = document.getElementById("availabilityFilterGroup");
-    const verificationFilter = document.getElementById("verificationFilter");
-    const ratingFilter = document.getElementById("ratingFilter");
-    const profileCards = Array.from(document.querySelectorAll(".profile-card"));
-    const resultsCount = document.getElementById("resultsCount");
-
-    function updateRangeLabels() {
-      if (locationFilter && locationValue) {
-        locationValue.textContent = `Within ${locationFilter.value} km`;
-      }
-
-      if (rateFilter && rateValue) {
-        rateValue.textContent = `$${rateFilter.value}/hr or less`;
-      }
     }
 
-    function filterProfiles() {
-      const searchValue = (searchInput?.value || "").trim().toLowerCase();
-      const maxDistance = locationFilter ? Number(locationFilter.value) : 50;
-      const maxRate = rateFilter ? Number(rateFilter.value) : 75;
-      const genderValue = (genderFilter?.value || "").toLowerCase();
-      const verificationValue = (verificationFilter?.value || "").toLowerCase();
-      const minRating = ratingFilter ? Number(ratingFilter.value) : 1;
+    function getPressedValues(groupElement) {
+      if (!groupElement) return [];
 
-      const selectedCareTypes = getPressedValues(careTypeFilterGroup);
-      const selectedAvailability = getPressedValues(availabilityFilterGroup);
+      return Array.from(
+        groupElement.querySelectorAll('.filter-option[aria-pressed="true"]')
+      ).map((button) => (button.dataset.value || "").toLowerCase());
+    }
 
-      let visibleCount = 0;
+    function getSinglePressedValue(groupElement) {
+      if (!groupElement) return "";
 
-      profileCards.forEach((card) => {
-        const name = card.querySelector(".profile-name")?.textContent.toLowerCase() || "";
-        const meta = card.querySelector(".profile-meta")?.textContent.toLowerCase() || "";
-        const bio = card.querySelector(".profile-bio")?.textContent.toLowerCase() || "";
-        const chips = Array.from(card.querySelectorAll(".chip")).map((chip) =>
-          chip.textContent.toLowerCase()
-        );
+      const activeButton = groupElement.querySelector('.filter-option[aria-pressed="true"]');
+      return (activeButton?.dataset.value || "").toLowerCase();
+    }
 
-        const hourlyRate = Number(
-          (card.querySelector(".profile-price")?.textContent || "").replace(/[^0-9]/g, "")
-        );
+    function applyDiscoveryFilters() {
+      const searchInput = document.getElementById("searchInput");
+      const locationFilter = document.getElementById("locationFilter");
+      const locationValue = document.getElementById("locationValue");
+      const rateFilter = document.getElementById("rateFilter");
+      const rateValue = document.getElementById("rateValue");
 
-        const distance = Number(card.dataset.distance || "999");
-        const rating = Number(card.dataset.rating || "0");
-        const gender = (card.dataset.gender || "").toLowerCase();
-        const verification = (card.dataset.verification || "").toLowerCase();
+      const genderFilterGroup = document.getElementById("genderFilterGroup");
+      const careTypeFilterGroup = document.getElementById("careTypeFilterGroup");
+      const availabilityFilterGroup = document.getElementById("availabilityFilterGroup");
+      const verificationFilterGroup = document.getElementById("verificationFilterGroup");
+      const ratingFilterGroup = document.getElementById("ratingFilterGroup");
 
-        const matchesSearch =
-          !searchValue ||
-          name.includes(searchValue) ||
-          meta.includes(searchValue) ||
-          bio.includes(searchValue) ||
-          chips.some((chip) => chip.includes(searchValue));
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const emptyStateResetBtn = document.getElementById("emptyStateResetBtn");
+      const profileCards = Array.from(document.querySelectorAll(".profile-card"));
+      const resultsCount = document.getElementById("resultsCount");
+      const emptyState = document.getElementById("emptyState");
+      const resultsGrid = document.querySelector(".results-grid");
 
-        const matchesLocation = distance <= maxDistance;
-        const matchesRate = hourlyRate <= maxRate;
-        const matchesGender = !genderValue || gender === genderValue;
-
-        const matchesCareType =
-          !selectedCareTypes.length ||
-          selectedCareTypes.some((value) =>
-            meta.includes(value) ||
-            bio.includes(value) ||
-            chips.some((chip) => chip.includes(value))
-          );
-
-        const matchesAvailability =
-          !selectedAvailability.length ||
-          selectedAvailability.some((value) =>
-            meta.includes(value) ||
-            bio.includes(value) ||
-            chips.some((chip) => chip.includes(value))
-          );
-
-        const matchesVerification =
-          !verificationValue || verification === verificationValue;
-
-        const matchesRating = rating >= minRating;
-
-        const matches =
-          matchesSearch &&
-          matchesLocation &&
-          matchesRate &&
-          matchesGender &&
-          matchesCareType &&
-          matchesAvailability &&
-          matchesVerification &&
-          matchesRating;
-
-        card.hidden = !matches;
-
-        if (matches) {
-          visibleCount += 1;
+      function updateRangeLabels() {
+        if (locationFilter && locationValue) {
+          locationValue.textContent =
+            locationFilter.value === locationFilter.max
+              ? "Any distance"
+              : `Within ${locationFilter.value} km`;
         }
-      });
 
-      if (resultsCount) {
-        resultsCount.textContent = `${visibleCount} ${visibleCount === 1 ? "profile" : "profiles"}`;
+        if (rateFilter && rateValue) {
+          rateValue.textContent =
+            rateFilter.value === rateFilter.max
+              ? "Any hourly rate"
+              : `$${rateFilter.value}/hr or less`;
+        }
       }
-    }
 
-    if (searchInput) {
-      searchInput.addEventListener("input", filterProfiles);
-    }
+      function resetSingleSelectGroup(group) {
+        if (!group) return;
 
-    if (locationFilter) {
-      locationFilter.addEventListener("input", function () {
+        const buttons = Array.from(group.querySelectorAll(".filter-option"));
+
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", "false");
+          button.classList.remove("is-active");
+        });
+      }
+
+      function resetMultiSelectGroup(group) {
+        if (!group) return;
+
+        group.querySelectorAll(".filter-option").forEach((button) => {
+          button.setAttribute("aria-pressed", "false");
+          button.classList.remove("is-active");
+        });
+      }
+
+      function resetFilters() {
+        if (searchInput) {
+          searchInput.value = "";
+        }
+
+        if (locationFilter) {
+          locationFilter.value = locationFilter.max;
+        }
+
+        if (rateFilter) {
+          rateFilter.value = rateFilter.max;
+        }
+
+        resetSingleSelectGroup(genderFilterGroup);
+        resetMultiSelectGroup(careTypeFilterGroup);
+        resetMultiSelectGroup(availabilityFilterGroup);
+        resetSingleSelectGroup(verificationFilterGroup);
+        resetSingleSelectGroup(ratingFilterGroup);
+
         updateRangeLabels();
         filterProfiles();
+      }
+
+      function filterProfiles() {
+        const searchValue = (searchInput?.value || "").trim().toLowerCase();
+        const maxDistance = locationFilter ? Number(locationFilter.value) : 50;
+        const maxRate = rateFilter ? Number(rateFilter.value) : 75;
+
+        const genderValue = getSinglePressedValue(genderFilterGroup);
+        const verificationValue = getSinglePressedValue(verificationFilterGroup);
+        const minRatingValue = getSinglePressedValue(ratingFilterGroup);
+        const minRating = minRatingValue !== "" ? Number(minRatingValue) : 0;
+
+        const selectedCareTypes = getPressedValues(careTypeFilterGroup);
+        const selectedAvailability = getPressedValues(availabilityFilterGroup);
+
+        let visibleCount = 0;
+
+        profileCards.forEach((card) => {
+          const name = card.querySelector(".profile-name")?.textContent.toLowerCase() || "";
+          const meta = card.querySelector(".profile-meta")?.textContent.toLowerCase() || "";
+          const bio = card.querySelector(".profile-bio")?.textContent.toLowerCase() || "";
+          const chips = Array.from(card.querySelectorAll(".chip")).map((chip) =>
+            chip.textContent.toLowerCase()
+          );
+
+          const hourlyRate = Number(
+            (card.querySelector(".profile-price")?.textContent || "").replace(/[^0-9]/g, "")
+          );
+
+          const distance = Number(card.dataset.distance || "999");
+          const rating = Number(card.dataset.rating || "0");
+          const gender = (card.dataset.gender || "").toLowerCase();
+          const verification = (card.dataset.verification || "").toLowerCase();
+
+          const matchesSearch =
+            !searchValue ||
+            name.includes(searchValue) ||
+            meta.includes(searchValue) ||
+            bio.includes(searchValue) ||
+            chips.some((chip) => chip.includes(searchValue));
+
+          const matchesLocation = distance <= maxDistance;
+          const matchesRate = hourlyRate <= maxRate;
+          const matchesGender = !genderValue || gender === genderValue;
+
+          const matchesCareType =
+            !selectedCareTypes.length ||
+            selectedCareTypes.some((value) =>
+              meta.includes(value) ||
+              bio.includes(value) ||
+              chips.some((chip) => chip.includes(value))
+            );
+
+          const matchesAvailability =
+            !selectedAvailability.length ||
+            selectedAvailability.some((value) =>
+              meta.includes(value) ||
+              bio.includes(value) ||
+              chips.some((chip) => chip.includes(value))
+            );
+
+          const matchesVerification =
+            !verificationValue || verification === verificationValue;
+
+          const matchesRating = rating >= minRating;
+
+          const matches =
+            matchesSearch &&
+            matchesLocation &&
+            matchesRate &&
+            matchesGender &&
+            matchesCareType &&
+            matchesAvailability &&
+            matchesVerification &&
+            matchesRating;
+
+          card.hidden = !matches;
+
+          if (matches) {
+            visibleCount += 1;
+          }
+        });
+
+        if (resultsCount) {
+          resultsCount.textContent = `${visibleCount} ${visibleCount === 1 ? "profile" : "profiles"}`;
+        }
+
+        if (emptyState) {
+          emptyState.hidden = visibleCount !== 0;
+        }
+
+        if (resultsGrid) {
+          resultsGrid.hidden = visibleCount === 0;
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", filterProfiles);
+      }
+
+      if (locationFilter) {
+        locationFilter.addEventListener("input", function () {
+          updateRangeLabels();
+          filterProfiles();
+        });
+      }
+
+      if (rateFilter) {
+        rateFilter.addEventListener("input", function () {
+          updateRangeLabels();
+          filterProfiles();
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener("click", resetFilters);
+      }
+
+      if (emptyStateResetBtn) {
+        emptyStateResetBtn.addEventListener("click", resetFilters);
+      }
+
+      setupSingleSelectChipGroup(genderFilterGroup, filterProfiles);
+      setupToggleChipGroup(careTypeFilterGroup, filterProfiles);
+      setupToggleChipGroup(availabilityFilterGroup, filterProfiles);
+      setupSingleSelectChipGroup(verificationFilterGroup, filterProfiles);
+      setupSingleSelectChipGroup(ratingFilterGroup, filterProfiles);
+
+      updateRangeLabels();
+      filterProfiles();
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await wireHeaderAuth({
+        protectedPage: true,
+        loginHref: "login.html",
+        logoutRedirect: "login.html"
       });
-    }
 
-    if (rateFilter) {
-      rateFilter.addEventListener("input", function () {
-        updateRangeLabels();
-        filterProfiles();
-      });
-    }
+      if (!user) return;
 
-    if (genderFilter) {
-      genderFilter.addEventListener("change", filterProfiles);
-    }
+      const allowed = await enforceFamilyAccess();
+      if (!allowed) return;
 
-    if (verificationFilter) {
-      verificationFilter.addEventListener("change", filterProfiles);
-    }
+      const toggle = document.querySelector("[data-theme-toggle]");
+      let theme = initialTheme;
 
-    if (ratingFilter) {
-      ratingFilter.addEventListener("change", filterProfiles);
-    }
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          setTheme(theme);
+        });
+      }
 
-    setupToggleChipGroup(careTypeFilterGroup, filterProfiles);
-    setupToggleChipGroup(availabilityFilterGroup, filterProfiles);
-
-    updateRangeLabels();
-    filterProfiles();
-  }
-
-  document.addEventListener("DOMContentLoaded", async function () {
-    const user = await wireHeaderAuth({
-      protectedPage: true,
-      loginHref: "login.html",
-      logoutRedirect: "login.html"
+      applyDiscoveryFilters();
     });
-
-    if (!user) return;
-
-    const allowed = await enforceFamilyAccess();
-    if (!allowed) return;
-
-    const toggle = document.querySelector("[data-theme-toggle]");
-    let theme = initialTheme;
-
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        theme = theme === "dark" ? "light" : "dark";
-        setTheme(theme);
-      });
-    }
-
-    applyDiscoveryFilters();
-  });
-</script>
+  </script>
 </body>
 </html>
