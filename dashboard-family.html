@@ -212,7 +212,12 @@
       const firstName = profile.first_name || "Family";
       const fullName = [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Family profile";
 
-      const careNeeds = Array.isArray(profile.care_needs) ? profile.care_needs : [];
+      // care_needs is text[] in your schema
+      let careNeeds = [];
+      if (Array.isArray(profile.care_needs)) {
+        careNeeds = profile.care_needs;
+      }
+
       const interests = Array.isArray(profile.interests) ? profile.interests : [];
       const availability = Array.isArray(profile.availability) ? profile.availability : [];
       const activeAvailability = availability.filter((entry) => entry && entry.enabled);
@@ -238,31 +243,10 @@
         verified: "Verified"
       };
 
-      const mockMatches = [
-        {
-          name: "Maya L.",
-          fit: "92% match",
-          summary: "Experienced with after-school support and evening routines."
-        },
-        {
-          name: "Jordan P.",
-          fit: "88% match",
-          summary: "Flexible weekday schedule with respite care experience."
-        }
-      ];
-
-      const recentMessages = [
-        {
-          name: "Maya L.",
-          preview: "Thanks for sharing your care schedule. I’m available Thursday evening.",
-          time: "18 min ago"
-        },
-        {
-          name: "Care2Match team",
-          preview: "Your family profile is visible to eligible caregivers.",
-          time: "Yesterday"
-        }
-      ];
+      // No fake matches or messages; counts based on real data only
+      const matchesCount = 0;      // replace later with real query when you have a matches table
+      const messagesCount = 0;     // replace later with real messages count
+      const bookingsCount = 0;     // replace later with real bookings count
 
       const needsAttention = [];
       if (!profile.profile_photo_path) needsAttention.push("Add a household profile photo");
@@ -274,9 +258,10 @@
 
       const nextBooking = {
         title: "Discovery and caregiver outreach",
-        subtitle: mockMatches.length
-          ? `You currently have ${mockMatches.length} strong potential caregiver matches to review.`
-          : "Finish your family profile details to improve caregiver matching."
+        subtitle:
+          matchesCount > 0
+            ? `You currently have ${matchesCount} strong potential caregiver matches to review.`
+            : "Finish your family profile details to improve caregiver matching."
       };
 
       app.innerHTML = `
@@ -337,7 +322,7 @@
                   </div>
                   <div class="stat-card">
                     <div class="stat-label">Potential matches</div>
-                    <div class="stat-value">${mockMatches.length}</div>
+                    <div class="stat-value">${matchesCount}</div>
                   </div>
                 </div>
               </article>
@@ -402,24 +387,19 @@
                 <div class="panel-header">
                   <div>
                     <h2>Matches</h2>
-                    <p class="muted mt-8">A first version of potential caregivers your family can review.</p>
+                    <p class="muted mt-8">Potential caregivers your family can review.</p>
                   </div>
-                  <span class="chip">${mockMatches.length} matches</span>
+                  <span class="chip">${matchesCount} matches</span>
                 </div>
 
                 ${
-                  mockMatches.length
+                  matchesCount > 0
                     ? `
                       <div class="card-list">
-                        ${mockMatches.map((match) => `
-                          <div class="booking-card">
-                            <div class="booking-top">
-                              <div class="booking-name">${escapeHtml(match.name)}</div>
-                              <span class="chip success">${escapeHtml(match.fit)}</span>
-                            </div>
-                            <div class="muted">${escapeHtml(match.summary)}</div>
-                          </div>
-                        `).join("")}
+                        <!-- Real matches will be rendered here once you add the matching logic -->
+                        <div class="empty-state">
+                          Caregiver matches will appear here once matching is connected.
+                        </div>
                       </div>
                     `
                     : `
@@ -436,20 +416,25 @@
                     <h2>Messages</h2>
                     <p class="muted mt-8">Recent conversations and family-side updates.</p>
                   </div>
-                  <span class="chip">${recentMessages.length} threads</span>
+                  <span class="chip">${messagesCount} threads</span>
                 </div>
 
-                <div class="card-list">
-                  ${recentMessages.map((message) => `
-                    <div class="message-card">
-                      <div class="message-top">
-                        <div class="message-name">${escapeHtml(message.name)}</div>
-                        <span class="muted">${escapeHtml(message.time)}</span>
+                ${
+                  messagesCount > 0
+                    ? `
+                      <div class="card-list">
+                        <!-- Real messages will be rendered here once you connect your messages table -->
+                        <div class="empty-state">
+                          Messages will appear here once your messaging flow is connected.
+                        </div>
                       </div>
-                      <div class="muted">${escapeHtml(message.preview)}</div>
-                    </div>
-                  `).join("")}
-                </div>
+                    `
+                    : `
+                      <div class="empty-state">
+                        Messages will appear here once your messaging flow is connected.
+                      </div>
+                    `
+                }
               </article>
             </div>
 
@@ -602,9 +587,22 @@
                   </div>
                 </div>
 
-                <div class="empty-state">
-                  Booking requests and confirmed care sessions will appear here once your bookings flow is connected.
-                </div>
+                ${
+                  bookingsCount > 0
+                    ? `
+                      <div class="card-list">
+                        <!-- Real bookings will be rendered here once you connect your bookings table -->
+                        <div class="empty-state">
+                          Bookings will appear here once your bookings flow is connected.
+                        </div>
+                      </div>
+                    `
+                    : `
+                      <div class="empty-state">
+                        Booking requests and confirmed care sessions will appear here once your bookings flow is connected.
+                      </div>
+                    `
+                }
               </article>
 
               ${

@@ -11,7 +11,7 @@
   <a href="#mainContent" class="skip-link">Skip to content</a>
 
   <header class="topbar">
-    <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
+    <a href="#" class="brand brand-link" aria-label="Care2Match home">
       <span class="brand-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
           <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
@@ -26,7 +26,7 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-      <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
+      <a class="ghost-btn btn-link" href="login.html">Log in</a>
     </div>
   </header>
 
@@ -108,9 +108,7 @@
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
     const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
-  </script>
 
-  <script>
     function createThemeToggleMarkup(mode) {
       return mode === "dark"
         ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
@@ -129,110 +127,35 @@
     const initialTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     setTheme(initialTheme);
 
-    async function getCurrentUserSafe() {
+    (async function redirectIfLoggedIn() {
       try {
-        const { data: { user }, error } = await supabaseClient.auth.getUser();
-        if (error) {
-          console.error("Auth lookup error:", error);
-          return null;
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (!user) {
+          // Not logged in: show landing page as normal
+          return;
         }
-        return user || null;
-      } catch (error) {
-        console.error("Auth lookup failed:", error);
-        return null;
-      }
-    }
 
-    function setStatusMessage(message) {
-      const status = document.getElementById("appStatus");
-      if (status) status.textContent = message;
-    }
+        // Logged in: send to appropriate dashboard
+        const { data: profile } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single();
 
-    async function wireHeaderAuth(options = {}) {
-      const {
-        protectedPage = false,
-        loginHref = "login.html",
-        logoutRedirect = "login.html"
-      } = options;
-
-      const authBtn = document.getElementById("authActionBtn");
-      const brandLink = document.getElementById("brandLink");
-
-      const user = await getCurrentUserSafe();
-
-      if (protectedPage && !user) {
-        window.location.href = loginHref;
-        return null;
-      }
-
-      if (authBtn) {
-        if (user) {
-          authBtn.textContent = "Log out";
-          authBtn.setAttribute("href", "#");
-          authBtn.setAttribute("role", "button");
-          authBtn.onclick = async function (event) {
-            event.preventDefault();
-            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
-
-            if (error) {
-              console.error("Logout error:", error);
-              setStatusMessage("We could not log you out. Please try again.");
-              return;
-            }
-
-            setStatusMessage("You have been logged out.");
-            window.location.href = logoutRedirect;
-          };
+        if (profile?.role === "family") {
+          window.location.replace("dashboard-family.html");
+        } else if (profile?.role === "caregiver") {
+          window.location.replace("dashboard-caregiver.html");
         } else {
-          authBtn.textContent = "Log in";
-          authBtn.setAttribute("href", loginHref);
-          authBtn.removeAttribute("role");
-          authBtn.onclick = null;
+          // Fallback if role missing
+          window.location.replace("login.html");
         }
+      } catch (e) {
+        // If anything fails, just leave user on landing page
       }
+    })();
 
-      if (brandLink) {
-        brandLink.addEventListener("click", async function (event) {
-          event.preventDefault();
-
-          const currentUser = await getCurrentUserSafe();
-
-          if (!currentUser) {
-            window.location.href = "index.html";
-            return;
-          }
-
-          const { data: roleProfile, error: profileLookupError } = await supabaseClient
-            .from("profiles")
-            .select("role")
-            .eq("id", currentUser.id)
-            .maybeSingle();
-
-          if (profileLookupError || !roleProfile) {
-            window.location.href = "index.html";
-            return;
-          }
-
-          if (roleProfile.role === "caregiver") {
-            window.location.href = "dashboard-caregiver.html";
-          } else if (roleProfile.role === "family") {
-            window.location.href = "dashboard-family.html";
-          } else {
-            window.location.href = "index.html";
-          }
-        });
-      }
-
-      return user;
-    }
-
-    document.addEventListener("DOMContentLoaded", async function () {
-      await wireHeaderAuth({
-        protectedPage: false,
-        loginHref: "login.html",
-        logoutRedirect: "login.html"
-      });
-
+    document.addEventListener("DOMContentLoaded", function () {
       const toggle = document.querySelector("[data-theme-toggle]");
       let theme = initialTheme;
 

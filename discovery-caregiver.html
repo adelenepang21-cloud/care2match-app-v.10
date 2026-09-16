@@ -172,7 +172,7 @@
       <div class="results-head">
         <div>
           <h2 class="results-title">Available families</h2>
-          <p class="results-subtext">A sample view of families seeking caregiver support.</p>
+          <p class="results-subtext">Families seeking caregiver support.</p>
         </div>
         <div class="results-count" id="resultsCount">0 families</div>
       </div>
@@ -182,7 +182,7 @@
       </div>
 
       <p class="mini-note">
-        This is a sample view. In the full app, this page would show families whose needs match your skills and availability.
+        This page shows families whose needs may match your skills and availability.
       </p>
     </section>
   </main>
@@ -302,7 +302,8 @@
       const { data: allFamilies, error } = await supabaseClient
         .from("profiles")
         .select("*")
-        .eq("role", "family");
+        .eq("role", "family")
+        .eq("onboarding_complete", true);
 
       if (error || !allFamilies) {
         console.error("Error loading families:", error);
@@ -314,13 +315,29 @@
         const displayName =
           [p.first_name, p.last_name].filter(Boolean).join(" ") || "Family";
 
-        let rating = 0;
-        if (p.ratings_summary && typeof p.ratings_summary.average === "number") {
-          rating = p.ratings_summary.average;
+        // Use ratings_summary.average; can be null if no reviews
+        let averageRating = null;
+        let reviewCount = 0;
+
+        if (
+          p.ratings_summary &&
+          typeof p.ratings_summary.average === "number" &&
+          !Number.isNaN(p.ratings_summary.average)
+        ) {
+          averageRating = p.ratings_summary.average;
         }
 
+        if (
+          p.ratings_summary &&
+          typeof p.ratings_summary.count === "number"
+        ) {
+          reviewCount = p.ratings_summary.count;
+        }
+
+        // care_needs is text[] in your schema
         const careNeeds = Array.isArray(p.care_needs) ? p.care_needs : [];
 
+        // availability is jsonb array of day objects
         let availability = [];
         if (p.availability) {
           if (Array.isArray(p.availability)) {
@@ -341,7 +358,8 @@
           careNeeds,
           availability,
           verified,
-          rating,
+          averageRating,
+          reviewCount,
           hourlyRate
         };
       });
@@ -361,7 +379,6 @@
         const card = document.createElement("article");
         card.className = "profile-card";
         card.dataset.id = f.id;
-        card.dataset.rating = f.rating;
         card.dataset.verification = f.verified ? "verified" : "not verified";
 
         const initials = f.name
@@ -377,6 +394,12 @@
 
         const availText = f.availability.slice(0, 2).join(" · ");
 
+        // Rating display: show “No reviews yet” if averageRating is null
+        const ratingMarkup =
+          f.averageRating === null
+            ? "No reviews yet"
+            : `★ ${f.averageRating.toFixed(1)} (${f.reviewCount})`;
+
         card.innerHTML = `
           <div class="profile-top">
             <div class="profile-avatar" aria-hidden="true">${initials}</div>
@@ -389,7 +412,7 @@
               </h3>
 
               <div class="profile-meta-row">
-                <span class="profile-rating">★ ${f.rating.toFixed(1)}</span>
+                <span class="profile-rating">${ratingMarkup}</span>
                 <span class="profile-meta-separator">·</span>
                 <span class="profile-location">${escapeHtml(f.location || "Unknown location")}</span>
               </div>
