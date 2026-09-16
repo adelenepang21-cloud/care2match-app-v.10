@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Caregiver Discovery</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <header class="topbar">
+    <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
+    </div>
+  </header>
+
+  <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="mainContent" class="discovery-shell">
+    <section class="discovery-hero">
+      <div class="discovery-eyebrow">Caregiver discovery</div>
+      <h1 class="discovery-title">Find families whose needs match your skills.</h1>
+      <p class="discovery-subtext">
+        Search by location, compare schedules and rates, and narrow the list by care needs, availability, and verification status.
+      </p>
+    </section>
+
+    <section class="toolbar-card">
+      <details class="filters-panel" open>
+        <summary class="filters-summary">
+          <div>
+            <h2 class="toolbar-title">Search and filter</h2>
+            <p class="toolbar-subtext">Expand to refine the family list.</p>
+          </div>
+          <span class="filters-summary-icon" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="filters-panel-body">
+          <div class="filters-grid">
+            <div class="field">
+              <label class="sr-only" for="searchInput">Search families</label>
+              <input
+                id="searchInput"
+                class="search-input"
+                type="search"
+                placeholder="Search by family name, location, or care needs"
+              />
+            </div>
+
+            <div class="field">
+              <label for="locationFilter">Maximum distance</label>
+              <div class="range-field">
+                <input
+                  id="locationFilter"
+                  class="rate-range"
+                  type="range"
+                  min="1"
+                  max="50"
+                  step="1"
+                  value="50"
+                />
+                <div class="range-value" id="locationValue">Any distance</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rateFilter">Minimum hourly rate</label>
+              <div class="range-field">
+                <input
+                  id="rateFilter"
+                  class="rate-range"
+                  type="range"
+                  min="15"
+                  max="75"
+                  step="1"
+                  value="15"
+                />
+                <div class="range-value" id="rateValue">$15/hr or more</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="careTypeFilterLabel">Care needs</div>
+              <div
+                class="filter-chip-group"
+                id="careTypeFilterGroup"
+                role="group"
+                aria-labelledby="careTypeFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="after-school" aria-pressed="false">After-school care</button>
+                <button type="button" class="filter-option" data-value="respite" aria-pressed="false">Respite care</button>
+                <button type="button" class="filter-option" data-value="routine" aria-pressed="false">Routine support</button>
+                <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight care</button>
+                <button type="button" class="filter-option" data-value="special needs" aria-pressed="false">Special needs support</button>
+                <button type="button" class="filter-option" data-value="mobility" aria-pressed="false">Mobility assistance</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="availabilityFilterLabel">Family schedule</div>
+              <div
+                class="filter-chip-group"
+                id="availabilityFilterGroup"
+                role="group"
+                aria-labelledby="availabilityFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="mornings" aria-pressed="false">Mornings</button>
+                <button type="button" class="filter-option" data-value="afternoons" aria-pressed="false">Afternoons</button>
+                <button type="button" class="filter-option" data-value="evenings" aria-pressed="false">Evenings</button>
+                <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight</button>
+                <button type="button" class="filter-option" data-value="weekdays" aria-pressed="false">Weekdays</button>
+                <button type="button" class="filter-option" data-value="weekends" aria-pressed="false">Weekends</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="verificationFilterLabel">Family verification</div>
+              <div
+                class="filter-chip-group"
+                id="verificationFilterGroup"
+                role="group"
+                aria-labelledby="verificationFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="" aria-pressed="false">Any verification</button>
+                <button type="button" class="filter-option" data-value="verified" aria-pressed="false">Verified</button>
+                <button type="button" class="filter-option" data-value="not verified" aria-pressed="false">Not verified</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="filter-group-label" id="ratingFilterLabel">Minimum family rating</div>
+              <div
+                class="filter-chip-group"
+                id="ratingFilterGroup"
+                role="group"
+                aria-labelledby="ratingFilterLabel"
+              >
+                <button type="button" class="filter-option" data-value="" aria-pressed="false">Any rating</button>
+                <button type="button" class="filter-option" data-value="1" aria-pressed="false">1+ star</button>
+                <button type="button" class="filter-option" data-value="2" aria-pressed="false">2+ stars</button>
+                <button type="button" class="filter-option" data-value="3" aria-pressed="false">3+ stars</button>
+                <button type="button" class="filter-option" data-value="4" aria-pressed="false">4+ stars</button>
+                <button type="button" class="filter-option" data-value="5" aria-pressed="false">5 stars only</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters-actions">
+            <button type="button" class="ghost-btn" id="resetFiltersBtn">Reset filters</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="section-card">
+      <div class="results-head">
+        <div>
+          <h2 class="results-title">Available families</h2>
+          <p class="results-subtext">A sample view of families seeking caregiver support.</p>
+        </div>
+        <div class="results-count" id="resultsCount">0 families</div>
+      </div>
+
+      <div class="results-grid" id="resultsGrid">
+        <!-- Families will be injected here by JS -->
+      </div>
+
+      <p class="mini-note">
+        This is a sample view. In the full app, this page would show families whose needs match your skills and availability.
+      </p>
+    </section>
+  </main>
+
+  <!-- Bottom navigation -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-grid">
+      <a class="bottom-tab" href="discovery-caregiver.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Discovery</span>
+      </a>
+
+      <a class="bottom-tab" href="community.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
+          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
+          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
+          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
+        </svg>
+        <span>Community</span>
+      </a>
+
+      <a class="bottom-tab" href="bookings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+        </svg>
+        <span>Bookings</span>
+      </a>
+
+      <a class="bottom-tab" href="messages.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Messages</span>
+      </a>
+
+      <a class="bottom-tab" href="dashboard-caregiver.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        storage: localStorage,
+        detectSessionInUrl: true
+      }
+    });
+
+    async function getCurrentUserSafe() {
+      try {
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
+        if (error) {
+          console.error("Auth lookup error:", error);
+          return null;
+        }
+        return user || null;
+      } catch (error) {
+        console.error("Auth lookup failed:", error);
+        return null;
+      }
+    }
+
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) status.textContent = message;
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      // Wire auth button
+      (async function ensureAuthButtonState() {
+        const authActionBtn = document.getElementById("authActionBtn");
+        if (!authActionBtn) return;
+
+        const user = await getCurrentUserSafe();
+        if (user) {
+          authActionBtn.textContent = "Log out";
+          authActionBtn.setAttribute("href", "#");
+          authActionBtn.setAttribute("role", "button");
+          authActionBtn.onclick = async function (event) {
+            event.preventDefault();
+            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+            if (error) {
+              console.error("Logout error:", error);
+              setStatusMessage("We could not log you out. Please try again.");
+              return;
+            }
+            setStatusMessage("You have been logged out.");
+            window.location.href = "login.html";
+          };
+        } else {
+          authActionBtn.textContent = "Log in";
+          authActionBtn.setAttribute("href", "login.html");
+          authActionBtn.removeAttribute("role");
+          authActionBtn.onclick = null;
+        }
+      })();
+
+      // Fetch real family profiles
+      const { data: allFamilies, error } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("role", "family");
+
+      if (error || !allFamilies) {
+        console.error("Error loading families:", error);
+        document.getElementById("resultsCount").textContent = "0 families";
+        return;
+      }
+
+      const families = allFamilies.map((p) => {
+        const displayName =
+          [p.first_name, p.last_name].filter(Boolean).join(" ") || "Family";
+
+        let rating = 0;
+        if (p.ratings_summary && typeof p.ratings_summary.average === "number") {
+          rating = p.ratings_summary.average;
+        }
+
+        const careNeeds = Array.isArray(p.care_needs) ? p.care_needs : [];
+
+        let availability = [];
+        if (p.availability) {
+          if (Array.isArray(p.availability)) {
+            availability = p.availability;
+          } else if (typeof p.availability === "object") {
+            availability = Object.values(p.availability).flat();
+          }
+        }
+
+        const verified = p.identity_status === "verified";
+        const hourlyRate = p.hourly_rate ? Number(p.hourly_rate) : 0;
+
+        return {
+          id: p.id,
+          name: displayName,
+          location: p.location || "",
+          bio: p.bio || "",
+          careNeeds,
+          availability,
+          verified,
+          rating,
+          hourlyRate
+        };
+      });
+
+      const grid = document.getElementById("resultsGrid");
+      const countEl = document.getElementById("resultsCount");
+
+      grid.innerHTML = "";
+      countEl.textContent = `${families.length} famil${families.length === 1 ? "y" : "ies"}`;
+
+      if (families.length === 0) {
+        grid.innerHTML = '<p class="muted">No families yet.</p>';
+        return;
+      }
+
+      families.forEach((f) => {
+        const card = document.createElement("article");
+        card.className = "profile-card";
+        card.dataset.id = f.id;
+        card.dataset.rating = f.rating;
+        card.dataset.verification = f.verified ? "verified" : "not verified";
+
+        const initials = f.name
+          .split(" ")
+          .map((s) => s[0])
+          .slice(0, 2)
+          .join("")
+          .toUpperCase();
+
+        const careChips = f.careNeeds
+          .map((n) => `<span class="chip">${escapeHtml(n)}</span>`)
+          .join("");
+
+        const availText = f.availability.slice(0, 2).join(" · ");
+
+        card.innerHTML = `
+          <div class="profile-top">
+            <div class="profile-avatar" aria-hidden="true">${initials}</div>
+
+            <div>
+              <h3 class="profile-name">
+                <a class="profile-name-link" href="profile-family.html?id=${f.id}">${escapeHtml(f.name)}</a>
+                <span class="profile-pronouns">(they/them)</span>
+                ${f.verified ? '<span class="profile-verified" aria-hidden="true">✓</span>' : ""}
+              </h3>
+
+              <div class="profile-meta-row">
+                <span class="profile-rating">★ ${f.rating.toFixed(1)}</span>
+                <span class="profile-meta-separator">·</span>
+                <span class="profile-location">${escapeHtml(f.location || "Unknown location")}</span>
+              </div>
+
+              <p class="profile-meta">Availability: ${escapeHtml(availText)}</p>
+            </div>
+
+            ${f.hourlyRate ? `<div class="profile-price">$${f.hourlyRate}/hr</div>` : ""}
+          </div>
+
+          <p class="profile-bio">${escapeHtml(f.bio)}</p>
+
+          <div class="profile-section-label">Care needs</div>
+          <div class="chips-wrap">${careChips}</div>
+
+          <div class="profile-actions">
+            <a class="primary-btn btn-link" href="messages.html">Message</a>
+            <a class="secondary-btn btn-link" href="bookings.html">Start booking</a>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+
+  <script src="discovery.js"></script>
+</body>
+</html>

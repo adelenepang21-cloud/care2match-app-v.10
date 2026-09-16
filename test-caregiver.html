@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Caregiver Test</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Force bottom nav visibility for this test page */
+    body {
+      padding-bottom: 96px;
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      display: block !important;
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+  <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="brand brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match (test)</span>
+    </a>
+
+    <div class="topbar-actions">
+      <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
+    </div>
+  </header>
+
+  <main class="app-shell" id="mainContent">
+    <section class="page-head">
+      <div class="eyebrow">Caregiver test page</div>
+      <h1>Caregiver auth + nav test</h1>
+      <p class="page-subtext">
+        This page only checks: (1) is the bottom nav visible, and (2) does the header button show the correct state.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>What to check</h2>
+      <ul>
+        <li>Is the bottom navigation bar visible at the bottom of the screen?</li>
+        <li>When you are logged in, does the top‑right button say “Log out”?</li>
+        <li>When you are logged out, does it say “Log in”?</li>
+      </ul>
+      <p class="muted">
+        Please also open DevTools → Console and tell me any red errors you see.
+      </p>
+    </section>
+  </main>
+
+  <!-- Bottom navigation -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-grid">
+      <a class="bottom-tab" href="discovery-caregiver.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Discovery</span>
+      </a>
+
+      <a class="bottom-tab" href="community.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
+          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
+          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
+          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
+        </svg>
+        <span>Community</span>
+      </a>
+
+      <a class="bottom-tab" href="bookings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+        </svg>
+        <span>Bookings</span>
+      </a>
+
+      <a class="bottom-tab" href="messages.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Messages</span>
+      </a>
+
+      <a class="bottom-tab active" href="test-caregiver.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        storage: localStorage,
+        detectSessionInUrl: true
+      }
+    });
+
+    async function getCurrentUserSafe() {
+      try {
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
+        if (error) {
+          console.error("Auth lookup error:", error);
+          return null;
+        }
+        return user || null;
+      } catch (error) {
+        console.error("Auth lookup failed:", error);
+        return null;
+      }
+    }
+
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) status.textContent = message;
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const authActionBtn = document.getElementById("authActionBtn");
+
+      // Determine and set auth button state
+      (async function ensureAuthButtonState() {
+        if (!authActionBtn) {
+          console.warn("authActionBtn not found on test page.");
+          return;
+        }
+
+        const user = await getCurrentUserSafe();
+        if (user) {
+          authActionBtn.textContent = "Log out";
+          authActionBtn.setAttribute("href", "#");
+          authActionBtn.setAttribute("role", "button");
+          authActionBtn.onclick = async function (event) {
+            event.preventDefault();
+            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+            if (error) {
+              console.error("Logout error:", error);
+              setStatusMessage("We could not log you out. Please try again.");
+              return;
+            }
+            setStatusMessage("You have been logged out.");
+            window.location.href = "login.html";
+          };
+        } else {
+          authActionBtn.textContent = "Log in";
+          authActionBtn.setAttribute("href", "login.html");
+          authActionBtn.removeAttribute("role");
+          authActionBtn.onclick = null;
+        }
+      })();
+    });
+  </script>
+</body>
+</html>
