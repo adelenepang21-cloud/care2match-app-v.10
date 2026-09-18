@@ -710,19 +710,76 @@
           reviewCount = p.ratings_summary.count;
         }
 
-        // care_types is jsonb array in your CSV
         const careTypes = Array.isArray(p.care_types_provided)
           ? p.care_types_provided
           : [];
 
-        // availability is jsonb array of day objects
-        let availability = [];
-        if (p.availability) {
-          if (Array.isArray(p.availability)) {
-            availability = p.availability;
-          } else if (typeof p.availability === "object") {
-            availability = Object.values(p.availability).flat();
+        // Helper: classify a shift into time-of-day labels
+        function getTimeLabels(start, end) {
+          function toMinutes(t) {
+            const [h, m] = t.split(":").map(Number);
+            return h * 60 + (m || 0);
           }
+
+          const s = toMinutes(start);
+          const e = toMinutes(end);
+          const labels = new Set();
+
+          const isOvernightSpan = e <= s;
+
+          const morningStart = 5 * 60;   // 05:00
+          const morningEnd = 12 * 60;    // 12:00
+          const afternoonStart = 12 * 60;
+          const afternoonEnd = 17 * 60;  // 17:00
+          const eveningStart = 17 * 60;
+          const eveningEnd = 22 * 60;    // 22:00
+          const nightStart = 22 * 60;
+
+          if (isOvernightSpan) {
+            labels.add("Overnight");
+            if (s < eveningEnd) labels.add("Evenings");
+            if (e > morningStart && e <= morningEnd) labels.add("Mornings");
+          } else {
+            if (s < afternoonStart && e > morningStart) labels.add("Mornings");
+            if (s < eveningStart && e > afternoonStart) labels.add("Afternoons");
+            if (s < nightStart && e > eveningStart) labels.add("Evenings");
+            if (s >= nightStart || e <= morningEnd) labels.add("Overnight");
+          }
+
+          return Array.from(labels);
+        }
+
+        // Group availability into weekdays vs weekends
+        const weekdayDays = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+        const weekendDays = ["saturday", "sunday"];
+
+        const weekdayTimes = new Set();
+        const weekendTimes = new Set();
+
+        if (p.availability && Array.isArray(p.availability)) {
+          p.availability
+            .filter((d) => d && d.day && d.enabled === true && d.start && d.end)
+            .forEach((d) => {
+              const dayLower = (d.day || "").toLowerCase();
+              const times = getTimeLabels(d.start, d.end);
+
+              if (weekdayDays.includes(dayLower)) {
+                times.forEach((t) => weekdayTimes.add(t));
+              } else if (weekendDays.includes(dayLower)) {
+                times.forEach((t) => weekendTimes.add(t));
+              }
+            });
+        }
+
+        const weekdayArr = Array.from(weekdayTimes);
+        const weekendArr = Array.from(weekendTimes);
+
+        const availabilityLabels = [];
+        if (weekdayArr.length) {
+          availabilityLabels.push(`Weekdays: ${weekdayArr.join(", ")}`);
+        }
+        if (weekendArr.length) {
+          availabilityLabels.push(`Weekends: ${weekendArr.join(", ")}`);
         }
 
         const verified = p.identity_status === "verified";
@@ -735,7 +792,7 @@
           location: p.location || "",
           bio: p.bio || "",
           careTypes,
-          availability,
+          availabilityLabels,
           verified,
           averageRating,
           reviewCount,
@@ -760,7 +817,7 @@
           card.dataset.id = c.id;
           card.dataset.verification = c.verified ? "verified" : "not verified";
           card.dataset.gender = c.gender || "";
-          card.dataset.distance = "0"; // placeholder; you can compute later if needed
+          card.dataset.distance = "0";
 
           const initials = c.name
             .split(" ")
@@ -773,7 +830,10 @@
             .map((t) => `<span class="chip">${escapeHtml(t)}</span>`)
             .join("");
 
-          const availText = c.availability.slice(0, 2).join(" · ");
+          const availText =
+            c.availabilityLabels.length > 0
+              ? c.availabilityLabels.join(" · ")
+              : "Not specified";
 
           const ratingMarkup =
             c.averageRating === null
@@ -821,7 +881,6 @@
       const profileCards = Array.from(resultsGrid.querySelectorAll(".profile-card"));
       const { filterProfiles, resetFilters } = applyDiscoveryFilters(profileCards);
 
-      // Wire empty state reset to same reset
       document.getElementById("emptyStateResetBtn")?.addEventListener("click", resetFilters);
     });
 
