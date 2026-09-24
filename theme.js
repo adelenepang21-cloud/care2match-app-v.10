@@ -2,7 +2,6 @@
   const STORAGE_KEY = "care2match-theme";
   const html = document.documentElement;
 
-  // Apply saved theme immediately (call this as early as possible)
   const saved = localStorage.getItem(STORAGE_KEY);
   const initial = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   html.setAttribute("data-theme", initial);
@@ -26,11 +25,9 @@
     }
   }
 
-  // Ensure icon matches current theme
   const current = html.getAttribute("data-theme") || initial;
   setTheme(current);
 
-  // Click handler for toggle button
   document.addEventListener("DOMContentLoaded", function () {
     const toggle = document.querySelector("[data-theme-toggle]");
     if (!toggle) return;

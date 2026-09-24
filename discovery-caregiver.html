@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <script src="theme.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Caregiver Discovery</title>
@@ -34,7 +35,7 @@
 
   <main id="mainContent" class="discovery-shell">
     <section class="discovery-hero">
-      <div class="discovery-eyebrow">Caregiver discovery</div>
+      <div class="discovery-eyebrow">Discover Families</div>
       <h1 class="discovery-title">Find families whose needs match your skills.</h1>
       <p class="discovery-subtext">
         Search by location, compare schedules and rates, and narrow the list by care needs, availability, and verification status.
@@ -64,7 +65,7 @@
             </div>
 
             <div class="field">
-              <label for="locationFilter">Maximum distance</label>
+              <label for="locationFilter">Maximum Distance</label>
               <div class="range-field">
                 <input
                   id="locationFilter"
@@ -75,12 +76,12 @@
                   step="1"
                   value="50"
                 />
-                <div class="range-value" id="locationValue">Any distance</div>
+                <div class="range-value" id="locationValue">Any Distance</div>
               </div>
             </div>
 
             <div class="field">
-              <label for="rateFilter">Minimum hourly rate</label>
+              <label for="rateFilter">Minimum Hourly Budget</label>
               <div class="range-field">
                 <input
                   id="rateFilter"
@@ -96,24 +97,24 @@
             </div>
 
             <div class="field">
-              <div class="filter-group-label" id="careTypeFilterLabel">Care needs</div>
+              <div class="filter-group-label" id="careTypeFilterLabel">Care Needs</div>
               <div
                 class="filter-chip-group"
                 id="careTypeFilterGroup"
                 role="group"
                 aria-labelledby="careTypeFilterLabel"
               >
-                <button type="button" class="filter-option" data-value="after-school" aria-pressed="false">After-school care</button>
-                <button type="button" class="filter-option" data-value="respite" aria-pressed="false">Respite care</button>
-                <button type="button" class="filter-option" data-value="routine" aria-pressed="false">Routine support</button>
-                <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight care</button>
-                <button type="button" class="filter-option" data-value="special needs" aria-pressed="false">Special needs support</button>
-                <button type="button" class="filter-option" data-value="mobility" aria-pressed="false">Mobility assistance</button>
+                <button type="button" class="filter-option" data-value="after-school" aria-pressed="false">After-school Care</button>
+                <button type="button" class="filter-option" data-value="respite" aria-pressed="false">Respite Care</button>
+                <button type="button" class="filter-option" data-value="routine" aria-pressed="false">Routine Support</button>
+                <button type="button" class="filter-option" data-value="overnight" aria-pressed="false">Overnight Care</button>
+                <button type="button" class="filter-option" data-value="special needs" aria-pressed="false">Special Needs Support</button>
+                <button type="button" class="filter-option" data-value="mobility" aria-pressed="false">Mobility Assistance</button>
               </div>
             </div>
 
             <div class="field">
-              <div class="filter-group-label" id="availabilityFilterLabel">Family schedule</div>
+              <div class="filter-group-label" id="availabilityFilterLabel">Availability</div>
               <div
                 class="filter-chip-group"
                 id="availabilityFilterGroup"
@@ -129,40 +130,45 @@
               </div>
             </div>
 
-            <div class="field">
-              <div class="filter-group-label" id="verificationFilterLabel">Family verification</div>
-              <div
-                class="filter-chip-group"
-                id="verificationFilterGroup"
-                role="group"
-                aria-labelledby="verificationFilterLabel"
-              >
-                <button type="button" class="filter-option" data-value="" aria-pressed="false">Any verification</button>
-                <button type="button" class="filter-option" data-value="verified" aria-pressed="false">Verified</button>
-                <button type="button" class="filter-option" data-value="not verified" aria-pressed="false">Not verified</button>
+            <!-- Verification + Rating on same row -->
+            <div class="field" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div>
+                <div class="filter-group-label" id="verificationFilterLabel">Identity Verification</div>
+                <div
+                  class="filter-chip-group"
+                  id="verificationFilterGroup"
+                  role="group"
+                  aria-labelledby="verificationFilterLabel"
+                >
+                  <button type="button" class="filter-option" data-value="" aria-pressed="false">Any</button>
+                  <button type="button" class="filter-option" data-value="verified" aria-pressed="false">Verified</button>
+                  <button type="button" class="filter-option" data-value="not verified" aria-pressed="false">Not Verified</button>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <div class="filter-group-label" id="ratingFilterLabel">Minimum family rating</div>
-              <div
-                class="filter-chip-group"
-                id="ratingFilterGroup"
-                role="group"
-                aria-labelledby="ratingFilterLabel"
-              >
-                <button type="button" class="filter-option" data-value="" aria-pressed="false">Any rating</button>
-                <button type="button" class="filter-option" data-value="1" aria-pressed="false">1+ star</button>
-                <button type="button" class="filter-option" data-value="2" aria-pressed="false">2+ stars</button>
-                <button type="button" class="filter-option" data-value="3" aria-pressed="false">3+ stars</button>
-                <button type="button" class="filter-option" data-value="4" aria-pressed="false">4+ stars</button>
-                <button type="button" class="filter-option" data-value="5" aria-pressed="false">5 stars only</button>
+              <div>
+                <div class="filter-group-label" id="ratingFilterLabel">Minimum Rating</div>
+                <div
+                  class="filter-chip-group"
+                  id="ratingFilterGroup"
+                  role="group"
+                  aria-labelledby="ratingFilterLabel"
+                >
+                  <button type="button" class="filter-option" data-value="" aria-pressed="false">Any</button>
+                  <button type="button" class="filter-option" data-value="1" aria-pressed="false">1+</button>
+                  <button type="button" class="filter-option" data-value="2" aria-pressed="false">2+</button>
+                  <button type="button" class="filter-option" data-value="3" aria-pressed="false">3+</button>
+                  <button type="button" class="filter-option" data-value="4" aria-pressed="false">4+</button>
+                  <button type="button" class="filter-option" data-value="5" aria-pressed="false">5</button>
+                </div>
               </div>
             </div>
+            <!-- End Verification + Rating row -->
+
           </div>
 
           <div class="filters-actions">
-            <button type="button" class="ghost-btn" id="resetFiltersBtn">Reset filters</button>
+            <button type="button" class="ghost-btn" id="resetFiltersBtn">Reset Filters</button>
           </div>
         </div>
       </details>
@@ -171,8 +177,8 @@
     <section class="section-card">
       <div class="results-head">
         <div>
-          <h2 class="results-title">Available families</h2>
-          <p class="results-subtext">Families seeking caregiver support.</p>
+          <h2 class="results-title">Available Profiles</h2>
+          <p class="results-subtext">View families seeking support that match your skills and availability.</p>
         </div>
         <div class="results-count" id="resultsCount">0 families</div>
       </div>
@@ -181,9 +187,14 @@
         <!-- Families will be injected here by JS -->
       </div>
 
-      <p class="mini-note">
-        This page shows families whose needs may match your skills and availability.
-      </p>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state-icon" aria-hidden="true">🔎</div>
+        <h3 class="empty-state-title">No families match these filters.</h3>
+        <p class="empty-state-text">
+          Try expanding your search criteria to match with more families.
+        </p>
+        <button type="button" class="ghost-btn" id="emptyStateResetBtn">Reset filters</button>
+      </div>
     </section>
   </main>
 
@@ -266,6 +277,227 @@
     function setStatusMessage(message) {
       const status = document.getElementById("appStatus");
       if (status) status.textContent = message;
+    }
+
+    function setupToggleChipGroup(groupElement, onChange) {
+      if (!groupElement) return;
+      const buttons = Array.from(groupElement.querySelectorAll(".filter-option"));
+      buttons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const isPressed = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", String(!isPressed));
+          button.classList.toggle("is-active", !isPressed);
+          onChange();
+        });
+      });
+    }
+
+    function setupSingleSelectChipGroup(groupElement, onChange) {
+      if (!groupElement) return;
+      const buttons = Array.from(groupElement.querySelectorAll(".filter-option"));
+      buttons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const isPressed = button.getAttribute("aria-pressed") === "true";
+          buttons.forEach((item) => {
+            item.setAttribute("aria-pressed", "false");
+            item.classList.remove("is-active");
+          });
+          if (!isPressed) {
+            button.setAttribute("aria-pressed", "true");
+            button.classList.add("is-active");
+          }
+          onChange();
+        });
+      });
+    }
+
+    function getPressedValues(groupElement) {
+      if (!groupElement) return [];
+      return Array.from(
+        groupElement.querySelectorAll('.filter-option[aria-pressed="true"]')
+      ).map((button) => (button.dataset.value || "").toLowerCase());
+    }
+
+    function getSinglePressedValue(groupElement) {
+      if (!groupElement) return "";
+      const activeButton = groupElement.querySelector('.filter-option[aria-pressed="true"]');
+      return (activeButton?.dataset.value || "").toLowerCase();
+    }
+
+    function applyDiscoveryFilters(profileCards) {
+      const searchInput = document.getElementById("searchInput");
+      const locationFilter = document.getElementById("locationFilter");
+      const locationValue = document.getElementById("locationValue");
+      const rateFilter = document.getElementById("rateFilter");
+      const rateValue = document.getElementById("rateValue");
+
+      const careTypeFilterGroup = document.getElementById("careTypeFilterGroup");
+      const availabilityFilterGroup = document.getElementById("availabilityFilterGroup");
+      const verificationFilterGroup = document.getElementById("verificationFilterGroup");
+      const ratingFilterGroup = document.getElementById("ratingFilterGroup");
+
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const emptyStateResetBtn = document.getElementById("emptyStateResetBtn");
+      const resultsCount = document.getElementById("resultsCount");
+      const emptyState = document.getElementById("emptyState");
+      const resultsGrid = document.querySelector(".results-grid");
+
+      function updateRangeLabels() {
+        if (locationFilter && locationValue) {
+          const val = Number(locationFilter.value);
+          const max = Number(locationFilter.max);
+          locationValue.textContent = val === max ? "Any Distance" : `Within ${val} km`;
+        }
+        if (rateFilter && rateValue) {
+          const val = Number(rateFilter.value);
+          const max = Number(rateFilter.max);
+          rateValue.textContent = val === max ? "Any hourly budget" : `$${val}/hr or more`;
+        }
+      }
+
+      function resetSingleSelectGroup(group) {
+        if (!group) return;
+        const buttons = Array.from(group.querySelectorAll(".filter-option"));
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", "false");
+          button.classList.remove("is-active");
+        });
+      }
+
+      function resetMultiSelectGroup(group) {
+        if (!group) return;
+        group.querySelectorAll(".filter-option").forEach((button) => {
+          button.setAttribute("aria-pressed", "false");
+          button.classList.remove("is-active");
+        });
+      }
+
+      function resetFilters() {
+        if (searchInput) searchInput.value = "";
+        if (locationFilter) locationFilter.value = locationFilter.max;
+        if (rateFilter) rateFilter.value = rateFilter.max;
+
+        resetMultiSelectGroup(careTypeFilterGroup);
+        resetMultiSelectGroup(availabilityFilterGroup);
+        resetSingleSelectGroup(verificationFilterGroup);
+        resetSingleSelectGroup(ratingFilterGroup);
+
+        updateRangeLabels();
+        filterProfiles();
+      }
+
+      function filterProfiles() {
+        const searchValue = (searchInput?.value || "").trim().toLowerCase();
+        const maxDistance = locationFilter ? Number(locationFilter.value) : 50;
+        const minRate = rateFilter ? Number(rateFilter.value) : 15;
+
+        const verificationValue = getSinglePressedValue(verificationFilterGroup);
+        const minRatingValue = getSinglePressedValue(ratingFilterGroup);
+        const minRating = minRatingValue !== "" ? Number(minRatingValue) : 0;
+
+        const selectedCareTypes = getPressedValues(careTypeFilterGroup);
+        const selectedAvailability = getPressedValues(availabilityFilterGroup);
+
+        let visibleCount = 0;
+
+        profileCards.forEach((card) => {
+          const name = card.querySelector(".profile-name")?.textContent.toLowerCase() || "";
+          const meta = card.querySelector(".profile-meta")?.textContent.toLowerCase() || "";
+          const bio = card.querySelector(".profile-bio")?.textContent.toLowerCase() || "";
+          const chips = Array.from(card.querySelectorAll(".chip")).map((chip) =>
+            chip.textContent.toLowerCase()
+          );
+
+          const hourlyBudget = Number(
+            (card.querySelector(".profile-price")?.textContent || "0").replace(/[^0-9]/g, "")
+          ) || 0;
+
+          const distance = Number(card.dataset.distance ?? 0);
+          const rating = Number(card.dataset.rating ?? 0);
+          const verification = (card.dataset.verification || "").toLowerCase();
+
+          const matchesSearch =
+            !searchValue ||
+            name.includes(searchValue) ||
+            meta.includes(searchValue) ||
+            bio.includes(searchValue) ||
+            chips.some((chip) => chip.includes(searchValue));
+
+          const matchesLocation = distance <= maxDistance;
+          const matchesBudget = hourlyBudget >= minRate;
+
+          const matchesCareType =
+            !selectedCareTypes.length ||
+            selectedCareTypes.some((value) =>
+              meta.includes(value) ||
+              bio.includes(value) ||
+              chips.some((chip) => chip.includes(value))
+            );
+
+          const matchesAvailability =
+            !selectedAvailability.length ||
+            selectedAvailability.some((value) =>
+              meta.includes(value) ||
+              bio.includes(value) ||
+              chips.some((chip) => chip.includes(value))
+            );
+
+          const matchesVerification =
+            verificationValue === "" || verification === verificationValue;
+
+          const matchesRating = rating >= minRating;
+
+          const matches =
+            matchesSearch &&
+            matchesLocation &&
+            matchesRate &&
+            matchesCareType &&
+            matchesAvailability &&
+            matchesVerification &&
+            matchesRating;
+
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+
+        if (resultsCount) {
+          resultsCount.textContent = `${visibleCount} famil${visibleCount === 1 ? "y" : "ies"}`;
+        }
+
+        if (emptyState) {
+          emptyState.hidden = visibleCount !== 0;
+        }
+
+        if (resultsGrid) {
+          resultsGrid.hidden = visibleCount === 0;
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener("input", filterProfiles);
+      if (locationFilter) {
+        locationFilter.addEventListener("input", function () {
+          updateRangeLabels();
+          filterProfiles();
+        });
+      }
+      if (rateFilter) {
+        rateFilter.addEventListener("input", function () {
+          updateRangeLabels();
+          filterProfiles();
+        });
+      }
+      if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", resetFilters);
+      if (emptyStateResetBtn) emptyStateResetBtn.addEventListener("click", resetFilters);
+
+      setupToggleChipGroup(careTypeFilterGroup, filterProfiles);
+      setupToggleChipGroup(availabilityFilterGroup, filterProfiles);
+      setupSingleSelectChipGroup(verificationFilterGroup, filterProfiles);
+      setupSingleSelectChipGroup(ratingFilterGroup, filterProfiles);
+
+      updateRangeLabels();
+      filterProfiles();
+
+      return { filterProfiles, resetFilters };
     }
 
     document.addEventListener("DOMContentLoaded", async function () {
@@ -404,7 +636,7 @@
         }
 
         const verified = p.identity_status === "verified";
-        const hourlyRate = p.hourly_rate ? Number(p.hourly_rate) : 0;
+        const hourlyBudget = p.budget ? Number(p.budget) : 0;
 
         return {
           id: p.id,
@@ -416,26 +648,32 @@
           verified,
           averageRating,
           reviewCount,
-          hourlyRate
+          hourlyBudget
         };
       });
 
       const grid = document.getElementById("resultsGrid");
       const countEl = document.getElementById("resultsCount");
+      const emptyState = document.getElementById("emptyState");
 
       grid.innerHTML = "";
       countEl.textContent = `${families.length} famil${families.length === 1 ? "y" : "ies"}`;
 
       if (families.length === 0) {
         grid.innerHTML = '<p class="muted">No families yet.</p>';
+        if (emptyState) emptyState.hidden = false;
         return;
       }
+
+      if (emptyState) emptyState.hidden = true;
 
       families.forEach((f) => {
         const card = document.createElement("article");
         card.className = "profile-card";
         card.dataset.id = f.id;
         card.dataset.verification = f.verified ? "verified" : "not verified";
+        card.dataset.distance = 0;
+        card.dataset.rating = f.averageRating ?? 0;
 
         const initials = f.name
           .split(" ")
@@ -462,7 +700,7 @@
           <div class="profile-top">
             <div class="profile-avatar" aria-hidden="true">${initials}</div>
 
-            <div>
+            <div class="profile-info">
               <h3 class="profile-name">
                 <a class="profile-name-link" href="profile-family.html?id=${f.id}">${escapeHtml(f.name)}</a>
                 <span class="profile-pronouns">(they/them)</span>
@@ -478,7 +716,7 @@
               <p class="profile-meta">Availability: ${escapeHtml(availText)}</p>
             </div>
 
-            ${f.hourlyRate ? `<div class="profile-price">$${f.hourlyRate}/hr</div>` : ""}
+            ${f.hourlyBudget ? `<div class="profile-price">$${f.hourlyBudget}/hr</div>` : ""}
           </div>
 
           <p class="profile-bio">${escapeHtml(f.bio)}</p>
@@ -494,6 +732,9 @@
 
         grid.appendChild(card);
       });
+
+      const profileCards = Array.from(grid.querySelectorAll(".profile-card"));
+      applyDiscoveryFilters(profileCards);
     });
 
     function escapeHtml(str) {
@@ -505,7 +746,5 @@
         .replace(/'/g, "&#039;");
     }
   </script>
-
-  <script src="discovery.js"></script>
 </body>
 </html>

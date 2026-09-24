@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <script src="theme.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Family Discovery</title>
@@ -36,6 +37,9 @@
     <section class="discovery-hero">
       <div class="discovery-eyebrow">Discover Caregivers</div>
       <h1 class="discovery-title">Find caregivers who match your family’s needs.</h1>
+      <p class="discovery-subtext">
+        Search by location, compare schedules and rates, and narrow the list by care needs, availability, and verification status.
+      </p>
     </section>
 
     <section class="toolbar-card">
@@ -148,6 +152,7 @@
                 role="group"
                 aria-labelledby="verificationFilterLabel"
               >
+                <button type="button" class="filter-option" data-value="" aria-pressed="false">Any</button>
                 <button type="button" class="filter-option" data-value="verified" aria-pressed="false">Verified</button>
                 <button type="button" class="filter-option" data-value="not verified" aria-pressed="false">Not verified</button>
               </div>
@@ -844,7 +849,7 @@
             <div class="profile-top">
               <div class="profile-avatar" aria-hidden="true">${initials}</div>
 
-              <div>
+              <div class="profile-info">
                 <h3 class="profile-name">
                   <a class="profile-name-link" href="profile-caregiver.html?id=${c.id}">${escapeHtml(c.name)}</a>
                   <span class="profile-pronouns">(they/them)</span>

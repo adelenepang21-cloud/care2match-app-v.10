@@ -2158,7 +2158,8 @@ main {
   gap: var(--space-5);
   align-items: flex-start;
   margin-bottom: var(--space-5);
-  flex-wrap: wrap;
+  /* Remove flex-wrap so price stays on the same row as the name */
+  /* flex-wrap: wrap; */
 }
 
 .profile-avatar {
@@ -2181,10 +2182,18 @@ main {
   object-fit: cover;
 }
 
+/* Wrap the text content (name + meta + availability) */
+.profile-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .profile-name {
   font-size: var(--text-lg);
   color: var(--color-text);
   margin-bottom: 4px;
+  /* Ensure name and price line up vertically */
+  line-height: 1.2;
 }
 
 .profile-pronouns {
@@ -2205,6 +2214,10 @@ main {
   font-weight: 700;
   color: var(--color-primary);
   font-size: var(--text-base);
+  white-space: nowrap;
+  flex: 0 0 auto;
+  /* Align with the first line of .profile-name */
+  margin-top: 0;
 }
 
 .profile-bio {
@@ -2235,6 +2248,7 @@ main {
   color: var(--color-text-muted);
   white-space: nowrap;
 }
+
 .profile-verified {
   display: inline-flex;
   align-items: center;
@@ -3651,6 +3665,8 @@ main {
   gap: var(--space-5);
 }
 
+
+
 .range-field {
   display: grid;
   gap: var(--space-2);
@@ -3761,6 +3777,7 @@ select.search-input:focus-visible,
   }
 
   .filters-grid .field:first-child,
+  .filters-grid .field:nth-child(4),
   .filters-grid .field:nth-child(5),
   .filters-grid .field:nth-child(6) {
     grid-column: 1 / -1;
