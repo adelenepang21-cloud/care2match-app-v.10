@@ -41,32 +41,38 @@
     </section>
 
     <section class="dashboard-grid">
-      <!-- Left column: details -->
+      <!-- Left column: text content -->
       <div class="stack">
-        <article class="panel">
+        <article class="panel" id="profileAbout">
           <h2>About this family</h2>
-          <p id="profileBio" class="muted">Loading bio…</p>
+          <p class="muted">Loading…</p>
+        </article>
 
-          <h3 class="mt-12">Care needs</h3>
+        <article class="panel" id="profileCareNeedsPanel">
+          <h2>Care needs</h2>
           <div id="profileCareNeeds" class="chips-wrap mt-8"></div>
 
           <h3 class="mt-12">Availability</h3>
-          <ul id="profileAvailability" class="list mt-8"></ul>
+          <div id="profileAvailability" class="muted mt-8" style="line-height:1.6;"></div>
         </article>
 
-        <article class="panel">
+        <article class="panel" id="profileReviews">
           <h2>Reviews</h2>
-          <div id="profileReviews" class="card-list mt-8">
+          <div class="card-list mt-8">
             <!-- Reviews injected here -->
           </div>
         </article>
       </div>
 
-      <!-- Right column: photo + actions -->
+      <!-- Right column: photo, gallery, actions -->
       <aside class="stack">
         <article class="panel">
           <div id="profilePhotoWrap" class="profile-photo-lg" style="background: var(--color-surface-blue);">
             <!-- Photo or initials -->
+          </div>
+
+          <div id="profileGalleryWrap" class="mt-12">
+            <!-- Gallery injected here -->
           </div>
 
           <div class="inline-actions mt-12">
@@ -126,188 +132,327 @@
     </div>
   </nav>
 
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
-  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
 
-  const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      storage: localStorage,
-      detectSessionInUrl: true
-    }
-  });
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        storage: localStorage,
+        detectSessionInUrl: true
+      }
+    });
 
-  async function getCurrentUserSafe() {
-    try {
-      const { data: { user }, error } = await supabaseClient.auth.getUser();
-      if (error) {
-        console.error("Auth lookup error:", error);
+    async function getCurrentUserSafe() {
+      try {
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
+        if (error) {
+          console.error("Auth lookup error:", error);
+          return null;
+        }
+        return user || null;
+      } catch (error) {
+        console.error("Auth lookup failed:", error);
         return null;
       }
-      return user || null;
-    } catch (error) {
-      console.error("Auth lookup failed:", error);
-      return null;
     }
-  }
 
-  function setStatusMessage(message) {
-    const status = document.getElementById("appStatus");
-    if (status) status.textContent = message;
-  }
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) status.textContent = message;
+    }
 
-  document.addEventListener("DOMContentLoaded", async function () {
-    // Wire auth button
-    (async function ensureAuthButtonState() {
-      const authActionBtn = document.getElementById("authActionBtn");
-      if (!authActionBtn) return;
+    document.addEventListener("DOMContentLoaded", async function () {
+      // Wire auth button
+      (async function ensureAuthButtonState() {
+        const authActionBtn = document.getElementById("authActionBtn");
+        if (!authActionBtn) return;
 
-      const user = await getCurrentUserSafe();
-      if (user) {
-        authActionBtn.textContent = "Log out";
-        authActionBtn.setAttribute("href", "#");
-        authActionBtn.setAttribute("role", "button");
-        authActionBtn.onclick = async function (event) {
-          event.preventDefault();
-          const { error } = await supabaseClient.auth.signOut({ scope: "local" });
-          if (error) {
-            console.error("Logout error:", error);
-            setStatusMessage("We could not log you out. Please try again.");
-            return;
-          }
-          setStatusMessage("You have been logged out.");
-          window.location.href = "login.html";
-        };
-      } else {
-        authActionBtn.textContent = "Log in";
-        authActionBtn.setAttribute("href", "login.html");
-        authActionBtn.removeAttribute("role");
-        authActionBtn.onclick = null;
+        const user = await getCurrentUserSafe();
+        if (user) {
+          authActionBtn.textContent = "Log out";
+          authActionBtn.setAttribute("href", "#");
+          authActionBtn.setAttribute("role", "button");
+          authActionBtn.onclick = async function (event) {
+            event.preventDefault();
+            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+            if (error) {
+              console.error("Logout error:", error);
+              setStatusMessage("We could not log you out. Please try again.");
+              return;
+            }
+            setStatusMessage("You have been logged out.");
+            window.location.href = "login.html";
+          };
+        } else {
+          authActionBtn.textContent = "Log in";
+          authActionBtn.setAttribute("href", "login.html");
+          authActionBtn.removeAttribute("role");
+          authActionBtn.onclick = null;
+        }
+      })();
+
+      // Read profile ID from URL
+      const params = new URLSearchParams(window.location.search);
+      const profileId = params.get("id");
+
+      const nameEl = document.getElementById("profileName");
+      const locationEl = document.getElementById("profileLocation");
+      const aboutEl = document.getElementById("profileAbout");
+      const careNeedsEl = document.getElementById("profileCareNeeds");
+      const availabilityEl = document.getElementById("profileAvailability");
+      const reviewsEl = document.getElementById("profileReviews");
+      const photoWrap = document.getElementById("profilePhotoWrap");
+      const galleryWrap = document.getElementById("profileGalleryWrap");
+
+      if (!profileId) {
+        nameEl.textContent = "Profile not found";
+        locationEl.textContent = "";
+        aboutEl.innerHTML = '<p class="muted">No profile selected.</p>';
+        careNeedsEl.innerHTML = "";
+        availabilityEl.innerHTML = "";
+        reviewsEl.innerHTML = '<p class="muted">No reviews.</p>';
+        return;
       }
-    })();
 
-    // Read profile ID from URL
-    const params = new URLSearchParams(window.location.search);
-    const profileId = params.get("id");
+      // Fetch profile from Supabase "profiles" table
+      const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", profileId)
+        .single();
 
-    const nameEl = document.getElementById("profileName");
-    const locationEl = document.getElementById("profileLocation");
-    const bioEl = document.getElementById("profileBio");
-    const careNeedsEl = document.getElementById("profileCareNeeds");
-    const availabilityEl = document.getElementById("profileAvailability");
-    const reviewsEl = document.getElementById("profileReviews");
-    const photoWrap = document.getElementById("profilePhotoWrap");
-
-    if (!profileId) {
-      nameEl.textContent = "Profile not found";
-      locationEl.textContent = "";
-      bioEl.textContent = "";
-      return;
-    }
-
-    // Fetch profile from Supabase "profiles" table
-    const { data: profile, error } = await supabaseClient
-      .from("profiles")
-      .select("*")
-      .eq("id", profileId)
-      .single();
-
-    if (error || !profile) {
-      console.error("Profile fetch error:", error);
-      nameEl.textContent = "Profile not found";
-      locationEl.textContent = "";
-      bioEl.textContent = "";
-      return;
-    }
-
-    // Optionally ensure it's a family
-    if (profile.role !== "family") {
-      nameEl.textContent = "Profile not found";
-      locationEl.textContent = "";
-      bioEl.textContent = "";
-      return;
-    }
-
-    // Build display name
-    const displayName =
-      [profile.first_name, profile.last_name]
-        .filter(Boolean)
-        .join(" ") || "Family";
-
-    // Populate basic info
-    nameEl.textContent = displayName;
-    locationEl.textContent = profile.location || "";
-    bioEl.textContent = profile.bio || "";
-
-    // Photo / initials
-    const initials = displayName
-      .split(" ")
-      .map((s) => s[0])
-      .slice(0, 2)
-      .join("")
-      .toUpperCase();
-
-    photoWrap.textContent = initials;
-    photoWrap.style.display = "grid";
-    photoWrap.style.placeItems = "center";
-    photoWrap.style.fontWeight = "700";
-    photoWrap.style.color = "var(--color-primary)";
-
-    // Care needs (text[])
-    const careNeeds = Array.isArray(profile.care_needs) ? profile.care_needs : [];
-    careNeedsEl.innerHTML = careNeeds
-      .map((need) => `<span class="chip">${escapeHtml(need)}</span>`)
-      .join("");
-
-    // Availability (jsonb) – adjust if your structure differs
-    let availability = [];
-    if (profile.availability && typeof profile.availability === "object") {
-      // If it's an array
-      if (Array.isArray(profile.availability)) {
-        availability = profile.availability;
-      } else {
-        // If it's an object with arrays, e.g. { weekdays: [...], weekends: [...] }
-        availability = Object.values(profile.availability).flat();
+      if (error || !profile) {
+        console.error("Profile fetch error:", error);
+        nameEl.textContent = "Profile not found";
+        locationEl.textContent = "";
+        aboutEl.innerHTML = '<p class="muted">Profile unavailable.</p>';
+        careNeedsEl.innerHTML = "";
+        availabilityEl.innerHTML = "";
+        reviewsEl.innerHTML = '<p class="muted">No reviews.</p>';
+        return;
       }
-    }
-    availabilityEl.innerHTML = availability
-      .map((item) => `<li>${escapeHtml(String(item))}</li>`)
-      .join("");
 
-    // Reviews (jsonb) – expected shape: [{ author_name, rating, comment }, ...]
-    let reviews = [];
-    if (Array.isArray(profile.reviews)) {
-      reviews = profile.reviews;
-    }
+      // Ensure it's a family
+      if (profile.role !== "family") {
+        nameEl.textContent = "Profile not found";
+        locationEl.textContent = "";
+        aboutEl.innerHTML = '<p class="muted">Profile unavailable.</p>';
+        careNeedsEl.innerHTML = "";
+        availabilityEl.innerHTML = "";
+        reviewsEl.innerHTML = '<p class="muted">No reviews.</p>';
+        return;
+      }
 
-    if (reviews.length === 0) {
-      reviewsEl.innerHTML = '<p class="muted">No reviews yet.</p>';
-    } else {
-      reviewsEl.innerHTML = reviews
-        .map((r) => `
-          <div class="mini-card">
-            <div class="row-between">
-              <strong>${escapeHtml(r.author_name || "Anonymous")}</strong>
-              <span class="chip success">★ ${r.rating ?? 0}</span>
+      // Build display name
+      const displayName =
+        [profile.first_name, profile.last_name]
+          .filter(Boolean)
+          .join(" ") || "Family";
+
+      // Populate basic info
+      nameEl.textContent = displayName;
+      locationEl.textContent = profile.location || "";
+
+      // Profile photo in right panel
+      const initials = displayName
+        .split(" ")
+        .map((s) => s[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+
+      const profilePhotoUrl = profile.profile_photo_url || "";
+
+      if (profilePhotoUrl) {
+        photoWrap.innerHTML = `<img src="${escapeHtml(profilePhotoUrl)}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
+      } else {
+        photoWrap.textContent = initials;
+        photoWrap.style.display = "grid";
+        photoWrap.style.placeItems = "center";
+        photoWrap.style.fontWeight = "700";
+        photoWrap.style.color = "var(--color-primary)";
+        photoWrap.style.fontSize = "1.6rem";
+      }
+
+      // Gallery in right panel
+      const galleryPhotos = Array.isArray(profile.gallery_photos)
+        ? profile.gallery_photos
+        : [];
+
+      if (galleryPhotos.length) {
+        galleryWrap.innerHTML = `
+          <div>
+            <div class="profile-section-label" style="margin-bottom:6px;">Gallery</div>
+            <div class="profile-gallery-grid">
+              ${galleryPhotos
+                .map((p) => {
+                  const url = typeof p === "string" ? p : p.url;
+                  return `<div class="profile-gallery-item"><img src="${escapeHtml(url)}" alt=""></div>`;
+                })
+                .join("")}
             </div>
-            <p class="muted mt-8">${escapeHtml(r.comment || "")}</p>
           </div>
-        `)
-        .join("");
-    }
-  });
+        `;
+      } else {
+        galleryWrap.innerHTML = "";
+      }
 
-  function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-</script>
+      // About / bio
+      aboutEl.innerHTML = `
+        <h2>About this family</h2>
+        <p><strong>Bio:</strong> ${escapeHtml(profile.bio || "No bio provided.")}</p>
+      `;
+
+      // Care needs (text[])
+      const careNeeds = Array.isArray(profile.care_needs) ? profile.care_needs : [];
+      careNeedsEl.innerHTML = careNeeds
+        .map((need) => `<span class="chip">${escapeHtml(need)}</span>`)
+        .join("");
+
+      // Availability: list all 7 days, show time or "Not available"
+      const allDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+      let availabilityListHtml = "";
+
+      if (profile.availability && Array.isArray(profile.availability)) {
+        const byDay = {};
+        profile.availability.forEach((d) => {
+          if (!d || !d.day) return;
+          const key = d.day.toLowerCase();
+          byDay[key] = d;
+        });
+
+        availabilityListHtml = allDays
+          .map((day) => {
+            const row = byDay[day.toLowerCase()];
+            const enabled = row && row.enabled === true && row.start && row.end;
+            const timeText = enabled ? `${row.start}–${row.end}` : "Not available";
+            return `<div>${day} &nbsp; <span class="muted">${timeText}</span></div>`;
+          })
+          .join("");
+      } else {
+        availabilityListHtml = allDays
+          .map((day) => `<div>${day} &nbsp; <span class="muted">Not available</span></div>`)
+          .join("");
+      }
+
+      availabilityEl.innerHTML = availabilityListHtml;
+
+      // ---------- Reviews (from reviews table) ----------
+
+      let averageRating = null;
+      let reviewCount = 0;
+
+      if (
+        profile.ratings_summary &&
+        typeof profile.ratings_summary.average === "number" &&
+        !Number.isNaN(profile.ratings_summary.average)
+      ) {
+        averageRating = profile.ratings_summary.average;
+      }
+
+      if (
+        profile.ratings_summary &&
+        typeof profile.ratings_summary.count === "number"
+      ) {
+        reviewCount = profile.ratings_summary.count;
+      }
+
+      // Load individual reviews from reviews table
+      const { data: reviews, error: reviewsError } = await supabaseClient
+        .from("reviews")
+        .select(`
+          id,
+          rating,
+          comment,
+          created_at,
+          reviewer_user_id,
+          booking_id
+        `)
+        .eq("reviewed_user_id", profileId)
+        .order("created_at", { ascending: false });
+
+      let reviewsHtml = "";
+
+      if (averageRating === null || reviewCount === 0) {
+        reviewsHtml = '<p class="muted">No reviews yet.</p>';
+      } else {
+        reviewsHtml = `
+          <p class="muted">
+            Average rating: <strong>★ ${averageRating.toFixed(1)}</strong> (${reviewCount} ${reviewCount === 1 ? "review" : "reviews"})
+          </p>
+        `;
+      }
+
+      if (!reviewsError && reviews && reviews.length > 0) {
+        const reviewerIds = [...new Set(reviews.map((r) => r.reviewer_user_id).filter(Boolean))];
+
+        let reviewerProfiles = [];
+        if (reviewerIds.length) {
+          const { data: profilesData, error: profilesError } = await supabaseClient
+            .from("profiles")
+            .select("id, first_name, last_name")
+            .in("id", reviewerIds);
+
+          if (!profilesError && profilesData) {
+            reviewerProfiles = profilesData;
+          }
+        }
+
+        const profileById = {};
+        reviewerProfiles.forEach((p) => {
+          profileById[p.id] = p;
+        });
+
+        reviewsHtml += '<div style="margin-top:12px;">';
+
+        reviews.forEach((r) => {
+          const reviewer = profileById[r.reviewer_user_id];
+          const authorName =
+            [reviewer?.first_name, reviewer?.last_name]
+              .filter(Boolean)
+              .join(" ") || "Anonymous";
+
+          const rating = typeof r.rating === "number" ? r.rating : 0;
+          const comment = r.comment || "";
+          const date = r.created_at ? new Date(r.created_at).toLocaleDateString() : "";
+
+          reviewsHtml += `
+            <div class="mini-card" style="margin-bottom:10px;">
+              <div class="row-between">
+                <strong>${escapeHtml(authorName)}</strong>
+                <span class="muted">${date}</span>
+              </div>
+              <p class="muted" style="margin-top:8px;">
+                ★ ${rating}${comment ? " · " + escapeHtml(comment) : ""}
+              </p>
+            </div>
+          `;
+        });
+
+        reviewsHtml += "</div>";
+      }
+
+      reviewsEl.innerHTML = `
+        <h2>Reviews</h2>
+        <div class="card-list mt-8">
+          ${reviewsHtml}
+        </div>
+      `;
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
 </body>
 </html>

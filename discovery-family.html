@@ -60,7 +60,7 @@
                 id="searchInput"
                 class="search-input"
                 type="search"
-                placeholder="Search by name, qualifications, or care needs"
+                placeholder="Start your search"
               />
             </div>
 
@@ -76,7 +76,7 @@
                   step="1"
                   value="50"
                 />
-                <div class="range-value" id="locationValue">Any distance</div>
+                <div class="range-value" id="locationValue">Any Distance</div>
               </div>
             </div>
 
@@ -92,8 +92,19 @@
                   step="1"
                   value="75"
                 />
-                <div class="range-value" id="rateValue">Any hourly rate</div>
+                <div class="range-value" id="rateValue">Any Hourly Rate</div>
               </div>
+            </div>
+
+            <div class="field">
+              <label for="sortSelect">Sort by</label>
+              <select id="sortSelect" class="search-input">
+                <option value="recommended">Recommended</option>
+                <option value="rate_low_high">Rate: low to high</option>
+                <option value="rate_high_low">Rate: high to low</option>
+                <option value="rating_high_low">Rating: high to low</option>
+                <option value="rating_low_high">Rating: low to high</option>
+              </select>
             </div>
 
             <div class="field">
@@ -154,25 +165,10 @@
               >
                 <button type="button" class="filter-option" data-value="" aria-pressed="false">Any</button>
                 <button type="button" class="filter-option" data-value="verified" aria-pressed="false">Verified</button>
-                <button type="button" class="filter-option" data-value="not verified" aria-pressed="false">Not verified</button>
+                <button type="button" class="filter-option" data-value="not verified" aria-pressed="false">Not Verified</button>
               </div>
             </div>
 
-            <div class="field">
-              <div class="filter-group-label" id="ratingFilterLabel">Minimum Rating</div>
-              <div
-                class="filter-chip-group"
-                id="ratingFilterGroup"
-                role="group"
-                aria-labelledby="ratingFilterLabel"
-              >
-                <button type="button" class="filter-option" data-value="1" aria-pressed="false">1+ star</button>
-                <button type="button" class="filter-option" data-value="2" aria-pressed="false">2+ stars</button>
-                <button type="button" class="filter-option" data-value="3" aria-pressed="false">3+ stars</button>
-                <button type="button" class="filter-option" data-value="4" aria-pressed="false">4+ stars</button>
-                <button type="button" class="filter-option" data-value="5" aria-pressed="false">5 stars only</button>
-              </div>
-            </div>
           </div>
 
           <div class="filters-actions">
@@ -468,18 +464,116 @@
       return (activeButton?.dataset.value || "").toLowerCase();
     }
 
-    function applyDiscoveryFilters(profileCards) {
+    // ---------- Points-based compatibility scoring ----------
+
+    const QUALIFICATION_TO_CARE_NEEDS = {
+      "Driver's License": ["Ride Support"],
+      "Vulnerable Sector Check": ["Child Care", "Senior Care", "Disability Support"],
+      "Criminal Record Check": ["Child Care", "Senior Care", "Disability Support"],
+      "First Aid": ["Child Care", "Senior Care", "Disability Support"],
+      "CPR": ["Child Care", "Senior Care", "Disability Support"],
+      "Education": ["Homework Support"],
+      "Social Service Worker": ["Disability Support", "Behavioural Support"],
+      "Developmental Service Worker": ["Disability Support"],
+      "Child and Youth Worker": ["Child Care", "Behavioural Support"],
+      "Applied Behaviour Analysis": ["Behavioural Support", "Disability Support"],
+      "Nonviolent Crisis Intervention": ["Behavioural Support"],
+      "Applied Suicide Intervention Skills Training": ["Behavioural Support"]
+    };
+
+    function computeMatchScore(caregiver, family, options = {}) {
+      const {
+        sameLocation = false,
+        withinRange = false
+      } = options;
+
+      let points = 0;
+
+      // 1. Verified identity: +4 points
+      const isVerified = (caregiver.identity_status || "") === "verified";
+      if (isVerified) {
+        points += 4;
+      }
+
+      // 2. Qualifications matching family care needs
+      const familyCareNeeds = (family.care_needs || []).map((c) => c.toLowerCase());
+
+      const verifiedQualifications = (caregiver.qualifications || []).filter(
+        (q) => q.status === "verified"
+      );
+
+      verifiedQualifications.forEach((q) => {
+        const relatedNeeds = QUALIFICATION_TO_CARE_NEEDS[q.name] || [];
+        const hasOverlap = relatedNeeds.some((need) =>
+          familyCareNeeds.includes(need.toLowerCase())
+        );
+
+        if (hasOverlap) {
+          // +2 for matching care needs + +1 for approved qualification that matches
+          points += 3;
+        }
+      });
+
+      // 3. Ratings from reviews (≥ 4 stars → +1)
+      const avgRating = caregiver.average_rating ?? caregiver.ratings_summary?.average ?? 0;
+      if (avgRating >= 4.0) {
+        points += 1;
+      }
+
+      // 4. Location (within selected km range)
+      if (withinRange || sameLocation) {
+        points += 2;
+      }
+
+      // 5. Interests that match
+      const caregiverInterests = (caregiver.interests || []).map((i) => i.toLowerCase());
+      const familyInterests = (family.interests || []).map((i) => i.toLowerCase());
+
+      caregiverInterests.forEach((interest) => {
+        if (familyInterests.includes(interest)) {
+          points += 1;
+        }
+      });
+
+      // 6. Budget match (rate ≤ family budget)
+      const caregiverRate = caregiver.hourly_rate ?? 0;
+      const familyBudget = family.budget ?? 0;
+
+      if (familyBudget > 0 && caregiverRate > 0 && caregiverRate <= familyBudget) {
+        points += 2;
+      }
+
+      // 7. On-time rating (≥ 4.0 → +1)
+      const onTimeRating = caregiver.on_time_rating ?? 0;
+      if (onTimeRating >= 4.0) {
+        points += 1;
+      }
+
+      // 8. Plan tier
+      const planTier = (caregiver.plan_tier || "free").toLowerCase();
+      if (planTier === "premium") {
+        points += 2;
+      } else if (planTier === "plus") {
+        points += 1;
+      }
+
+      return { isVerified, points };
+    }
+
+    // ---------- Filter + sort logic ----------
+
+    function applyDiscoveryFilters(profileCards, allCaregiversWithScore) {
       const searchInput = document.getElementById("searchInput");
       const locationFilter = document.getElementById("locationFilter");
       const locationValue = document.getElementById("locationValue");
       const rateFilter = document.getElementById("rateFilter");
       const rateValue = document.getElementById("rateValue");
+      const sortSelect = document.getElementById("sortSelect");
 
       const genderFilterGroup = document.getElementById("genderFilterGroup");
       const careTypeFilterGroup = document.getElementById("careTypeFilterGroup");
       const availabilityFilterGroup = document.getElementById("availabilityFilterGroup");
       const verificationFilterGroup = document.getElementById("verificationFilterGroup");
-      const ratingFilterGroup = document.getElementById("ratingFilterGroup");
 
       const resetFiltersBtn = document.getElementById("resetFiltersBtn");
       const emptyStateResetBtn = document.getElementById("emptyStateResetBtn");
@@ -524,30 +618,28 @@
         if (searchInput) searchInput.value = "";
         if (locationFilter) locationFilter.value = locationFilter.max;
         if (rateFilter) rateFilter.value = rateFilter.max;
+        if (sortSelect) sortSelect.value = "recommended";
 
         resetSingleSelectGroup(genderFilterGroup);
         resetMultiSelectGroup(careTypeFilterGroup);
         resetMultiSelectGroup(availabilityFilterGroup);
         resetSingleSelectGroup(verificationFilterGroup);
-        resetSingleSelectGroup(ratingFilterGroup);
 
         updateRangeLabels();
-        filterProfiles();
+        filterAndSortProfiles();
       }
 
-      function filterProfiles() {
+      function filterAndSortProfiles() {
         const searchValue = (searchInput?.value || "").trim().toLowerCase();
         const maxDistance = locationFilter ? Number(locationFilter.value) : 50;
         const maxRate = rateFilter ? Number(rateFilter.value) : 75;
 
         const genderValue = getSinglePressedValue(genderFilterGroup);
         const verificationValue = getSinglePressedValue(verificationFilterGroup);
-        const minRatingValue = getSinglePressedValue(ratingFilterGroup);
-        const minRating = minRatingValue !== "" ? Number(minRatingValue) : 0;
-
         const selectedCareTypes = getPressedValues(careTypeFilterGroup);
         const selectedAvailability = getPressedValues(availabilityFilterGroup);
 
+        // Apply basic filters to determine visibility
         let visibleCount = 0;
 
         profileCards.forEach((card) => {
@@ -560,10 +652,9 @@
 
           const hourlyRate = Number(
             (card.querySelector(".profile-price")?.textContent || "").replace(/[^0-9]/g, "")
-          );
+          ) || 0;
 
           const distance = Number(card.dataset.distance || "999");
-          const rating = Number(card.dataset.rating || "0");
           const gender = (card.dataset.gender || "").toLowerCase();
           const verification = (card.dataset.verification || "").toLowerCase();
 
@@ -597,8 +688,6 @@
           const matchesVerification =
             !verificationValue || verification === verificationValue;
 
-          const matchesRating = rating >= minRating;
-
           const matches =
             matchesSearch &&
             matchesLocation &&
@@ -606,8 +695,7 @@
             matchesGender &&
             matchesCareType &&
             matchesAvailability &&
-            matchesVerification &&
-            matchesRating;
+            matchesVerification;
 
           card.hidden = !matches;
           if (matches) visibleCount += 1;
@@ -624,34 +712,100 @@
         if (resultsGrid) {
           resultsGrid.hidden = visibleCount === 0;
         }
+
+        // Then sort visible cards
+        sortResultsGrid();
       }
 
-      if (searchInput) searchInput.addEventListener("input", filterProfiles);
+      function sortResultsGrid() {
+        if (!sortSelect) return;
+        const currentSort = sortSelect.value;
+
+        const visibleCards = Array.from(resultsGrid.querySelectorAll(".profile-card:not([hidden])"));
+
+        if (currentSort === "recommended") {
+          // Use precomputed scores from allCaregiversWithScore
+          const cardById = new Map();
+          visibleCards.forEach((card) => {
+            cardById.set(card.dataset.id, card);
+          });
+
+          const visibleCaregivers = allCaregiversWithScore.filter((c) => cardById.has(c.caregiver.id));
+
+          const sortedCaregivers = visibleCaregivers.sort((a, b) => {
+            // Sort purely by points
+            if (b.score.points !== a.score.points) return b.score.points - a.score.points;
+
+            // Tie-breaker: rating
+            const aRating = a.caregiver.averageRating ?? 0;
+            const bRating = b.caregiver.averageRating ?? 0;
+            if (bRating !== aRating) return bRating - aRating;
+
+            return 0;
+          });
+
+          // Re-append in sorted order
+          sortedCaregivers.forEach((c) => {
+            const card = cardById.get(c.caregiver.id);
+            if (card) resultsGrid.appendChild(card);
+          });
+        } else {
+          // Other sorts: rate or rating
+          visibleCards.sort((a, b) => {
+            const rateA = Number(
+              (a.querySelector(".profile-price")?.textContent || "0").replace(/[^0-9]/g, "")
+            ) || 0;
+            const rateB = Number(
+              (b.querySelector(".profile-price")?.textContent || "0").replace(/[^0-9]/g, "")
+            ) || 0;
+
+            const ratingA = Number(a.dataset.rating ?? 0);
+            const ratingB = Number(b.dataset.rating ?? 0);
+
+            if (currentSort === "rate_low_high") {
+              return rateA - rateB;
+            } else if (currentSort === "rate_high_low") {
+              return rateB - rateA;
+            } else if (currentSort === "rating_high_low") {
+              return ratingB - ratingA;
+            } else if (currentSort === "rating_low_high") {
+              return ratingA - ratingB;
+            }
+            return 0;
+          });
+
+          visibleCards.forEach((card) => resultsGrid.appendChild(card));
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener("input", filterAndSortProfiles);
       if (locationFilter) {
         locationFilter.addEventListener("input", function () {
           updateRangeLabels();
-          filterProfiles();
+          filterAndSortProfiles();
         });
       }
       if (rateFilter) {
         rateFilter.addEventListener("input", function () {
           updateRangeLabels();
-          filterProfiles();
+          filterAndSortProfiles();
         });
+      }
+      if (sortSelect) {
+        sortSelect.addEventListener("change", filterAndSortProfiles);
       }
       if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", resetFilters);
       if (emptyStateResetBtn) emptyStateResetBtn.addEventListener("click", resetFilters);
 
-      setupSingleSelectChipGroup(genderFilterGroup, filterProfiles);
-      setupToggleChipGroup(careTypeFilterGroup, filterProfiles);
-      setupToggleChipGroup(availabilityFilterGroup, filterProfiles);
-      setupSingleSelectChipGroup(verificationFilterGroup, filterProfiles);
-      setupSingleSelectChipGroup(ratingFilterGroup, filterProfiles);
+      setupSingleSelectChipGroup(genderFilterGroup, filterAndSortProfiles);
+      setupToggleChipGroup(careTypeFilterGroup, filterAndSortProfiles);
+      setupToggleChipGroup(availabilityFilterGroup, filterAndSortProfiles);
+      setupSingleSelectChipGroup(verificationFilterGroup, filterAndSortProfiles);
 
       updateRangeLabels();
-      filterProfiles();
+      filterAndSortProfiles();
 
-      return { filterProfiles, resetFilters };
+      return { filterAndSortProfiles, resetFilters };
     }
 
     document.addEventListener("DOMContentLoaded", async function () {
@@ -673,6 +827,19 @@
           theme = theme === "dark" ? "light" : "dark";
           setTheme(theme);
         });
+      }
+
+      // Get current family profile for compatibility scoring
+      let familyProfile = null;
+      try {
+        const { data: profile } = await supabaseClient
+          .from("profiles")
+          .select("interests, care_needs, budget, location")
+          .eq("id", user.id)
+          .maybeSingle();
+        familyProfile = profile;
+      } catch (err) {
+        console.error("Error loading family profile for compatibility:", err);
       }
 
       // Load real caregivers from profiles
@@ -790,13 +957,15 @@
         const verified = p.identity_status === "verified";
         const hourlyRate = p.hourly_rate ? Number(p.hourly_rate) : 0;
         const gender = (p.gender || "").toLowerCase();
+        const interests = Array.isArray(p.interests) ? p.interests : [];
 
-        return {
+        const caregiverObj = {
           id: p.id,
           name: displayName,
           location: p.location || "",
           bio: p.bio || "",
           careTypes,
+          interests,
           availabilityLabels,
           verified,
           averageRating,
@@ -804,6 +973,15 @@
           hourlyRate,
           gender
         };
+
+        const score = familyProfile
+          ? computeMatchScore(caregiverObj, familyProfile, {
+              sameLocation: (familyProfile.location || "").toLowerCase() === (caregiverObj.location || "").toLowerCase(),
+              withinRange: false // later: use real distance vs user's selected km range
+            })
+          : { isVerified: false, points: 0 };
+
+        return { caregiver: caregiverObj, score };
       });
 
       resultsGrid.innerHTML = "";
@@ -816,13 +994,25 @@
         emptyState.hidden = true;
         resultsGrid.hidden = false;
 
-        caregivers.forEach((c) => {
+        // Initial sort: recommended (by points)
+        const sorted = [...caregivers].sort((a, b) => {
+          if (b.score.points !== a.score.points) return b.score.points - a.score.points;
+
+          const aRating = a.caregiver.averageRating ?? 0;
+          const bRating = b.caregiver.averageRating ?? 0;
+          if (bRating !== aRating) return bRating - aRating;
+
+          return 0;
+        });
+
+        sorted.forEach(({ caregiver: c }) => {
           const card = document.createElement("article");
           card.className = "profile-card";
           card.dataset.id = c.id;
           card.dataset.verification = c.verified ? "verified" : "not verified";
           card.dataset.gender = c.gender || "";
           card.dataset.distance = "0";
+          card.dataset.rating = c.averageRating ?? 0;
 
           const initials = c.name
             .split(" ")
@@ -884,7 +1074,7 @@
       }
 
       const profileCards = Array.from(resultsGrid.querySelectorAll(".profile-card"));
-      const { filterProfiles, resetFilters } = applyDiscoveryFilters(profileCards);
+      const { filterAndSortProfiles, resetFilters } = applyDiscoveryFilters(profileCards, caregivers);
 
       document.getElementById("emptyStateResetBtn")?.addEventListener("click", resetFilters);
     });

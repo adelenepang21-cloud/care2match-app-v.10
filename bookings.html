@@ -100,7 +100,7 @@
     </div>
   </nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
@@ -131,6 +131,65 @@
     function setStatusMessage(message) {
       const status = document.getElementById("appStatus");
       if (status) status.textContent = message;
+    }
+
+    function formatBookingDateTime(start, end) {
+      try {
+        const startD = new Date(start);
+        const endD = new Date(end);
+
+        const dateStr = startD.toLocaleDateString(undefined, {
+          weekday: "short",
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+
+        const timeStr =
+          startD.toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit"
+          }) +
+          " – " +
+          endD.toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+
+        return { dateStr, timeStr };
+      } catch {
+        return { dateStr: "Invalid date", timeStr: "" };
+      }
+    }
+
+    function statusBadgeClass(status) {
+      switch ((status || "").toLowerCase()) {
+        case "requested":
+          return "pill pending";
+        case "confirmed":
+          return "pill";
+        case "completed":
+          return "pill verified";
+        case "cancelled":
+          return "pill";
+        default:
+          return "pill";
+      }
+    }
+
+    function statusLabel(status) {
+      switch ((status || "").toLowerCase()) {
+        case "requested":
+          return "Requested";
+        case "confirmed":
+          return "Confirmed";
+        case "completed":
+          return "Completed";
+        case "cancelled":
+          return "Cancelled";
+        default:
+          return status || "Unknown";
+      }
     }
 
     document.addEventListener("DOMContentLoaded", async function () {
@@ -170,11 +229,12 @@
         return;
       }
 
+      // Load bookings
       const { data: bookings, error } = await supabaseClient
         .from("bookings")
         .select("*")
         .or(`family_user_id.eq.${user.id},caregiver_user_id.eq.${user.id}`)
-        .order("created_at", { ascending: false });
+        .order("start_time", { ascending: false });
 
       const listEl = document.getElementById("bookingsList");
 
@@ -189,43 +249,87 @@
         return;
       }
 
-      // Load existing reviews by this user
+      // Collect other user IDs to fetch profiles
+      const otherUserIds = [];
+      const bookingMap = [];
+
+      bookings.forEach((b) => {
+        const isFamily = b.family_user_id === user.id;
+        const otherUserId = isFamily ? b.caregiver_user_id : b.family_user_id;
+        otherUserIds.push(otherUserId);
+        bookingMap.push({ booking: b, isFamily, otherUserId });
+      });
+
+      // Fetch other users' profiles
+      const { data: otherProfiles, error: profilesError } = await supabaseClient
+        .from("profiles")
+        .select("id, first_name, last_name")
+        .in("id", otherUserIds);
+
+      const profileById = {};
+      if (!profilesError && otherProfiles) {
+        otherProfiles.forEach((p) => {
+          profileById[p.id] = p;
+        });
+      }
+
+      // Load existing reviews by this user (for review form + review comments)
       const { data: existingReviews, error: reviewsError } = await supabaseClient
         .from("reviews")
-        .select("booking_id, reviewer_user_id, reviewed_user_id")
+        .select("booking_id, reviewer_user_id, reviewed_user_id, comment, rating")
         .eq("reviewer_user_id", user.id);
 
       const reviewedSet = new Set();
+      const reviewByBooking = new Map(); // booking_id -> review
+
       if (!reviewsError && existingReviews) {
         existingReviews.forEach((r) => {
-          reviewedSet.add(`${r.booking_id}:${r.reviewed_user_id}`);
+          const key = `${r.booking_id}:${r.reviewed_user_id}`;
+          reviewedSet.add(key);
+          reviewByBooking.set(r.booking_id, r);
         });
       }
 
       listEl.innerHTML = "";
 
-      bookings.forEach((b) => {
-        const isFamily = b.family_user_id === user.id;
-        const otherUserId = isFamily ? b.caregiver_user_id : b.family_user_id;
+      bookingMap.forEach(({ booking: b, isFamily, otherUserId }) => {
         const status = b.status || "unknown";
         const completed = status === "completed";
 
         const reviewKey = `${b.id}:${otherUserId}`;
         const alreadyReviewed = reviewedSet.has(reviewKey);
 
+        const otherProfile = profileById[otherUserId];
+        const otherName =
+          [otherProfile?.first_name, otherProfile?.last_name]
+            .filter(Boolean)
+            .join(" ") || "User";
+
+        const { dateStr, timeStr } = formatBookingDateTime(b.start_time, b.end_time);
+
+        const review = reviewByBooking.get(b.id);
+        const reviewComment = review?.comment || "";
+
         const card = document.createElement("div");
         card.className = "mini-card";
         card.style.marginBottom = "12px";
 
+        const roleLabel = isFamily ? "Caregiver" : "Family";
+
         card.innerHTML = `
           <div class="row-between">
-            <strong>Booking • ${escapeHtml(status)}</strong>
-            <span class="muted">${new Date(b.created_at).toLocaleDateString()}</span>
+            <strong>Booking • <span class="${statusBadgeClass(status)}">${statusLabel(status)}</span></strong>
+            <span class="muted">${dateStr}</span>
           </div>
-          <p class="muted mt-8">
-            ${isFamily ? "Caregiver" : "Family"} ID: ${escapeHtml(otherUserId)}
-            ${completed && alreadyReviewed ? ' • <span class="chip success">Reviewed</span>' : ''}
-          </p>
+
+          <div class="row-between" style="margin-top:8px;">
+            <p class="muted" style="margin:0;">
+              ${roleLabel}: ${escapeHtml(otherName)} • ${escapeHtml(timeStr)}
+            </p>
+            ${completed && alreadyReviewed ? '<span class="chip success">Reviewed</span>' : ""}
+          </div>
+
+          ${reviewComment ? `<p class="muted" style="margin-top:6px;">Your review: ${escapeHtml(reviewComment)}</p>` : ""}
         `;
 
         listEl.appendChild(card);
@@ -323,9 +427,17 @@
               console.error("add_review_and_recalc error (non-fatal):", rpcError);
             }
 
-            alert("Review submitted!");
+            // Show inline confirmation
+            const success = document.createElement("p");
+            success.className = "message success";
+            success.style.marginTop = "8px";
+            success.textContent = "Review submitted!";
+            form.appendChild(success);
+
             form.reset();
-            form.remove();
+            Array.from(form.querySelectorAll("input, textarea, button")).forEach((el) => {
+              el.disabled = true;
+            });
           });
 
           listEl.appendChild(form);

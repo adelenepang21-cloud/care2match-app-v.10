@@ -35,41 +35,56 @@
 
   <main id="mainContent" class="app-shell">
     <section class="page-head">
-      <div class="eyebrow">Caregiver Profile</div>
+      <div class="eyebrow">Caregiver profile</div>
       <h1 id="profileName">Loading…</h1>
-      <p class="page-subtext" id="profileSubtitle">Details about this caregiver.</p>
+      <p class="page-subtext" id="profileSubtitle">Loading location…</p>
     </section>
 
     <section class="dashboard-grid">
+      <!-- Left column: text content -->
       <div class="stack">
-        <article class="panel">
-          <h2>About</h2>
-          <div id="profileAbout" class="mt-8">
-            <p class="muted">Loading profile…</p>
-          </div>
+        <article class="panel" id="profileAbout">
+          <h2>About this caregiver</h2>
+          <p class="muted">Loading…</p>
         </article>
 
-        <article class="panel">
+        <article class="panel" id="profileDetails">
           <h2>Details</h2>
-          <div id="profileDetails" class="mt-8">
-            <p class="muted">Loading details…</p>
-          </div>
+          <p class="muted">Loading…</p>
         </article>
 
-        <article class="panel">
+        <article class="panel" id="profileReviews">
           <h2>Reviews</h2>
-          <div id="profileReviews" class="mt-8">
-            <p class="muted">Loading reviews…</p>
+          <div class="card-list mt-8">
+            <!-- Reviews injected here -->
           </div>
         </article>
       </div>
+
+      <!-- Right column: photo, gallery, actions -->
+      <aside class="stack">
+        <article class="panel">
+          <div id="profilePhotoWrap" class="profile-photo-lg" style="background: var(--color-surface-blue);">
+            <!-- Photo or initials -->
+          </div>
+
+          <div id="profileGalleryWrap" class="mt-12">
+            <!-- Gallery injected here -->
+          </div>
+
+          <div class="inline-actions mt-12">
+            <a class="primary-btn btn-link" id="btnMessage" href="messages.html">Message</a>
+            <a class="secondary-btn btn-link" id="btnBook" href="bookings.html">Start booking</a>
+          </div>
+        </article>
+      </aside>
     </section>
   </main>
 
   <!-- Bottom navigation -->
   <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-grid">
-      <a class="bottom-tab" href="discovery-family.html">
+      <a class="bottom-tab" href="discovery-caregiver.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="M20 20l-3.5-3.5"></path>
@@ -102,7 +117,7 @@
         <span>Messages</span>
       </a>
 
-      <a class="bottom-tab" href="dashboard-family.html">
+      <a class="bottom-tab" href="dashboard-caregiver.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
@@ -204,6 +219,8 @@
       const aboutEl = document.getElementById("profileAbout");
       const detailsEl = document.getElementById("profileDetails");
       const reviewsEl = document.getElementById("profileReviews");
+      const photoWrap = document.getElementById("profilePhotoWrap");
+      const galleryWrap = document.getElementById("profileGalleryWrap");
 
       if (profileError || !profile) {
         nameEl.textContent = "Caregiver not found";
@@ -220,55 +237,132 @@
       nameEl.textContent = displayName;
       subtitleEl.textContent = profile.location || "Location not specified";
 
+      // ----- Build About section: bio, skills, interests, availability -----
+
       const careTypes = Array.isArray(profile.care_types_provided)
         ? profile.care_types_provided
         : [];
 
-      const careChips = careTypes
+      const skillsChips = careTypes
         .map((t) => `<span class="chip">${escapeHtml(t)}</span>`)
-        .join("");
+        .join("") || '<span class="muted">No skills listed.</span>';
 
-      let availabilityText = "Not specified";
-      if (profile.availability) {
-        let availability = [];
-        if (Array.isArray(profile.availability)) {
-          availability = profile.availability;
-        } else if (typeof profile.availability === "object") {
-          availability = Object.values(profile.availability).flat();
-        }
-        if (availability.length) {
-          availabilityText = availability.slice(0, 6).join(" · ");
-        }
+      const interests = Array.isArray(profile.interests) ? profile.interests : [];
+      const interestsChips = interests
+        .map((i) => `<span class="chip">${escapeHtml(i)}</span>`)
+        .join("") || '<span class="muted">No interests listed.</span>';
+
+      // Availability: list all 7 days, show time or "Not available"
+      const allDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+      let availabilityListHtml = "";
+
+      if (profile.availability && Array.isArray(profile.availability)) {
+        const byDay = {};
+        profile.availability.forEach((d) => {
+          if (!d || !d.day) return;
+          const key = d.day.toLowerCase();
+          byDay[key] = d;
+        });
+
+        availabilityListHtml = allDays
+          .map((day) => {
+            const row = byDay[day.toLowerCase()];
+            const enabled = row && row.enabled === true && row.start && row.end;
+            const timeText = enabled ? `${row.start}–${row.end}` : "Not available";
+            return `<div>${day} &nbsp; <span class="muted">${timeText}</span></div>`;
+          })
+          .join("");
+      } else {
+        availabilityListHtml = allDays
+          .map((day) => `<div>${day} &nbsp; <span class="muted">Not available</span></div>`)
+          .join("");
       }
+
+      // Profile photo in right panel
+      const profilePhotoUrl = profile.profile_photo_url || "";
+      const initials = displayName
+        .split(" ")
+        .map((s) => s[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+
+      if (profilePhotoUrl) {
+        photoWrap.innerHTML = `<img src="${escapeHtml(profilePhotoUrl)}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
+      } else {
+        photoWrap.textContent = initials;
+        photoWrap.style.display = "grid";
+        photoWrap.style.placeItems = "center";
+        photoWrap.style.fontWeight = "700";
+        photoWrap.style.color = "var(--color-primary)";
+        photoWrap.style.fontSize = "1.6rem";
+      }
+
+      // Gallery in right panel
+      const galleryPhotos = Array.isArray(profile.gallery_photos)
+        ? profile.gallery_photos
+        : [];
+
+      if (galleryPhotos.length) {
+        galleryWrap.innerHTML = `
+          <div>
+            <div class="profile-section-label" style="margin-bottom:6px;">Gallery</div>
+            <div class="profile-gallery-grid">
+              ${galleryPhotos
+                .map((p) => {
+                  const url = typeof p === "string" ? p : p.url;
+                  return `<div class="profile-gallery-item"><img src="${escapeHtml(url)}" alt=""></div>`;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        galleryWrap.innerHTML = "";
+      }
+
+      const hourlyRateText = profile.hourly_rate
+        ? `$${Number(profile.hourly_rate).toFixed(2)}/hr`
+        : "Not specified";
 
       const verifiedBadge = profile.identity_status === "verified"
         ? '<span class="chip success">Verified</span>'
         : '<span class="chip">Not verified</span>';
 
       aboutEl.innerHTML = `
+        <h2>About this caregiver</h2>
+
         <p><strong>Bio:</strong> ${escapeHtml(profile.bio || "No bio provided.")}</p>
+
         <div style="margin-top:12px;">
-          <div class="profile-section-label" style="margin-bottom:6px;">Strengths</div>
-          <div class="chips-wrap">${careChips || '<span class="muted">No strengths listed.</span>'}</div>
+          <div class="profile-section-label" style="margin-bottom:6px;">Skills</div>
+          <div class="chips-wrap">${skillsChips}</div>
         </div>
+
+        <div style="margin-top:12px;">
+          <div class="profile-section-label" style="margin-bottom:6px;">Interests</div>
+          <div class="chips-wrap">${interestsChips}</div>
+        </div>
+
         <div style="margin-top:12px;">
           <div class="profile-section-label" style="margin-bottom:6px;">Availability</div>
-          <p class="muted">${escapeHtml(availabilityText)}</p>
+          <div class="muted" style="line-height:1.6;">
+            ${availabilityListHtml}
+          </div>
         </div>
       `;
 
-      const hourlyRateText = profile.hourly_rate
-        ? `$${Number(profile.hourly_rate).toFixed(2)}/hr`
-        : "Not specified";
-
       detailsEl.innerHTML = `
+        <h2>Details</h2>
         <p><strong>Location:</strong> ${escapeHtml(profile.location || "Not specified")}</p>
         <p><strong>Hourly rate:</strong> ${hourlyRateText}</p>
         <p><strong>Verification:</strong> ${verifiedBadge}</p>
         <p><strong>Gender:</strong> ${escapeHtml(profile.gender || "Not specified")}</p>
       `;
 
-      // Reviews
+      // ---------- Reviews ----------
+
       let averageRating = null;
       let reviewCount = 0;
 
@@ -287,7 +381,19 @@
         reviewCount = profile.ratings_summary.count;
       }
 
-      const reviews = Array.isArray(profile.reviews) ? profile.reviews : [];
+      // Load individual reviews from reviews table
+      const { data: reviews, error: reviewsError } = await supabaseClient
+        .from("reviews")
+        .select(`
+          id,
+          rating,
+          comment,
+          created_at,
+          reviewer_user_id,
+          booking_id
+        `)
+        .eq("reviewed_user_id", caregiverId)
+        .order("created_at", { ascending: false });
 
       let reviewsHtml = "";
 
@@ -301,28 +407,61 @@
         `;
       }
 
-      if (reviews.length > 0) {
+      if (!reviewsError && reviews && reviews.length > 0) {
+        const reviewerIds = [...new Set(reviews.map((r) => r.reviewer_user_id).filter(Boolean))];
+
+        let reviewerProfiles = [];
+        if (reviewerIds.length) {
+          const { data: profilesData, error: profilesError } = await supabaseClient
+            .from("profiles")
+            .select("id, first_name, last_name")
+            .in("id", reviewerIds);
+
+          if (!profilesError && profilesData) {
+            reviewerProfiles = profilesData;
+          }
+        }
+
+        const profileById = {};
+        reviewerProfiles.forEach((p) => {
+          profileById[p.id] = p;
+        });
+
         reviewsHtml += '<div style="margin-top:12px;">';
+
         reviews.forEach((r) => {
-          const author = r.author_name || "Anonymous";
+          const reviewer = profileById[r.reviewer_user_id];
+          const authorName =
+            [reviewer?.first_name, reviewer?.last_name]
+              .filter(Boolean)
+              .join(" ") || "Anonymous";
+
           const rating = typeof r.rating === "number" ? r.rating : 0;
           const comment = r.comment || "";
           const date = r.created_at ? new Date(r.created_at).toLocaleDateString() : "";
 
           reviewsHtml += `
-            <div class="mini-card" style="margin-bottom:8px;">
+            <div class="mini-card" style="margin-bottom:10px;">
               <div class="row-between">
-                <strong>${escapeHtml(author)}</strong>
+                <strong>${escapeHtml(authorName)}</strong>
                 <span class="muted">${date}</span>
               </div>
-              <p class="muted mt-8">★ ${rating}${comment ? " · " + escapeHtml(comment) : ""}</p>
+              <p class="muted" style="margin-top:8px;">
+                ★ ${rating}${comment ? " · " + escapeHtml(comment) : ""}
+              </p>
             </div>
           `;
         });
+
         reviewsHtml += "</div>";
       }
 
-      reviewsEl.innerHTML = reviewsHtml;
+      reviewsEl.innerHTML = `
+        <h2>Reviews</h2>
+        <div class="card-list mt-8">
+          ${reviewsHtml}
+        </div>
+      `;
     });
 
     function escapeHtml(str) {
