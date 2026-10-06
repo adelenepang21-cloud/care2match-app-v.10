@@ -808,6 +808,23 @@
       return { filterAndSortProfiles, resetFilters };
     }
 
+    function getProfilePhotoUrl(profile) {
+      // Prefer explicit URL if present
+      if (profile.profile_photo_url) {
+        return profile.profile_photo_url;
+      }
+
+      // Otherwise, build from storage path if present
+      if (profile.profile_photo_path) {
+        const path = profile.profile_photo_path;
+        // Supabase public URL pattern:
+        // <supabaseUrl>/storage/v1/object/public/<bucket>/<path>
+        return `${supabaseUrl}/storage/v1/object/public/profile-photos/${path}`;
+      }
+
+      return null;
+    }
+
     document.addEventListener("DOMContentLoaded", async function () {
       const user = await wireHeaderAuth({
         protectedPage: true,
@@ -842,7 +859,7 @@
         console.error("Error loading family profile for compatibility:", err);
       }
 
-      // Load real caregivers from profiles
+      // Load real caregivers from profiles (includes profile_photo_url & profile_photo_path)
       const { data: allCaregivers, error } = await supabaseClient
         .from("profiles")
         .select("*")
@@ -971,13 +988,15 @@
           averageRating,
           reviewCount,
           hourlyRate,
-          gender
+          gender,
+          profile_photo_url: p.profile_photo_url,
+          profile_photo_path: p.profile_photo_path
         };
 
         const score = familyProfile
           ? computeMatchScore(caregiverObj, familyProfile, {
               sameLocation: (familyProfile.location || "").toLowerCase() === (caregiverObj.location || "").toLowerCase(),
-              withinRange: false // later: use real distance vs user's selected km range
+              withinRange: false
             })
           : { isVerified: false, points: 0 };
 
@@ -1077,6 +1096,47 @@
       const { filterAndSortProfiles, resetFilters } = applyDiscoveryFilters(profileCards, caregivers);
 
       document.getElementById("emptyStateResetBtn")?.addEventListener("click", resetFilters);
+
+      // Replace avatar initials with uploaded photo (same circle size)
+      const caregiversById = {};
+      caregivers.forEach(({ caregiver: c }) => {
+        caregiversById[c.id] = c;
+      });
+
+      const cards = Array.from(resultsGrid.querySelectorAll(".profile-card"));
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const c = caregiversById[id];
+        const avatarEl = card.querySelector(".profile-avatar");
+        if (!avatarEl || !c) return;
+
+        const profilePhotoUrl = getProfilePhotoUrl(c);
+        const initials = c.name
+          .split(" ")
+          .map((s) => s[0])
+          .slice(0, 2)
+          .join("")
+          .toUpperCase();
+
+        if (profilePhotoUrl) {
+          const img = document.createElement("img");
+          img.src = profilePhotoUrl;
+          img.alt = "";
+          img.style.width = "100%";
+          img.style.height = "100%";
+          img.style.objectFit = "cover";
+          img.style.borderRadius = "50%";
+
+          img.onerror = function () {
+            avatarEl.innerHTML = "";
+            avatarEl.textContent = initials;
+          };
+
+          avatarEl.innerHTML = "";
+          avatarEl.appendChild(img);
+        }
+        // else: keep existing initials, no style change
+      });
     });
 
     function escapeHtml(str) {

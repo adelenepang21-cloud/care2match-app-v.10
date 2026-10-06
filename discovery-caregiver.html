@@ -236,7 +236,7 @@
     </div>
   </nav>
 
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
@@ -648,6 +648,23 @@
       return { filterAndSortProfiles, resetFilters };
     }
 
+    function getProfilePhotoUrl(profile) {
+      // Prefer explicit URL if present
+      if (profile.profile_photo_url) {
+        return profile.profile_photo_url;
+      }
+
+      // Otherwise, build from storage path if present
+      if (profile.profile_photo_path) {
+        const path = profile.profile_photo_path;
+        // Supabase public URL pattern:
+        // <supabaseUrl>/storage/v1/object/public/<bucket>/<path>
+        return `${supabaseUrl}/storage/v1/object/public/profile-photos/${path}`;
+      }
+
+      return null;
+    }
+
     document.addEventListener("DOMContentLoaded", async function () {
       // Wire auth button
       (async function ensureAuthButtonState() {
@@ -854,6 +871,12 @@
         return 0;
       });
 
+      // Build a lookup for profile data by id
+      const familyById = {};
+      allFamilies.forEach((p) => {
+        familyById[p.id] = p;
+      });
+
       sorted.forEach(({ family: f }) => {
         const card = document.createElement("article");
         card.className = "profile-card";
@@ -883,9 +906,10 @@
             ? "No reviews yet"
             : `★ ${f.averageRating.toFixed(1)} (${f.reviewCount})`;
 
+        // We'll fill the avatar content after creating the card, using profile data
         card.innerHTML = `
           <div class="profile-top">
-            <div class="profile-avatar" aria-hidden="true">${initials}</div>
+            <div class="profile-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
 
             <div class="profile-info">
               <h3 class="profile-name">
@@ -918,6 +942,38 @@
         `;
 
         grid.appendChild(card);
+      });
+
+      // Replace avatar initials with photo where available (same circle size/style)
+      const cards = Array.from(grid.querySelectorAll(".profile-card"));
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const p = familyById[id];
+        const avatarEl = card.querySelector(".profile-avatar");
+        if (!avatarEl || !p) return;
+
+        const profilePhotoUrl = getProfilePhotoUrl(p);
+        const initials = avatarEl.textContent.trim();
+
+        if (profilePhotoUrl) {
+          const img = document.createElement("img");
+          img.src = profilePhotoUrl;
+          img.alt = "";
+          img.style.width = "100%";
+          img.style.height = "100%";
+          img.style.objectFit = "cover";
+          img.style.borderRadius = "50%";
+
+          img.onerror = function () {
+            avatarEl.innerHTML = "";
+            avatarEl.textContent = initials;
+          };
+
+          avatarEl.innerHTML = "";
+          avatarEl.appendChild(img);
+        } else {
+          // Keep initials as-is; no style changes so size stays the same as before
+        }
       });
 
       const profileCards = Array.from(grid.querySelectorAll(".profile-card"));
