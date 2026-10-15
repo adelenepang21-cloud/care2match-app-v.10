@@ -49,13 +49,12 @@
 
         <div class="profile-head-actions">
           <a class="primary-btn btn-link" id="btnMessage" href="messages.html">Message</a>
-          <a class="secondary-btn btn-link" id="btnBook" href="bookings.html">Start booking</a>
+          <a class="primary-btn btn-link" id="btnBook" href="bookings.html">Start booking</a>
         </div>
       </div>
     </section>
 
     <section class="dashboard-grid">
-      <!-- Left column: main content -->
       <div class="stack">
         <article class="panel" id="profileDetails">
           <h2 style="font-size:1.2rem; margin:0 0 8px 0;">Details</h2>
@@ -73,17 +72,14 @@
             <!-- Reviews injected here -->
           </div>
         </article>
-      </div>
 
-      <!-- Right column: gallery (optional) -->
-      <aside class="stack">
         <article class="panel" id="profileGalleryPanel" hidden>
           <h2 style="font-size:1.2rem; margin:0 0 8px 0;">Gallery</h2>
           <div id="profileGalleryWrap" class="mt-8">
             <!-- Gallery injected here -->
           </div>
         </article>
-      </aside>
+      </div>
     </section>
   </main>
 
@@ -158,12 +154,34 @@
       margin-top: 8px;
     }
 
-    /* Make panels look consistent */
+    /* Center the profile content with margins on both sides */
+    #mainContent.app-shell {
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .stack {
+      width: 100%;
+      max-width: none;
+    }
+
+    /* Consistent panels */
     #profileDetails,
     #profileAbout,
     #profileReviews,
     #profileGalleryPanel {
       padding: 20px;
+      width: 100%;
     }
 
     #profileDetails h2,
@@ -185,6 +203,10 @@
 
     #profileReviews .mini-card {
       padding: 12px;
+    }
+
+    #profileGalleryPanel {
+      margin-top: 16px;
     }
   </style>
 
@@ -436,7 +458,7 @@
         photoWrap.textContent = initials;
       }
 
-      // Gallery (right column panel)
+      // Gallery (centered, below reviews)
       const galleryPhotos = Array.isArray(profile.gallery_photos)
         ? profile.gallery_photos
         : [];
