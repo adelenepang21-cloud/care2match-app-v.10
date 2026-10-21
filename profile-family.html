@@ -5,131 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care2Match | Family Profile</title>
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <a href="#mainContent" class="skip-link">Skip to content</a>
-
-  <header class="topbar">
-    <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
-        </svg>
-      </span>
-      <span class="brand-text">Care2Match</span>
-    </a>
-
-    <div class="topbar-actions">
-      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
-      <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
-    </div>
-  </header>
-
-  <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
-
-  <main id="mainContent" class="app-shell">
-    <!-- Centered header: photo, then name/location, then buttons -->
-    <section class="page-head profile-compact-head">
-      <div
-        id="profilePhotoWrap"
-        class="profile-photo-lg"
-        style="background: var(--color-surface-blue); width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin: 0 auto;">
-        <!-- Photo or initials injected by JS -->
-      </div>
-
-      <div class="profile-head-center">
-        <h1 id="profileName" style="font-size:1.6rem; margin:0 0 4px 0;">Loading…</h1>
-        <p class="page-subtext" id="profileSubtitle" style="margin:0;">Loading location…</p>
-
-        <div class="profile-head-actions">
-          <a class="primary-btn btn-link" id="btnMessage" href="messages.html">Message</a>
-          <a class="primary-btn btn-link" id="btnBook" href="bookings.html">Start booking</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="dashboard-grid">
-      <div class="stack">
-        <article class="panel" id="profileDetails">
-          <h2 style="font-size:1.2rem; margin:0 0 8px 0;">Details</h2>
-          <p class="muted">Loading…</p>
-        </article>
-
-        <article class="panel" id="profileAbout">
-          <h2 style="font-size:1.2rem; margin:0 0 8px 0;">About</h2>
-          <p class="muted">Loading…</p>
-        </article>
-
-        <article class="panel" id="profileReviews">
-          <h2 style="font-size:1.2rem; margin:0 0 8px 0;">Reviews</h2>
-          <div class="card-list mt-8">
-            <!-- Reviews injected here -->
-          </div>
-        </article>
-
-        <article class="panel" id="profileGalleryPanel" hidden>
-          <h2 style="font-size:1.2rem; margin:0 0 8px 0;">Gallery</h2>
-          <div id="profileGalleryWrap" class="mt-8">
-            <!-- Gallery injected here -->
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom navigation -->
-  <nav class="bottom-nav" aria-label="Primary">
-    <div class="bottom-nav-grid">
-      <a class="bottom-tab" href="discovery-family.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M20 20l-3.5-3.5"></path>
-        </svg>
-        <span>Discovery</span>
-      </a>
-
-      <a class="bottom-tab" href="community.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
-          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
-          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
-          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
-        </svg>
-        <span>Community</span>
-      </a>
-
-      <a class="bottom-tab" href="bookings.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
-          <path d="M16 2v4M8 2v4M3 10h18"></path>
-        </svg>
-        <span>Bookings</span>
-      </a>
-
-      <a class="bottom-tab" href="messages.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <span>Messages</span>
-      </a>
-
-      <a class="bottom-tab" href="dashboard-family.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
-          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-        <span>Dashboard</span>
-      </a>
-    </div>
-  </nav>
 
   <style>
     .profile-compact-head {
@@ -154,41 +35,45 @@
       margin-top: 8px;
     }
 
-    /* Center the profile content with margins on both sides */
     #mainContent.app-shell {
+      width: 100%;
       max-width: 900px;
+      box-sizing: border-box;
       margin-left: auto;
       margin-right: auto;
       padding-left: 24px;
       padding-right: 24px;
     }
 
-    .dashboard-grid {
+    #mainContent .dashboard-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       width: 100%;
     }
 
-    .stack {
+    #mainContent .dashboard-grid > .stack {
       width: 100%;
       max-width: none;
+      min-width: 0;
     }
 
-    /* Consistent panels */
     #profileDetails,
     #profileAbout,
     #profileReviews,
     #profileGalleryPanel {
       padding: 20px;
       width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
     }
 
     #profileDetails h2,
     #profileAbout h2,
     #profileReviews h2,
     #profileGalleryPanel h2 {
-      margin: 0 0 8px 0;
+      margin: 0 0 8px;
       font-size: 1.2rem;
     }
 
@@ -208,34 +93,502 @@
     #profileGalleryPanel {
       margin-top: 16px;
     }
+
+    #profileGalleryPanel[hidden] {
+      display: none;
+    }
+
+    /* Equal-sized gallery thumbnails */
+    #profileGalleryWrap .profile-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      align-items: start;
+    }
+
+    #profileGalleryWrap .profile-gallery-item {
+      min-width: 0;
+      width: 100%;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    #profileGalleryWrap .gallery-photo-button {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--color-surface-blue, #eef4ff);
+      cursor: zoom-in;
+      appearance: none;
+    }
+
+    #profileGalleryWrap .gallery-photo-button img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+    }
+
+    #profileGalleryWrap .gallery-photo-button:focus-visible {
+      outline: 3px solid var(--color-primary, #1766d6);
+      outline-offset: 4px;
+    }
+
+    /* Enlarged gallery viewer */
+    dialog.gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      padding: 20px;
+      border: 0;
+      box-sizing: border-box;
+      background: rgba(0, 0, 0, 0.94);
+      color: #fff;
+      overflow: auto;
+    }
+
+    dialog.gallery-lightbox:not([open]) {
+      display: none;
+    }
+
+    dialog.gallery-lightbox[open] {
+      display: grid;
+      place-items: center;
+    }
+
+    dialog.gallery-lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .gallery-lightbox-content {
+      position: relative;
+      width: min(1100px, 100%);
+      min-width: 0;
+      padding-top: 56px;
+      box-sizing: border-box;
+    }
+
+    .gallery-lightbox-stage {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gallery-lightbox-image {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 72vh;
+      height: 72dvh;
+      min-width: 0;
+      object-fit: contain;
+    }
+
+    .gallery-lightbox-close,
+    .gallery-lightbox-arrow {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+
+    .gallery-lightbox-close {
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .gallery-lightbox-arrow {
+      font-size: 1.35rem;
+    }
+
+    .gallery-lightbox-close:hover,
+    .gallery-lightbox-arrow:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .gallery-lightbox-close:focus-visible,
+    .gallery-lightbox-arrow:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+
+    .gallery-lightbox-arrow:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .gallery-lightbox-counter,
+    .gallery-lightbox-error {
+      margin: 16px 0 0;
+      text-align: center;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .gallery-lightbox-error[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      #mainContent.app-shell {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      #profileGalleryWrap .profile-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      dialog.gallery-lightbox {
+        padding: 12px;
+      }
+
+      .gallery-lightbox-stage {
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        gap: 8px;
+      }
+
+      .gallery-lightbox-close,
+      .gallery-lightbox-arrow {
+        width: 40px;
+        height: 40px;
+      }
+
+      .gallery-lightbox-image {
+        height: 65vh;
+        height: 65dvh;
+      }
+    }
   </style>
+</head>
+
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <header class="topbar">
+    <a
+      href="#"
+      id="brandLink"
+      class="brand brand-link"
+      aria-label="Care2Match home"
+    >
+      <span class="brand-mark" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+        >
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        aria-label="Toggle theme"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <a
+        class="ghost-btn btn-link"
+        id="authActionBtn"
+        href="login.html"
+      >
+        Log in
+      </a>
+    </div>
+  </header>
+
+  <div
+    id="appStatus"
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <main id="mainContent" class="app-shell">
+    <section class="page-head profile-compact-head">
+      <div
+        id="profilePhotoWrap"
+        class="profile-photo-lg"
+        style="background: var(--color-surface-blue); width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin: 0 auto;"
+      ></div>
+
+      <div class="profile-head-center">
+        <h1
+          id="profileName"
+          style="font-size:1.6rem; margin:0 0 4px 0;"
+        >
+          Loading…
+        </h1>
+
+        <p
+          class="page-subtext"
+          id="profileSubtitle"
+          style="margin:0;"
+        >
+          Loading location…
+        </p>
+
+        <div class="profile-head-actions">
+          <a
+            class="primary-btn btn-link"
+            id="btnMessage"
+            href="messages.html"
+          >
+            Message
+          </a>
+
+          <a
+            class="primary-btn btn-link"
+            id="btnBook"
+            href="bookings.html"
+          >
+            Start booking
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="stack">
+        <article class="panel" id="profileDetails">
+          <h2>Details</h2>
+          <p class="muted">Loading…</p>
+        </article>
+
+        <article class="panel" id="profileAbout">
+          <h2>About</h2>
+          <p class="muted">Loading…</p>
+        </article>
+
+        <article class="panel" id="profileReviews">
+          <h2>Reviews</h2>
+          <div class="card-list mt-8"></div>
+        </article>
+
+        <article class="panel" id="profileGalleryPanel" hidden>
+          <h2>Gallery</h2>
+          <div id="profileGalleryWrap" class="mt-8"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-grid">
+      <a class="bottom-tab" href="discovery-caregiver.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Discovery</span>
+      </a>
+
+      <a class="bottom-tab" href="community.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
+          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
+          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
+          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
+        </svg>
+        <span>Community</span>
+      </a>
+
+      <a class="bottom-tab" href="bookings.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+        </svg>
+        <span>Bookings</span>
+      </a>
+
+      <a class="bottom-tab" href="messages.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Messages</span>
+      </a>
+
+      <a
+        class="bottom-tab"
+        id="dashboardNavLink"
+        href="login.html"
+        aria-busy="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Enlarged gallery viewer -->
+  <dialog
+    id="galleryLightbox"
+    class="gallery-lightbox"
+    aria-label="Gallery photo viewer"
+  >
+    <div class="gallery-lightbox-content">
+      <button
+        type="button"
+        id="galleryLightboxClose"
+        class="gallery-lightbox-close"
+        aria-label="Close gallery viewer"
+        autofocus
+      >
+        &times;
+      </button>
+
+      <div class="gallery-lightbox-stage">
+        <button
+          type="button"
+          id="galleryLightboxPrev"
+          class="gallery-lightbox-arrow"
+          aria-label="Previous photo"
+        >
+          &#10094;
+        </button>
+
+        <img
+          id="galleryLightboxImage"
+          class="gallery-lightbox-image"
+          alt=""
+        />
+
+        <button
+          type="button"
+          id="galleryLightboxNext"
+          class="gallery-lightbox-arrow"
+          aria-label="Next photo"
+        >
+          &#10095;
+        </button>
+      </div>
+
+      <p
+        id="galleryLightboxCounter"
+        class="gallery-lightbox-counter"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
+
+      <p
+        id="galleryLightboxError"
+        class="gallery-lightbox-error"
+        role="status"
+        hidden
+      >
+        This photo could not be loaded. Try another photo.
+      </p>
+    </div>
+  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
     const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
 
-    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        storage: localStorage,
-        detectSessionInUrl: true
-      }
-    });
-
-    async function getCurrentUserSafe() {
-      try {
-        const { data: { user }, error } = await supabaseClient.auth.getUser();
-        if (error) {
-          console.error("Auth lookup error:", error);
-          return null;
+    const supabaseClient = supabase.createClient(
+      supabaseUrl,
+      supabaseKey,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          storage: localStorage,
+          detectSessionInUrl: true
         }
-        return user || null;
-      } catch (error) {
-        console.error("Auth lookup failed:", error);
-        return null;
       }
+    );
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
     function setStatusMessage(message) {
@@ -244,58 +597,336 @@
     }
 
     function getQueryParam(name) {
-      const params = new URLSearchParams(window.location.search);
-      return params.get(name);
+      return new URLSearchParams(window.location.search).get(name);
+    }
+
+    async function getCurrentUserSafe() {
+      try {
+        const {
+          data: { user },
+          error
+        } = await supabaseClient.auth.getUser();
+
+        if (error) {
+          console.error("Auth lookup error:", error);
+          return null;
+        }
+
+        return user || null;
+      } catch (error) {
+        console.error("Auth lookup failed:", error);
+        return null;
+      }
     }
 
     function getProfilePhotoUrl(profile) {
       if (profile.profile_photo_url) {
         return profile.profile_photo_url;
       }
+
       if (profile.profile_photo_path) {
-        const path = profile.profile_photo_path;
-        return `${supabaseUrl}/storage/v1/object/public/profile-photos/${path}`;
+        return `${supabaseUrl}/storage/v1/object/public/profile-photos/${profile.profile_photo_path}`;
       }
+
       return null;
     }
 
-    document.addEventListener("DOMContentLoaded", async function () {
-      // Wire auth button
-      (async function ensureAuthButtonState() {
-        const authActionBtn = document.getElementById("authActionBtn");
-        if (!authActionBtn) return;
+    async function ensureAuthButtonState() {
+      const authActionBtn = document.getElementById("authActionBtn");
+      const dashboardNavLink = document.getElementById("dashboardNavLink");
 
+      function preventEarlyNavigation(event) {
+        event.preventDefault();
+        setStatusMessage("Please wait while your dashboard loads.");
+      }
+
+      if (dashboardNavLink) {
+        dashboardNavLink.href = "login.html";
+        dashboardNavLink.setAttribute("aria-busy", "true");
+        dashboardNavLink.addEventListener(
+          "click",
+          preventEarlyNavigation
+        );
+      }
+
+      try {
         const user = await getCurrentUserSafe();
-        if (user) {
-          authActionBtn.textContent = "Log out";
-          authActionBtn.setAttribute("href", "#");
-          authActionBtn.setAttribute("role", "button");
-          authActionBtn.onclick = async function (event) {
-            event.preventDefault();
-            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
-            if (error) {
-              console.error("Logout error:", error);
-              setStatusMessage("We could not log you out. Please try again.");
-              return;
-            }
-            setStatusMessage("You have been logged out.");
-            window.location.href = "login.html";
-          };
-        } else {
-          authActionBtn.textContent = "Log in";
-          authActionBtn.setAttribute("href", "login.html");
-          authActionBtn.removeAttribute("role");
-          authActionBtn.onclick = null;
+
+        if (authActionBtn) {
+          if (user) {
+            authActionBtn.textContent = "Log out";
+            authActionBtn.href = "#";
+            authActionBtn.setAttribute("role", "button");
+
+            authActionBtn.onclick = async function (event) {
+              event.preventDefault();
+
+              const { error } = await supabaseClient.auth.signOut({
+                scope: "local"
+              });
+
+              if (error) {
+                console.error("Logout error:", error);
+                setStatusMessage(
+                  "We could not log you out. Please try again."
+                );
+                return;
+              }
+
+              setStatusMessage("You have been logged out.");
+              window.location.href = "login.html";
+            };
+          } else {
+            authActionBtn.textContent = "Log in";
+            authActionBtn.href = "login.html";
+            authActionBtn.removeAttribute("role");
+            authActionBtn.onclick = null;
+          }
         }
-      })();
+
+        if (!user || !dashboardNavLink) return;
+
+        const { data: currentProfile, error } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single();
+
+        if (error) throw error;
+
+        const dashboardByRole = {
+          caregiver: "dashboard-caregiver.html",
+          family: "dashboard-family.html"
+        };
+
+        const destination = dashboardByRole[currentProfile?.role];
+
+        if (destination) {
+          dashboardNavLink.href = destination;
+        } else {
+          setStatusMessage(
+            "Your account role is missing. Please log in again."
+          );
+        }
+      } catch (error) {
+        console.error("Dashboard role lookup failed:", error);
+        setStatusMessage(
+          "We could not load your dashboard link. Please log in again."
+        );
+      } finally {
+        if (dashboardNavLink) {
+          dashboardNavLink.removeAttribute("aria-busy");
+          dashboardNavLink.removeEventListener(
+            "click",
+            preventEarlyNavigation
+          );
+        }
+      }
+    }
+
+    // Gallery lightbox
+    const galleryViewer = (function setupGalleryViewer() {
+      const dialog = document.getElementById("galleryLightbox");
+      const image = document.getElementById("galleryLightboxImage");
+      const counter = document.getElementById("galleryLightboxCounter");
+      const errorMessage = document.getElementById("galleryLightboxError");
+      const closeButton = document.getElementById("galleryLightboxClose");
+      const previousButton = document.getElementById("galleryLightboxPrev");
+      const nextButton = document.getElementById("galleryLightboxNext");
+
+      let photos = [];
+      let currentIndex = 0;
+      let opener = null;
+      let previousBodyOverflow = "";
+
+      function showPhoto(index) {
+        if (!photos.length) return;
+
+        currentIndex =
+          (index + photos.length) % photos.length;
+
+        errorMessage.hidden = true;
+
+        image.alt =
+          `Gallery photo ${currentIndex + 1} of ${photos.length}`;
+
+        counter.textContent =
+          `${currentIndex + 1} / ${photos.length}`;
+
+        image.src = photos[currentIndex];
+
+        const multiplePhotos = photos.length > 1;
+        previousButton.disabled = !multiplePhotos;
+        nextButton.disabled = !multiplePhotos;
+      }
+
+      function open(photoUrls, startIndex, trigger) {
+        if (!Array.isArray(photoUrls) || !photoUrls.length) {
+          return;
+        }
+
+        photos = [...photoUrls];
+        opener = trigger || document.activeElement;
+
+        showPhoto(startIndex);
+
+        if (!dialog.open) {
+          previousBodyOverflow = document.body.style.overflow;
+          dialog.showModal();
+          document.body.style.overflow = "hidden";
+        }
+
+        closeButton.focus();
+      }
+
+      previousButton.addEventListener("click", () => {
+        showPhoto(currentIndex - 1);
+      });
+
+      nextButton.addEventListener("click", () => {
+        showPhoto(currentIndex + 1);
+      });
+
+      closeButton.addEventListener("click", () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          showPhoto(currentIndex - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          showPhoto(currentIndex + 1);
+        }
+      });
+
+      // Close when the dark area outside the content is clicked.
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+
+      image.addEventListener("error", () => {
+        if (dialog.open) {
+          errorMessage.hidden = false;
+        }
+      });
+
+      image.addEventListener("load", () => {
+        errorMessage.hidden = true;
+      });
+
+      // Escape is handled by the native dialog.
+      dialog.addEventListener("close", () => {
+        document.body.style.overflow = previousBodyOverflow;
+        image.removeAttribute("src");
+        image.alt = "";
+        counter.textContent = "";
+        errorMessage.hidden = true;
+
+        if (opener && opener.isConnected) {
+          opener.focus();
+        }
+
+        photos = [];
+        opener = null;
+      });
+
+      return { open };
+    })();
+
+    function renderGallery(profile) {
+      const galleryPanel = document.getElementById("profileGalleryPanel");
+      const galleryWrap = document.getElementById("profileGalleryWrap");
+
+      const galleryPhotos = (
+        Array.isArray(profile.gallery_photos)
+          ? profile.gallery_photos
+          : []
+      )
+        .map((photo) =>
+          typeof photo === "string" ? photo : photo?.url
+        )
+        .filter((url) => {
+          if (typeof url !== "string") return false;
+
+          try {
+            const parsed = new URL(url);
+            return ["https:", "http:"].includes(parsed.protocol);
+          } catch {
+            return false;
+          }
+        });
+
+      galleryWrap.replaceChildren();
+      galleryPanel.hidden = galleryPhotos.length === 0;
+
+      if (!galleryPhotos.length) return;
+
+      const grid = document.createElement("div");
+      grid.className = "profile-gallery-grid";
+
+      galleryPhotos.forEach((url, index) => {
+        const item = document.createElement("div");
+        item.className = "profile-gallery-item";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gallery-photo-button";
+
+        button.setAttribute(
+          "aria-label",
+          `Enlarge gallery photo ${index + 1} of ${galleryPhotos.length}`
+        );
+
+        button.setAttribute("aria-haspopup", "dialog");
+        button.setAttribute("aria-controls", "galleryLightbox");
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = `Gallery photo ${index + 1}`;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        button.addEventListener("click", () => {
+          galleryViewer.open(
+            galleryPhotos,
+            index,
+            button
+          );
+        });
+
+        button.appendChild(img);
+        item.appendChild(button);
+        grid.appendChild(item);
+      });
+
+      galleryWrap.appendChild(grid);
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      void ensureAuthButtonState();
 
       const familyId = getQueryParam("id");
+
       if (!familyId) {
-        document.getElementById("profileName").textContent = "Family not found";
-        document.getElementById("profileSubtitle").textContent = "No family ID provided.";
-        document.getElementById("profileDetails").innerHTML = '<p class="muted"></p>';
-        document.getElementById("profileAbout").innerHTML = '<p class="muted">No family selected.</p>';
-        document.getElementById("profileReviews").innerHTML = '<p class="muted"></p>';
+        document.getElementById("profileName").textContent =
+          "Family not found";
+
+        document.getElementById("profileSubtitle").textContent =
+          "No family ID provided.";
+
+        document.getElementById("profileDetails").innerHTML =
+          '<p class="muted"></p>';
+
+        document.getElementById("profileAbout").innerHTML =
+          '<p class="muted">No family selected.</p>';
+
+        document.getElementById("profileReviews").innerHTML =
+          '<p class="muted"></p>';
+
         return;
       }
 
@@ -312,33 +943,39 @@
       const aboutEl = document.getElementById("profileAbout");
       const reviewsEl = document.getElementById("profileReviews");
       const photoWrap = document.getElementById("profilePhotoWrap");
-      const galleryPanel = document.getElementById("profileGalleryPanel");
-      const galleryWrap = document.getElementById("profileGalleryWrap");
 
       if (profileError || !profile) {
         nameEl.textContent = "Family not found";
         subtitleEl.textContent = "We could not load this family.";
+
         detailsEl.innerHTML = '<p class="muted"></p>';
-        aboutEl.innerHTML = '<p class="muted">Profile unavailable.</p>';
+
+        aboutEl.innerHTML =
+          '<p class="muted">Profile unavailable.</p>';
+
         reviewsEl.innerHTML = '<p class="muted"></p>';
         return;
       }
 
       const displayName =
-        [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Family";
+        [profile.first_name, profile.last_name]
+          .filter(Boolean)
+          .join(" ") || "Family";
 
       nameEl.textContent = displayName;
-      subtitleEl.textContent = profile.location || "Location not specified";
 
-      // ----- Details: location, budget, verification, gender, ID status -----
+      subtitleEl.textContent =
+        profile.location || "Location not specified";
 
+      // Details
       const budgetText = profile.budget
         ? `$${Number(profile.budget).toFixed(2)}/hr`
         : "Not specified";
 
-      const verifiedBadge = profile.identity_status === "verified"
-        ? '<span class="chip success">Verified</span>'
-        : '<span class="chip">Not verified</span>';
+      const verifiedBadge =
+        profile.identity_status === "verified"
+          ? '<span class="chip success">Verified</span>'
+          : '<span class="chip">Not verified</span>';
 
       const idStatusText =
         profile.identity_status === "verified"
@@ -356,80 +993,120 @@
         <p><strong>ID verification:</strong> ${escapeHtml(idStatusText)}</p>
       `;
 
-      // ----- About: bio, care needs, interests, availability -----
+      // About
+      const careNeeds = Array.isArray(profile.care_needs)
+        ? profile.care_needs
+        : [];
 
-      const careNeeds = Array.isArray(profile.care_needs) ? profile.care_needs : [];
       const careNeedsChips = careNeeds
-        .map((t) => `<span class="chip">${escapeHtml(t)}</span>`)
-        .join("") || '<span class="muted">No care needs listed.</span>';
+        .map((item) =>
+          `<span class="chip">${escapeHtml(item)}</span>`
+        )
+        .join("") ||
+        '<span class="muted">No care needs listed.</span>';
 
-      const interests = Array.isArray(profile.interests) ? profile.interests : [];
+      const interests = Array.isArray(profile.interests)
+        ? profile.interests
+        : [];
+
       const interestsChips = interests
-        .map((i) => `<span class="chip">${escapeHtml(i)}</span>`)
-        .join("") || '<span class="muted">No interests listed.</span>';
+        .map((item) =>
+          `<span class="chip">${escapeHtml(item)}</span>`
+        )
+        .join("") ||
+        '<span class="muted">No interests listed.</span>';
 
-      // Availability: list all 7 days, show time or "Not available"
-      const allDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      const allDays = [
+        "Monday", "Tuesday", "Wednesday", "Thursday",
+        "Friday", "Saturday", "Sunday"
+      ];
 
-      let availabilityListHtml = "";
+      const byDay = {};
 
-      if (profile.availability && Array.isArray(profile.availability)) {
-        const byDay = {};
-        profile.availability.forEach((d) => {
-          if (!d || !d.day) return;
-          const key = d.day.toLowerCase();
-          byDay[key] = d;
+      if (Array.isArray(profile.availability)) {
+        profile.availability.forEach((entry) => {
+          if (!entry || typeof entry.day !== "string") return;
+          byDay[entry.day.toLowerCase()] = entry;
         });
-
-        availabilityListHtml = allDays
-          .map((day) => {
-            const row = byDay[day.toLowerCase()];
-            const enabled = row && row.enabled === true && row.start && row.end;
-            const timeText = enabled ? `${row.start}–${row.end}` : "Not available";
-            return `<div>${day} &nbsp; <span class="muted">${timeText}</span></div>`;
-          })
-          .join("");
-      } else {
-        availabilityListHtml = allDays
-          .map((day) => `<div>${day} &nbsp; <span class="muted">Not available</span></div>`)
-          .join("");
       }
+
+      const availabilityListHtml = allDays
+        .map((day) => {
+          const row = byDay[day.toLowerCase()];
+
+          const enabled =
+            row &&
+            row.enabled === true &&
+            row.start &&
+            row.end;
+
+          const timeText = enabled
+            ? `${row.start}–${row.end}`
+            : "Not available";
+
+          return `
+            <div>
+              ${day}
+              &nbsp;
+              <span class="muted">${escapeHtml(timeText)}</span>
+            </div>
+          `;
+        })
+        .join("");
 
       aboutEl.innerHTML = `
         <h2>About</h2>
 
-        <p><strong>Bio:</strong> ${escapeHtml(profile.bio || "No bio provided.")}</p>
+        <p>
+          <strong>Bio:</strong>
+          ${escapeHtml(profile.bio || "No bio provided.")}
+        </p>
 
         <div style="margin-top:12px;">
-          <div class="profile-section-label" style="margin-bottom:6px;">Care needs</div>
+          <div
+            class="profile-section-label"
+            style="margin-bottom:6px;"
+          >
+            Care needs
+          </div>
           <div class="chips-wrap">${careNeedsChips}</div>
         </div>
 
         <div style="margin-top:12px;">
-          <div class="profile-section-label" style="margin-bottom:6px;">Interests</div>
+          <div
+            class="profile-section-label"
+            style="margin-bottom:6px;"
+          >
+            Interests
+          </div>
           <div class="chips-wrap">${interestsChips}</div>
         </div>
 
         <div style="margin-top:12px;">
-          <div class="profile-section-label" style="margin-bottom:6px;">Availability</div>
+          <div
+            class="profile-section-label"
+            style="margin-bottom:6px;"
+          >
+            Availability
+          </div>
+
           <div class="muted" style="line-height:1.6;">
             ${availabilityListHtml}
           </div>
         </div>
       `;
 
-      // Profile photo in compact header (circular)
+      // Profile photo
       const profilePhotoUrl = getProfilePhotoUrl(profile);
 
       const initials = displayName
-        .split(" ")
-        .map((s) => s[0])
+        .split(/\s+/)
+        .map((part) => part[0])
         .slice(0, 2)
         .join("")
         .toUpperCase();
 
-      // Clear previous content first
-      photoWrap.innerHTML = "";
+      photoWrap.replaceChildren();
       photoWrap.style.display = "grid";
       photoWrap.style.placeItems = "center";
       photoWrap.style.fontWeight = "700";
@@ -446,7 +1123,7 @@
         img.style.borderRadius = "50%";
 
         img.onerror = function () {
-          photoWrap.innerHTML = "";
+          photoWrap.replaceChildren();
           photoWrap.textContent = initials;
         };
 
@@ -455,30 +1132,10 @@
         photoWrap.textContent = initials;
       }
 
-      // Gallery (centered, below reviews)
-      const galleryPhotos = Array.isArray(profile.gallery_photos)
-        ? profile.gallery_photos
-        : [];
+      // Gallery grid with expandable photos
+      renderGallery(profile);
 
-      if (galleryPhotos.length) {
-        galleryPanel.hidden = false;
-        galleryWrap.innerHTML = `
-          <div class="profile-gallery-grid">
-            ${galleryPhotos
-              .map((p) => {
-                const url = typeof p === "string" ? p : p.url;
-                return `<div class="profile-gallery-item"><img src="${escapeHtml(url)}" alt=""></div>`;
-              })
-              .join("")}
-          </div>
-        `;
-      } else {
-        galleryPanel.hidden = true;
-        galleryWrap.innerHTML = "";
-      }
-
-      // ---------- Reviews ----------
-
+      // Reviews
       let averageRating = null;
       let reviewCount = 0;
 
@@ -497,18 +1154,19 @@
         reviewCount = profile.ratings_summary.count;
       }
 
-      const { data: reviews, error: reviewsError } = await supabaseClient
-        .from("reviews")
-        .select(`
-          id,
-          rating,
-          comment,
-          created_at,
-          reviewer_user_id,
-          booking_id
-        `)
-        .eq("reviewed_user_id", familyId)
-        .order("created_at", { ascending: false });
+      const { data: reviews, error: reviewsError } =
+        await supabaseClient
+          .from("reviews")
+          .select(`
+            id,
+            rating,
+            comment,
+            created_at,
+            reviewer_user_id,
+            booking_id
+          `)
+          .eq("reviewed_user_id", familyId)
+          .order("created_at", { ascending: false });
 
       let reviewsHtml = "";
 
@@ -517,17 +1175,29 @@
       } else {
         reviewsHtml = `
           <p class="muted">
-            Average rating: <strong>★ ${averageRating.toFixed(1)}</strong> (${reviewCount} ${reviewCount === 1 ? "review" : "reviews"})
+            Average rating:
+            <strong>★ ${averageRating.toFixed(1)}</strong>
+            (${reviewCount} ${reviewCount === 1 ? "review" : "reviews"})
           </p>
         `;
       }
 
       if (!reviewsError && reviews && reviews.length > 0) {
-        const reviewerIds = [...new Set(reviews.map((r) => r.reviewer_user_id).filter(Boolean))];
+        const reviewerIds = [
+          ...new Set(
+            reviews
+              .map((review) => review.reviewer_user_id)
+              .filter(Boolean)
+          )
+        ];
 
         let reviewerProfiles = [];
+
         if (reviewerIds.length) {
-          const { data: profilesData, error: profilesError } = await supabaseClient
+          const {
+            data: profilesData,
+            error: profilesError
+          } = await supabaseClient
             .from("profiles")
             .select("id, first_name, last_name")
             .in("id", reviewerIds);
@@ -538,29 +1208,40 @@
         }
 
         const profileById = {};
-        reviewerProfiles.forEach((p) => {
-          profileById[p.id] = p;
+
+        reviewerProfiles.forEach((reviewer) => {
+          profileById[reviewer.id] = reviewer;
         });
 
         reviewsHtml += '<div style="margin-top:12px;">';
 
-        reviews.forEach((r) => {
-          const reviewer = profileById[r.reviewer_user_id];
+        reviews.forEach((review) => {
+          const reviewer =
+            profileById[review.reviewer_user_id];
+
           const authorName =
             [reviewer?.first_name, reviewer?.last_name]
               .filter(Boolean)
               .join(" ") || "Anonymous";
 
-          const rating = typeof r.rating === "number" ? r.rating : 0;
-          const comment = r.comment || "";
-          const date = r.created_at ? new Date(r.created_at).toLocaleDateString() : "";
+          const rating =
+            typeof review.rating === "number"
+              ? review.rating
+              : 0;
+
+          const comment = review.comment || "";
+
+          const date = review.created_at
+            ? new Date(review.created_at).toLocaleDateString()
+            : "";
 
           reviewsHtml += `
             <div class="mini-card" style="margin-bottom:10px;">
               <div class="row-between">
                 <strong>${escapeHtml(authorName)}</strong>
-                <span class="muted">${date}</span>
+                <span class="muted">${escapeHtml(date)}</span>
               </div>
+
               <p class="muted" style="margin-top:8px;">
                 ★ ${rating}${comment ? " · " + escapeHtml(comment) : ""}
               </p>
@@ -578,15 +1259,6 @@
         </div>
       `;
     });
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
   </script>
 </body>
 </html>

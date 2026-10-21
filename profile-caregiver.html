@@ -34,13 +34,11 @@
   <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
 
   <main id="mainContent" class="app-shell">
-    <!-- Centered header: photo, then name/location, then buttons -->
     <section class="page-head profile-compact-head">
       <div
         id="profilePhotoWrap"
         class="profile-photo-lg"
         style="background: var(--color-surface-blue); width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin: 0 auto;">
-        <!-- Photo or initials injected by JS -->
       </div>
 
       <div class="profile-head-center">
@@ -83,7 +81,6 @@
     </section>
   </main>
 
-  <!-- Bottom navigation -->
   <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-grid">
       <a class="bottom-tab" href="discovery-caregiver.html">
@@ -119,7 +116,12 @@
         <span>Messages</span>
       </a>
 
-      <a class="bottom-tab" href="dashboard-caregiver.html">
+      <!-- Destination is resolved from the signed-in user's role. -->
+      <a
+        class="bottom-tab"
+        id="dashboardNavLink"
+        href="login.html"
+        aria-busy="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
@@ -154,7 +156,6 @@
       margin-top: 8px;
     }
 
-    /* Center the profile content with margins on both sides */
     #mainContent.app-shell {
       max-width: 900px;
       margin-left: auto;
@@ -175,7 +176,6 @@
       max-width: none;
     }
 
-    /* Consistent panels */
     #profileDetails,
     #profileAbout,
     #profileReviews,
@@ -227,10 +227,12 @@
     async function getCurrentUserSafe() {
       try {
         const { data: { user }, error } = await supabaseClient.auth.getUser();
+
         if (error) {
           console.error("Auth lookup error:", error);
           return null;
         }
+
         return user || null;
       } catch (error) {
         console.error("Auth lookup failed:", error);
@@ -252,44 +254,110 @@
       if (profile.profile_photo_url) {
         return profile.profile_photo_url;
       }
+
       if (profile.profile_photo_path) {
-        const path = profile.profile_photo_path;
-        return `${supabaseUrl}/storage/v1/object/public/profile-photos/${path}`;
+        return `${supabaseUrl}/storage/v1/object/public/profile-photos/${profile.profile_photo_path}`;
       }
+
       return null;
     }
 
-    document.addEventListener("DOMContentLoaded", async function () {
-      // Wire auth button
-      (async function ensureAuthButtonState() {
-        const authActionBtn = document.getElementById("authActionBtn");
-        if (!authActionBtn) return;
+    async function ensureAuthButtonState() {
+      const authActionBtn = document.getElementById("authActionBtn");
+      const dashboardNavLink = document.getElementById("dashboardNavLink");
 
+      function preventEarlyNavigation(event) {
+        event.preventDefault();
+        setStatusMessage("Please wait while your dashboard loads.");
+      }
+
+      if (dashboardNavLink) {
+        dashboardNavLink.href = "login.html";
+        dashboardNavLink.setAttribute("aria-busy", "true");
+        dashboardNavLink.addEventListener("click", preventEarlyNavigation);
+      }
+
+      try {
         const user = await getCurrentUserSafe();
-        if (user) {
-          authActionBtn.textContent = "Log out";
-          authActionBtn.setAttribute("href", "#");
-          authActionBtn.setAttribute("role", "button");
-          authActionBtn.onclick = async function (event) {
-            event.preventDefault();
-            const { error } = await supabaseClient.auth.signOut({ scope: "local" });
-            if (error) {
-              console.error("Logout error:", error);
-              setStatusMessage("We could not log you out. Please try again.");
-              return;
-            }
-            setStatusMessage("You have been logged out.");
-            window.location.href = "login.html";
-          };
-        } else {
-          authActionBtn.textContent = "Log in";
-          authActionBtn.setAttribute("href", "login.html");
-          authActionBtn.removeAttribute("role");
-          authActionBtn.onclick = null;
+
+        if (authActionBtn) {
+          if (user) {
+            authActionBtn.textContent = "Log out";
+            authActionBtn.href = "#";
+            authActionBtn.setAttribute("role", "button");
+
+            authActionBtn.onclick = async function (event) {
+              event.preventDefault();
+
+              const { error } = await supabaseClient.auth.signOut({
+                scope: "local"
+              });
+
+              if (error) {
+                console.error("Logout error:", error);
+                setStatusMessage(
+                  "We could not log you out. Please try again."
+                );
+                return;
+              }
+
+              setStatusMessage("You have been logged out.");
+              window.location.href = "login.html";
+            };
+          } else {
+            authActionBtn.textContent = "Log in";
+            authActionBtn.href = "login.html";
+            authActionBtn.removeAttribute("role");
+            authActionBtn.onclick = null;
+          }
         }
-      })();
+
+        if (!user || !dashboardNavLink) return;
+
+        // Resolve the viewer's role separately from the displayed profile.
+        const { data: currentProfile, error } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single();
+
+        if (error) throw error;
+
+        const dashboardByRole = {
+          caregiver: "dashboard-caregiver.html",
+          family: "dashboard-family.html"
+        };
+
+        const destination = dashboardByRole[currentProfile?.role];
+
+        if (destination) {
+          dashboardNavLink.href = destination;
+        } else {
+          setStatusMessage(
+            "Your account role is missing. Please log in again."
+          );
+        }
+      } catch (error) {
+        console.error("Dashboard role lookup failed:", error);
+        setStatusMessage(
+          "We could not load your dashboard link. Please log in again."
+        );
+      } finally {
+        if (dashboardNavLink) {
+          dashboardNavLink.removeAttribute("aria-busy");
+          dashboardNavLink.removeEventListener(
+            "click",
+            preventEarlyNavigation
+          );
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      void ensureAuthButtonState();
 
       const caregiverId = getQueryParam("id");
+
       if (!caregiverId) {
         document.getElementById("profileName").textContent = "Caregiver not found";
         document.getElementById("profileSubtitle").textContent = "No caregiver ID provided.";
@@ -330,8 +398,7 @@
       nameEl.textContent = displayName;
       subtitleEl.textContent = profile.location || "Location not specified";
 
-      // ----- Details: location, hourly rate, verification, gender, ID status -----
-
+      // Details
       const hourlyRateText = profile.hourly_rate
         ? `$${Number(profile.hourly_rate).toFixed(2)}/hr`
         : "Not specified";
@@ -356,8 +423,7 @@
         <p><strong>ID verification:</strong> ${escapeHtml(idStatusText)}</p>
       `;
 
-      // ----- About: bio, skills, interests, availability -----
-
+      // About
       const careTypes = Array.isArray(profile.care_types_provided)
         ? profile.care_types_provided
         : [];
@@ -366,30 +432,38 @@
         .map((t) => `<span class="chip">${escapeHtml(t)}</span>`)
         .join("") || '<span class="muted">No skills listed.</span>';
 
-      const interests = Array.isArray(profile.interests) ? profile.interests : [];
+      const interests = Array.isArray(profile.interests)
+        ? profile.interests
+        : [];
+
       const interestsChips = interests
         .map((i) => `<span class="chip">${escapeHtml(i)}</span>`)
         .join("") || '<span class="muted">No interests listed.</span>';
 
-      // Availability: list all 7 days, show time or "Not available"
-      const allDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      const allDays = [
+        "Monday", "Tuesday", "Wednesday", "Thursday",
+        "Friday", "Saturday", "Sunday"
+      ];
 
       let availabilityListHtml = "";
 
       if (profile.availability && Array.isArray(profile.availability)) {
         const byDay = {};
+
         profile.availability.forEach((d) => {
           if (!d || !d.day) return;
-          const key = d.day.toLowerCase();
-          byDay[key] = d;
+          byDay[d.day.toLowerCase()] = d;
         });
 
         availabilityListHtml = allDays
           .map((day) => {
             const row = byDay[day.toLowerCase()];
             const enabled = row && row.enabled === true && row.start && row.end;
-            const timeText = enabled ? `${row.start}–${row.end}` : "Not available";
-            return `<div>${day} &nbsp; <span class="muted">${timeText}</span></div>`;
+            const timeText = enabled
+              ? `${row.start}–${row.end}`
+              : "Not available";
+
+            return `<div>${day} &nbsp; <span class="muted">${escapeHtml(timeText)}</span></div>`;
           })
           .join("");
       } else {
@@ -421,7 +495,7 @@
         </div>
       `;
 
-      // Profile photo in compact header (circular)
+      // Profile photo
       const profilePhotoUrl = getProfilePhotoUrl(profile);
 
       const initials = displayName
@@ -431,7 +505,6 @@
         .join("")
         .toUpperCase();
 
-      // Clear previous content first
       photoWrap.innerHTML = "";
       photoWrap.style.display = "grid";
       photoWrap.style.placeItems = "center";
@@ -458,7 +531,7 @@
         photoWrap.textContent = initials;
       }
 
-      // Gallery (centered, below reviews)
+      // Gallery remains hidden when no photos are saved.
       const galleryPhotos = Array.isArray(profile.gallery_photos)
         ? profile.gallery_photos
         : [];
@@ -480,8 +553,7 @@
         galleryWrap.innerHTML = "";
       }
 
-      // ---------- Reviews ----------
-
+      // Reviews
       let averageRating = null;
       let reviewCount = 0;
 
@@ -520,15 +592,21 @@
       } else {
         reviewsHtml = `
           <p class="muted">
-            Average rating: <strong>★ ${averageRating.toFixed(1)}</strong> (${reviewCount} ${reviewCount === 1 ? "review" : "reviews"})
+            Average rating: <strong>★ ${averageRating.toFixed(1)}</strong>
+            (${reviewCount} ${reviewCount === 1 ? "review" : "reviews"})
           </p>
         `;
       }
 
       if (!reviewsError && reviews && reviews.length > 0) {
-        const reviewerIds = [...new Set(reviews.map((r) => r.reviewer_user_id).filter(Boolean))];
+        const reviewerIds = [
+          ...new Set(
+            reviews.map((r) => r.reviewer_user_id).filter(Boolean)
+          )
+        ];
 
         let reviewerProfiles = [];
+
         if (reviewerIds.length) {
           const { data: profilesData, error: profilesError } = await supabaseClient
             .from("profiles")
@@ -541,6 +619,7 @@
         }
 
         const profileById = {};
+
         reviewerProfiles.forEach((p) => {
           profileById[p.id] = p;
         });
@@ -549,6 +628,7 @@
 
         reviews.forEach((r) => {
           const reviewer = profileById[r.reviewer_user_id];
+
           const authorName =
             [reviewer?.first_name, reviewer?.last_name]
               .filter(Boolean)
@@ -556,7 +636,9 @@
 
           const rating = typeof r.rating === "number" ? r.rating : 0;
           const comment = r.comment || "";
-          const date = r.created_at ? new Date(r.created_at).toLocaleDateString() : "";
+          const date = r.created_at
+            ? new Date(r.created_at).toLocaleDateString()
+            : "";
 
           reviewsHtml += `
             <div class="mini-card" style="margin-bottom:10px;">
