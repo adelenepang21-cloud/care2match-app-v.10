@@ -11,6 +11,7 @@
 <body>
   <a href="#mainContent" class="skip-link">Skip to content</a>
 
+
   <header class="topbar">
     <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
       <span class="brand-mark" aria-hidden="true">
@@ -20,6 +21,7 @@
       </span>
       <span class="brand-text">Care2Match</span>
     </a>
+
 
     <div class="topbar-actions">
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
@@ -31,7 +33,9 @@
     </div>
   </header>
 
+
   <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
+
 
   <main id="mainContent" class="discovery-shell">
     <section class="discovery-hero">
@@ -42,6 +46,7 @@
       </p>
     </section>
 
+
     <section class="toolbar-card">
       <details class="filters-panel" open>
         <summary class="filters-summary">
@@ -51,6 +56,7 @@
           </div>
           <span class="filters-summary-icon" aria-hidden="true">⌄</span>
         </summary>
+
 
         <div class="filters-panel-body">
           <div class="filters-grid">
@@ -63,6 +69,7 @@
                 placeholder="Start your search"
               />
             </div>
+
 
             <div class="field">
               <label for="locationFilter">Maximum Distance</label>
@@ -80,6 +87,7 @@
               </div>
             </div>
 
+
             <div class="field">
               <label for="rateFilter">Maximum Hourly Rate</label>
               <div class="range-field">
@@ -96,6 +104,7 @@
               </div>
             </div>
 
+
             <div class="field">
               <label for="sortSelect">Sort by</label>
               <select id="sortSelect" class="search-input">
@@ -106,6 +115,7 @@
                 <option value="rating_low_high">Rating: low to high</option>
               </select>
             </div>
+
 
             <div class="field">
               <div class="filter-group-label" id="genderFilterLabel">Gender</div>
@@ -120,6 +130,7 @@
                 <button type="button" class="filter-option" data-value="non-binary" aria-pressed="false">Non-binary</button>
               </div>
             </div>
+
 
             <div class="field">
               <div class="filter-group-label" id="careTypeFilterLabel">Qualifications / Care Needs</div>
@@ -138,6 +149,7 @@
               </div>
             </div>
 
+
             <div class="field">
               <div class="filter-group-label" id="availabilityFilterLabel">Availability</div>
               <div
@@ -155,6 +167,7 @@
               </div>
             </div>
 
+
             <div class="field">
               <div class="filter-group-label" id="verificationFilterLabel">Identity Verification</div>
               <div
@@ -169,7 +182,9 @@
               </div>
             </div>
 
+
           </div>
+
 
           <div class="filters-actions">
             <button type="button" class="ghost-btn" id="resetFiltersBtn">Reset Filters</button>
@@ -177,6 +192,7 @@
         </div>
       </details>
     </section>
+
 
     <section class="section-card">
       <div class="results-head">
@@ -187,9 +203,11 @@
         <div class="results-count" id="resultsCount">0 profiles</div>
       </div>
 
+
       <div class="results-grid" id="resultsGrid">
         <!-- Caregivers will be injected here by JS -->
       </div>
+
 
       <div class="empty-state" id="emptyState" hidden>
         <div class="empty-state-icon" aria-hidden="true">🔎</div>
@@ -202,6 +220,7 @@
     </section>
   </main>
 
+
   <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-grid">
       <a class="bottom-tab active" href="discovery-family.html" aria-current="page">
@@ -211,6 +230,7 @@
         </svg>
         <span>Discovery</span>
       </a>
+
 
       <a class="bottom-tab" href="community.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -222,6 +242,7 @@
         <span>Community</span>
       </a>
 
+
       <a class="bottom-tab" href="bookings.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="3" y="4" width="18" height="17" rx="2"></rect>
@@ -230,12 +251,14 @@
         <span>Bookings</span>
       </a>
 
+
       <a class="bottom-tab" href="messages.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
         <span>Messages</span>
       </a>
+
 
       <a class="bottom-tab" href="dashboard-family.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -248,6 +271,7 @@
       </a>
     </div>
   </nav>
+
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -825,6 +849,59 @@
       return null;
     }
 
+   function renderQualificationChips(profile) {
+  const qualifications = Array.isArray(
+    profile?.qualifications
+  )
+    ? profile.qualifications
+    : [];
+
+  if (!qualifications.length) {
+    return "";
+  }
+
+  return qualifications
+    .map((qualification) => {
+      const name =
+        qualification?.name || "Qualification";
+
+      const isVerified =
+        qualification?.status === "verified";
+
+      const verifiedIcon = isVerified
+        ? `
+          <span
+            class="verified-icon"
+            title="Verified"
+            aria-label="Verified"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6L9 17l-5-5"></path>
+            </svg>
+          </span>
+        `
+        : "";
+
+      return `
+        <span class="chip qualification-chip">
+          ${escapeHtml(name)}
+          ${verifiedIcon}
+        </span>
+      `;
+    })
+    .join("");
+}
+
     document.addEventListener("DOMContentLoaded", async function () {
       const user = await wireHeaderAuth({
         protectedPage: true,
@@ -1044,6 +1121,13 @@
             .map((t) => `<span class="chip">${escapeHtml(t)}</span>`)
             .join("");
 
+          const originalCaregiverProfile = allCaregivers.find(
+            (profile) => profile.id === c.id
+          );
+
+          const qualificationChips =
+            renderQualificationChips(originalCaregiverProfile);
+
           const availText =
             c.availabilityLabels.length > 0
               ? c.availabilityLabels.join(" · ")
@@ -1081,6 +1165,20 @@
 
             <div class="profile-section-label">Strengths</div>
             <div class="chips-wrap">${careChips}</div>
+
+            ${
+              qualificationChips
+                ? `
+                  <div class="profile-section-label">
+                    Qualifications
+                  </div>
+
+                  <div class="chips-wrap qualification-chips">
+                    ${qualificationChips}
+                  </div>
+                `
+                : ""
+            }
 
             <div class="profile-actions">
               <a class="primary-btn btn-link" href="messages.html">Message</a>

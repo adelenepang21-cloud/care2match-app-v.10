@@ -3873,3 +3873,25 @@ select.search-input:focus-visible,
     gap: 10px;
   }
 }
+
+.qualification-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.verified-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--color-success, #16a34a);
+  flex-shrink: 0;
+}
+
+.verified-icon svg {
+  width: 14px;
+  height: 14px;
+}

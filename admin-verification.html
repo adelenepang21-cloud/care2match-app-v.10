@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="theme.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Admin Verification</title>
+
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .admin-document {
+      overflow-wrap: anywhere;
+    }
+
+    .admin-document .document-name {
+      margin: 8px 0 0;
+    }
+
+    .admin-document .document-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .admin-document .view-document-btn,
+    .admin-document .approve-document-btn,
+    .admin-document .reject-document-btn {
+      margin-top: 0;
+    }
+
+    .admin-document .reject-document-btn {
+      color: var(--color-danger, #b42318);
+      border-color: var(--color-danger, #b42318);
+    }
+
+    .admin-document .review-note {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <div
+    id="appStatus"
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <div id="app">
+    <div class="loading-screen" aria-busy="true">
+      <div class="loading-card">
+        <h1>Loading verification queue</h1>
+
+        <div class="loading-lines">
+          <div class="shimmer" style="width: 44%;"></div>
+          <div class="shimmer" style="width: 100%;"></div>
+          <div class="shimmer" style="width: 88%;"></div>
+          <div class="shimmer" style="width: 76%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const supabaseUrl =
+      "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+
+    const supabaseKey =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+
+    const supabaseClient = supabase.createClient(
+      supabaseUrl,
+      supabaseKey
+    );
+
+    function setStatusMessage(message) {
+      const status =
+        document.getElementById("appStatus");
+
+      if (status) {
+        status.textContent = message;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function statusLabel(status) {
+      switch (status) {
+        case "verified":
+          return "Approved";
+
+        case "rejected":
+          return "Rejected";
+
+        case "submitted":
+          return "Pending";
+
+        default:
+          return "Not submitted";
+      }
+    }
+
+    function statusClass(status) {
+      switch (status) {
+        case "verified":
+          return "chip success";
+
+        case "rejected":
+          return "chip warning";
+
+        case "submitted":
+          return "chip";
+
+        default:
+          return "chip";
+      }
+    }
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      async function () {
+        const app = document.getElementById("app");
+
+        const {
+          data: { user },
+          error: userError
+        } = await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        const {
+          data: adminProfile,
+          error: adminProfileError
+        } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (adminProfileError) {
+          setStatusMessage(
+            "Could not verify admin access."
+          );
+
+          app.innerHTML = `
+            <div class="loading-screen">
+              <div class="error-card">
+                <h1>Access error</h1>
+                <p>${escapeHtml(adminProfileError.message)}</p>
+              </div>
+            </div>
+          `;
+
+          return;
+        }
+
+        if (!adminProfile || adminProfile.role !== "admin") {
+          app.innerHTML = `
+            <div class="loading-screen">
+              <div class="error-card">
+                <h1>Admin access required</h1>
+                <p>
+                  This page is only available to Care2Match
+                  administrators.
+                </p>
+
+                <div class="inline-actions">
+                  <a
+                    class="primary-btn btn-link"
+                    href="dashboard-caregiver.html"
+                  >
+                    Go to dashboard
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+
+          return;
+        }
+
+        const {
+          data: caregiverProfiles,
+          error: caregiverError
+        } = await supabaseClient
+          .from("profiles")
+          .select(
+            `
+            id,
+            first_name,
+            last_name,
+            email,
+            qualifications
+          `
+          )
+          .eq("role", "caregiver")
+          .order("first_name", { ascending: true });
+
+        if (caregiverError) {
+          app.innerHTML = `
+            <div class="loading-screen">
+              <div class="error-card">
+                <h1>Could not load caregivers</h1>
+                <p>${escapeHtml(caregiverError.message)}</p>
+              </div>
+            </div>
+          `;
+
+          return;
+        }
+
+        const documentRows = [];
+
+        caregiverProfiles.forEach((caregiver) => {
+          const qualifications = Array.isArray(
+            caregiver.qualifications
+          )
+            ? caregiver.qualifications
+            : [];
+
+          qualifications.forEach((qualification, index) => {
+            if (!qualification?.file_path) return;
+
+            documentRows.push({
+              caregiverId: caregiver.id,
+              caregiverName:
+                [
+                  caregiver.first_name,
+                  caregiver.last_name
+                ]
+                  .filter(Boolean)
+                  .join(" ") || "Caregiver",
+              caregiverEmail: caregiver.email || "",
+              qualificationIndex: index,
+              qualificationName:
+                qualification.name || "Document",
+              fileName:
+                qualification.file_name ||
+                "Uploaded document",
+              filePath: qualification.file_path,
+              status:
+                qualification.status || "listed",
+              note: qualification.admin_note || ""
+            });
+          });
+        });
+
+        const pendingDocuments = documentRows.filter(
+          (row) => row.status === "submitted"
+        );
+
+        const reviewedDocuments = documentRows.filter(
+          (row) =>
+            row.status === "verified" ||
+            row.status === "rejected"
+        );
+
+        app.innerHTML = `
+          <header class="topbar">
+            <a
+              href="#"
+              class="brand brand-link"
+              aria-label="Care2Match admin"
+            >
+              <span class="brand-mark" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                >
+                  <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+                </svg>
+              </span>
+              <span class="brand-text">Care2Match Admin</span>
+            </a>
+
+            <div class="topbar-actions">
+              <a
+                class="ghost-btn btn-link"
+                href="dashboard-caregiver.html"
+              >
+                Dashboard
+              </a>
+
+              <a
+                class="ghost-btn btn-link"
+                id="logoutBtn"
+                href="#"
+              >
+                Log out
+              </a>
+            </div>
+          </header>
+
+          <main
+            class="app-shell"
+            id="mainContent"
+          >
+            <section class="page-head">
+              <div class="eyebrow">
+                Admin workspace
+              </div>
+
+              <h1>Verification queue</h1>
+
+              <p class="page-subtext">
+                Review documents submitted by caregivers and
+                update their verification status.
+              </p>
+            </section>
+
+            <section class="dashboard-grid">
+              <div class="stack">
+                <article class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>Pending review</h2>
+                      <p class="muted mt-8">
+                        Documents waiting for an admin
+                        decision.
+                      </p>
+                    </div>
+
+                    <span class="chip">
+                      ${pendingDocuments.length} pending
+                    </span>
+                  </div>
+
+                  <div class="card-list">
+                    ${
+                      pendingDocuments.length
+                        ? pendingDocuments
+                            .map(
+                              (row) => `
+                                <div
+                                  class="mini-card admin-document"
+                                  data-caregiver-id="${escapeHtml(row.caregiverId)}"
+                                  data-qualification-index="${row.qualificationIndex}"
+                                >
+                                  <div class="row-between">
+                                    <strong>
+                                      ${escapeHtml(row.qualificationName)}
+                                    </strong>
+
+                                    <span class="${statusClass(row.status)}">
+                                      ${statusLabel(row.status)}
+                                    </span>
+                                  </div>
+
+                                  <p class="muted document-name">
+                                    Caregiver:
+                                    ${escapeHtml(row.caregiverName)}
+                                  </p>
+
+                                  <p class="muted document-name">
+                                    Email:
+                                    ${escapeHtml(row.caregiverEmail)}
+                                  </p>
+
+                                  <p class="muted document-name">
+                                    Document:
+                                    ${escapeHtml(row.fileName)}
+                                  </p>
+
+                                  <div class="document-actions">
+                                    <button
+                                      type="button"
+                                      class="secondary-btn view-document-btn"
+                                      data-file-path="${escapeHtml(row.filePath)}"
+                                    >
+                                      View document
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      class="primary-btn approve-document-btn"
+                                      data-action="verified"
+                                    >
+                                      Approve
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      class="secondary-btn reject-document-btn"
+                                      data-action="rejected"
+                                    >
+                                      Reject
+                                    </button>
+                                  </div>
+                                </div>
+                              `
+                            )
+                            .join("")
+                        : `
+                          <div class="empty-state">
+                            No documents are waiting for review
+                            right now.
+                          </div>
+                        `
+                    }
+                  </div>
+                </article>
+
+                <article class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2>Recently reviewed</h2>
+                      <p class="muted mt-8">
+                        Documents that have already been
+                        approved or rejected.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card-list">
+                    ${
+                      reviewedDocuments.length
+                        ? reviewedDocuments
+                            .map(
+                              (row) => `
+                                <div
+                                  class="mini-card admin-document"
+                                  data-caregiver-id="${escapeHtml(row.caregiverId)}"
+                                  data-qualification-index="${row.qualificationIndex}"
+                                >
+                                  <div class="row-between">
+                                    <strong>
+                                      ${escapeHtml(row.qualificationName)}
+                                    </strong>
+
+                                    <span class="${statusClass(row.status)}">
+                                      ${statusLabel(row.status)}
+                                    </span>
+                                  </div>
+
+                                  <p class="muted document-name">
+                                    Caregiver:
+                                    ${escapeHtml(row.caregiverName)}
+                                  </p>
+
+                                  <p class="muted document-name">
+                                    Document:
+                                    ${escapeHtml(row.fileName)}
+                                  </p>
+
+                                  ${
+                                    row.note
+                                      ? `<p class="muted review-note">
+                                          Admin note:
+                                          ${escapeHtml(row.note)}
+                                        </p>`
+                                      : ""
+                                  }
+
+                                  <div class="document-actions">
+                                    <button
+                                      type="button"
+                                      class="secondary-btn view-document-btn"
+                                      data-file-path="${escapeHtml(row.filePath)}"
+                                    >
+                                      View document
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      class="primary-btn approve-document-btn"
+                                      data-action="verified"
+                                    >
+                                      Approve
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      class="secondary-btn reject-document-btn"
+                                      data-action="rejected"
+                                    >
+                                      Reject
+                                    </button>
+                                  </div>
+                                </div>
+                              `
+                            )
+                            .join("")
+                        : `
+                          <div class="empty-state">
+                            No documents have been reviewed yet.
+                          </div>
+                        `
+                    }
+                  </div>
+                </article>
+              </div>
+            </section>
+          </main>
+        `;
+
+        setStatusMessage(
+          "Admin verification queue loaded."
+        );
+
+        // Open document securely
+        document
+          .querySelectorAll(".view-document-btn")
+          .forEach((button) => {
+            button.addEventListener(
+              "click",
+              async function () {
+                const filePath =
+                  button.dataset.filePath;
+
+                if (!filePath) return;
+
+                button.disabled = true;
+                button.textContent = "Opening…";
+
+                try {
+                  const { data, error } =
+                    await supabaseClient.storage
+                      .from("qualification-files")
+                      .createSignedUrl(filePath, 300);
+
+                  if (error || !data?.signedUrl) {
+                    console.error(error);
+                    setStatusMessage(
+                      "Could not open this document."
+                    );
+                    return;
+                  }
+
+                  window.open(
+                    data.signedUrl,
+                    "_blank"
+                  );
+                } catch (error) {
+                  console.error(error);
+                  setStatusMessage(
+                    "Could not open this document."
+                  );
+                } finally {
+                  button.disabled = false;
+                  button.textContent =
+                    "View document";
+                }
+              }
+            );
+          });
+
+        // Approve or reject document
+        document
+          .querySelectorAll(
+            ".approve-document-btn, .reject-document-btn"
+          )
+          .forEach((button) => {
+            button.addEventListener(
+              "click",
+              async function () {
+                const card = button.closest(
+                  ".admin-document"
+                );
+
+                if (!card) return;
+
+                const caregiverId =
+                  card.dataset.caregiverId;
+
+                const qualificationIndex = Number(
+                  card.dataset.qualificationIndex
+                );
+
+                const newStatus =
+                  button.dataset.action;
+
+                if (
+                  !caregiverId ||
+                  Number.isNaN(qualificationIndex)
+                ) {
+                  return;
+                }
+
+                button.disabled = true;
+                button.textContent = "Saving…";
+
+                try {
+                  const {
+                    data: caregiver,
+                    error: caregiverError
+                  } = await supabaseClient
+                    .from("profiles")
+                    .select("qualifications")
+                    .eq("id", caregiverId)
+                    .maybeSingle();
+
+                  if (
+                    caregiverError ||
+                    !caregiver
+                  ) {
+                    throw caregiverError ||
+                      new Error(
+                        "Could not load caregiver profile."
+                      );
+                  }
+
+                  const qualifications = Array.isArray(
+                    caregiver.qualifications
+                  )
+                    ? [...caregiver.qualifications]
+                    : [];
+
+                  if (
+                    !qualifications[
+                      qualificationIndex
+                    ]
+                  ) {
+                    throw new Error(
+                      "This document no longer exists."
+                    );
+                  }
+
+                  qualifications[
+                    qualificationIndex
+                  ] = {
+                    ...qualifications[
+                      qualificationIndex
+                    ],
+                    status: newStatus,
+                    admin_note:
+                      newStatus === "verified"
+                        ? "Approved by admin."
+                        : "Rejected by admin.",
+                    reviewed_at:
+                      new Date().toISOString()
+                  };
+
+                  const { error: updateError } =
+                    await supabaseClient
+                      .from("profiles")
+                      .update({
+                        qualifications,
+                        updated_at:
+                          new Date().toISOString()
+                      })
+                      .eq("id", caregiverId);
+
+                  if (updateError) {
+                    throw updateError;
+                  }
+
+                  setStatusMessage(
+                    newStatus === "verified"
+                      ? "Document approved."
+                      : "Document rejected."
+                  );
+
+                  window.location.reload();
+                } catch (error) {
+                  console.error(error);
+
+                  setStatusMessage(
+                    error.message ||
+                      "Could not update document status."
+                  );
+
+                  button.disabled = false;
+
+                  button.textContent =
+                    newStatus === "verified"
+                      ? "Approve"
+                      : "Reject";
+                }
+              }
+            );
+          });
+
+        const logoutBtn =
+          document.getElementById("logoutBtn");
+
+        if (logoutBtn) {
+          logoutBtn.addEventListener(
+            "click",
+            async function (event) {
+              event.preventDefault();
+
+              await supabaseClient.auth.signOut({
+                scope: "local"
+              });
+
+              window.location.href = "login.html";
+            }
+          );
+        }
+      }
+    );
+  </script>
+</body>
+</html>

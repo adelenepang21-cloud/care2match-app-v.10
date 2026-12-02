@@ -60,180 +60,276 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
-    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
-    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+<script>
+  const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
 
-    function setThemeIcon(button, theme) {
-      if (!button) return;
+  const supabaseClient = supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+  );
 
-      button.innerHTML = theme === "dark"
-        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-             <circle cx="12" cy="12" r="5"></circle>
-             <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M18.01 18.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M18.01 5.99l1.77-1.77"></path>
-           </svg>`
-        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-           </svg>`;
+  function setThemeIcon(button, theme) {
+    if (!button) return;
 
-      button.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    button.innerHTML = theme === "dark"
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+           <circle cx="12" cy="12" r="5"></circle>
+           <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M18.01 18.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M18.01 5.99l1.77-1.77"></path>
+         </svg>`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+         </svg>`;
+
+    button.setAttribute(
+      "aria-label",
+      theme === "dark"
+        ? "Switch to light mode"
+        : "Switch to dark mode"
+    );
+  }
+
+  function initThemeToggle() {
+    const root = document.documentElement;
+    const themeToggle =
+      document.getElementById("themeToggle");
+
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+
+    if (!root.getAttribute("data-theme")) {
+      root.setAttribute(
+        "data-theme",
+        prefersDark ? "dark" : "light"
       );
     }
 
-    function initThemeToggle() {
-      const root = document.documentElement;
-      const themeToggle = document.getElementById("themeToggle");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setThemeIcon(
+      themeToggle,
+      root.getAttribute("data-theme")
+    );
 
-      if (!root.getAttribute("data-theme")) {
-        root.setAttribute("data-theme", prefersDark ? "dark" : "light");
-      }
+    if (themeToggle && !themeToggle.dataset.bound) {
+      themeToggle.addEventListener("click", () => {
+        const currentTheme =
+          root.getAttribute("data-theme") || "light";
 
-      setThemeIcon(themeToggle, root.getAttribute("data-theme"));
+        const nextTheme =
+          currentTheme === "dark" ? "light" : "dark";
 
-      if (themeToggle && !themeToggle.dataset.bound) {
-        themeToggle.addEventListener("click", function () {
-          const currentTheme = root.getAttribute("data-theme") || "light";
-          const nextTheme = currentTheme === "dark" ? "light" : "dark";
-          root.setAttribute("data-theme", nextTheme);
-          setThemeIcon(themeToggle, nextTheme);
-        });
-        themeToggle.dataset.bound = "true";
-      }
-    }
-
-    async function getProfileForUser(userId) {
-      const { data, error } = await supabaseClient
-        .from("profiles")
-        .select("role, onboarding_complete, minimum_profile_complete")
-        .eq("id", userId)
-        .maybeSingle();
-
-      if (error) {
-        console.error("PROFILE LOOKUP ERROR:", error);
-        return null;
-      }
-
-      return data;
-    }
-
-    async function routeSignedInUser(user) {
-      const profile = await getProfileForUser(user.id);
-
-      if (!profile) {
-        window.location.href = "signup.html";
-        return;
-      }
-
-      if (profile.role === "caregiver") {
-        window.location.href = profile.onboarding_complete
-          ? "dashboard-caregiver.html"
-          : "onboarding-caregiver.html";
-        return;
-      }
-
-      if (profile.role === "family") {
-        window.location.href = profile.minimum_profile_complete
-          ? "dashboard-family.html"
-          : "onboarding-family.html";
-        return;
-      }
-
-      window.location.href = "signup.html";
-    }
-
-    document.addEventListener("DOMContentLoaded", async function () {
-      initThemeToggle();
-
-      const loginForm = document.getElementById("loginForm");
-      const loginMessage = document.getElementById("loginMessage");
-      const brandLink = document.getElementById("brandLink");
-
-      brandLink.addEventListener("click", async function (event) {
-        event.preventDefault();
-
-        try {
-          const { data, error } = await supabaseClient.auth.getUser();
-
-          if (error || !data.user) {
-            window.location.href = "index.html";
-            return;
-          }
-
-          await routeSignedInUser(data.user);
-        } catch (err) {
-          console.error("BRAND ROUTE ERROR:", err);
-          window.location.href = "index.html";
-        }
+        root.setAttribute("data-theme", nextTheme);
+        setThemeIcon(themeToggle, nextTheme);
       });
 
+      themeToggle.dataset.bound = "true";
+    }
+  }
+
+  async function getProfileForUser(userId) {
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select(
+        "role, onboarding_complete, minimum_profile_complete"
+      )
+      .eq("id", userId)
+      .maybeSingle();
+
+    if (error) {
+      console.error(
+        "PROFILE LOOKUP ERROR:",
+        error
+      );
+
+      return null;
+    }
+
+    return data;
+  }
+
+  async function routeSignedInUser(user) {
+    const profile = await getProfileForUser(
+      user.id
+    );
+
+    if (!profile) {
+      window.location.href = "signup.html";
+      return;
+    }
+
+    if (profile.role === "admin") {
+      window.location.href =
+        "admin-verification.html";
+      return;
+    }
+
+    if (profile.role === "caregiver") {
+      window.location.href =
+        profile.onboarding_complete
+          ? "dashboard-caregiver.html"
+          : "onboarding-caregiver.html";
+
+      return;
+    }
+
+    if (profile.role === "family") {
+      window.location.href =
+        profile.minimum_profile_complete
+          ? "dashboard-family.html"
+          : "onboarding-family.html";
+
+      return;
+    }
+
+    window.location.href = "signup.html";
+  }
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    async function () {
+      initThemeToggle();
+
+      const loginForm =
+        document.getElementById("loginForm");
+
+      const loginMessage =
+        document.getElementById("loginMessage");
+
+      const brandLink =
+        document.getElementById("brandLink");
+
+      brandLink.addEventListener(
+        "click",
+        async function (event) {
+          event.preventDefault();
+
+          try {
+            const { data, error } =
+              await supabaseClient.auth.getUser();
+
+            if (error || !data.user) {
+              window.location.href =
+                "index.html";
+              return;
+            }
+
+            await routeSignedInUser(data.user);
+          } catch (error) {
+            console.error(
+              "BRAND ROUTE ERROR:",
+              error
+            );
+
+            window.location.href = "index.html";
+          }
+        }
+      );
+
       try {
-        const { data, error } = await supabaseClient.auth.getUser();
+        const { data, error } =
+          await supabaseClient.auth.getUser();
 
         if (!error && data.user) {
           await routeSignedInUser(data.user);
           return;
         }
-      } catch (err) {
-        console.error("PRE-LOGIN SESSION CHECK ERROR:", err);
+      } catch (error) {
+        console.error(
+          "PRE-LOGIN SESSION CHECK ERROR:",
+          error
+        );
       }
 
-      loginForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
+      loginForm.addEventListener(
+        "submit",
+        async function (event) {
+          event.preventDefault();
 
-        const email = document.getElementById("login-email").value.trim();
-        const password = document.getElementById("login-password").value;
+          const email = document
+            .getElementById("login-email")
+            .value.trim();
 
-        loginMessage.textContent = "Logging in...";
+          const password = document
+            .getElementById("login-password")
+            .value;
 
-        try {
-          const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email,
-            password
-          });
+          loginMessage.textContent =
+            "Logging in...";
 
-          if (error) {
-            loginMessage.textContent = error.message;
-            return;
+          try {
+            const { data, error } =
+              await supabaseClient.auth.signInWithPassword(
+                {
+                  email,
+                  password
+                }
+              );
+
+            if (error) {
+              loginMessage.textContent =
+                error.message;
+              return;
+            }
+
+            if (!data || !data.user) {
+              loginMessage.textContent =
+                "Login succeeded but no user was returned.";
+              return;
+            }
+
+            const profile =
+              await getProfileForUser(
+                data.user.id
+              );
+
+            if (!profile) {
+              loginMessage.textContent =
+                "Your account was found, but your profile setup is incomplete.";
+
+              window.location.href =
+                "signup.html";
+              return;
+            }
+
+            if (profile.role === "admin") {
+              window.location.href =
+                "admin-verification.html";
+              return;
+            }
+
+            if (profile.role === "caregiver") {
+              window.location.href =
+                profile.onboarding_complete
+                  ? "dashboard-caregiver.html"
+                  : "onboarding-caregiver.html";
+
+              return;
+            }
+
+            if (profile.role === "family") {
+              window.location.href =
+                profile.minimum_profile_complete
+                  ? "dashboard-family.html"
+                  : "onboarding-family.html";
+
+              return;
+            }
+
+            window.location.href = "index.html";
+          } catch (error) {
+            console.error(
+              "LOGIN ERROR:",
+              error
+            );
+
+            loginMessage.textContent =
+              error.message ||
+              "Unexpected login error.";
           }
-
-          if (!data || !data.user) {
-            loginMessage.textContent = "Login succeeded but no user was returned.";
-            return;
-          }
-
-          const profile = await getProfileForUser(data.user.id);
-
-          if (!profile) {
-            loginMessage.textContent = "Your account was found, but your profile setup is incomplete.";
-            window.location.href = "signup.html";
-            return;
-          }
-
-          if (profile.role === "caregiver") {
-            window.location.href = profile.onboarding_complete
-              ? "dashboard-caregiver.html"
-              : "onboarding-caregiver.html";
-            return;
-          }
-
-          if (profile.role === "family") {
-            window.location.href = profile.minimum_profile_complete
-              ? "dashboard-family.html"
-              : "onboarding-family.html";
-            return;
-          }
-
-          window.location.href = "index.html";
-        } catch (err) {
-          console.error("LOGIN ERROR:", err);
-          loginMessage.textContent = err.message || "Unexpected login error.";
         }
-      });
-    });
-  </script>
+      );
+    }
+  );
+</script>
 </body>
 </html>
