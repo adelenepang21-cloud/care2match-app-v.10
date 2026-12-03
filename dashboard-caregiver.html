@@ -13,6 +13,10 @@
   <link rel="stylesheet" href="styles.css" />
 
   <style>
+    [hidden] {
+      display: none !important;
+    }
+
     .verification-document {
       overflow-wrap: anywhere;
     }
@@ -28,6 +32,92 @@
 
     .verification-document .status-label {
       white-space: nowrap;
+    }
+
+    .bottom-tab {
+      position: relative;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 18px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #d92d20;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .dashboard-message-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .dashboard-message-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .dashboard-message-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-surface-blue, #eef4ff);
+      color: var(--color-primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .dashboard-message-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .dashboard-message-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dashboard-message-name {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .dashboard-message-preview {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dashboard-message-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--color-muted, #667085);
+      white-space: nowrap;
+    }
+
+    .dashboard-messages-footer {
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -139,6 +229,7 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="notifications.js"></script>
 
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
@@ -279,6 +370,187 @@
 
         default:
           return "chip";
+      }
+    }
+
+    function getInitials(name) {
+      return (name || "User")
+        .split(" ")
+        .map((part) => part[0])
+        .filter(Boolean)
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+    }
+
+    function formatShortDate(value) {
+      const date = new Date(value);
+      const today = new Date();
+
+      if (date.toDateString() === today.toDateString()) {
+        return date.toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      }
+
+      return date.toLocaleDateString([], {
+        month: "short",
+        day: "numeric"
+      });
+    }
+
+    async function getPersonPhotoUrl(person) {
+      if (!person) return "";
+
+      if (person.profile_photo_url) {
+        return person.profile_photo_url;
+      }
+
+      return await createSignedPhotoUrl(
+        person.profile_photo_path
+      );
+    }
+
+    async function loadDashboardMessages(user) {
+      const list = document.getElementById(
+        "dashboardMessagesList"
+      );
+
+      const chip = document.getElementById(
+        "dashboardMessagesChip"
+      );
+
+      if (!list) return;
+
+      const { data: conversations, error } =
+        await supabaseClient
+          .from("conversations")
+          .select(`
+            id,
+            caregiver_id,
+            family_id,
+            updated_at,
+            caregiver:profiles!conversations_caregiver_id_fkey (
+              id, first_name, last_name, profile_photo_url, profile_photo_path
+            ),
+            family:profiles!conversations_family_id_fkey (
+              id, first_name, last_name, profile_photo_url, profile_photo_path
+            ),
+            messages ( id, body, sender_id, created_at, read_at )
+          `)
+          .or(
+            `caregiver_id.eq.${user.id},family_id.eq.${user.id}`
+          )
+          .order("updated_at", { ascending: false })
+          .limit(20);
+
+      if (error) {
+        console.error("Dashboard messages error:", error);
+
+        list.innerHTML =
+          '<div class="empty-state">We could not load your messages right now.</div>';
+
+        if (chip) chip.textContent = "Unavailable";
+        return;
+      }
+
+      if (!conversations.length) {
+        list.innerHTML =
+          '<div class="empty-state">No conversations yet. When a family messages you, it will appear here.</div>';
+
+        if (chip) {
+          chip.textContent = "0 unread";
+          chip.className = "chip";
+        }
+
+        return;
+      }
+
+      let totalUnread = 0;
+      const rows = [];
+
+      for (const conversation of conversations) {
+        const other =
+          conversation.caregiver_id === user.id
+            ? conversation.family
+            : conversation.caregiver;
+
+        const name =
+          [other?.first_name, other?.last_name]
+            .filter(Boolean)
+            .join(" ") || "User";
+
+        const messages = [...(conversation.messages || [])].sort(
+          (a, b) =>
+            new Date(a.created_at) - new Date(b.created_at)
+        );
+
+        const last = messages[messages.length - 1];
+
+        const unread = messages.filter(
+          (message) =>
+            message.sender_id !== user.id && !message.read_at
+        ).length;
+
+        totalUnread += unread;
+
+        rows.push({ conversation, other, name, last, unread });
+      }
+
+      list.innerHTML = "";
+
+      for (const row of rows.slice(0, 3)) {
+        const link = document.createElement("a");
+        link.className = "dashboard-message-row";
+        link.href = `messages.html?conversation=${row.conversation.id}`;
+
+        const avatar = document.createElement("div");
+        avatar.className = "dashboard-message-avatar";
+        avatar.textContent = getInitials(row.name);
+
+        const photoUrl = await getPersonPhotoUrl(row.other);
+
+        if (photoUrl) {
+          const image = document.createElement("img");
+          image.src = photoUrl;
+          image.alt = "";
+          image.onerror = function () {
+            avatar.replaceChildren();
+            avatar.textContent = getInitials(row.name);
+          };
+          avatar.replaceChildren(image);
+        }
+
+        const text = document.createElement("div");
+        text.className = "dashboard-message-text";
+        text.innerHTML = `
+          <p class="dashboard-message-name">${escapeHtml(row.name)}</p>
+          <p class="dashboard-message-preview">${escapeHtml(
+            row.last?.body || "No messages yet"
+          )}</p>
+        `;
+
+        const meta = document.createElement("div");
+        meta.className = "dashboard-message-meta";
+        meta.innerHTML = `
+          <span>${row.last ? formatShortDate(row.last.created_at) : ""}</span>
+          ${row.unread ? `<span class="chip success">${row.unread}</span>` : ""}
+        `;
+
+        link.append(avatar, text, meta);
+        list.appendChild(link);
+      }
+
+      const footer = document.createElement("div");
+      footer.className = "dashboard-messages-footer";
+      footer.innerHTML =
+        '<a class="ghost-btn btn-link" href="messages.html">View all messages</a>';
+      list.appendChild(footer);
+
+      if (chip) {
+        chip.textContent = `${totalUnread} unread`;
+        chip.className = totalUnread ? "chip success" : "chip";
       }
     }
 
@@ -437,7 +709,6 @@
         };
 
         const opportunitiesCount = 0;
-        const messagesCount = 0;
         const bookingsCount = 0;
 
         const needsAttention = [];
@@ -799,24 +1070,25 @@
                   </div>
                 </article>
 
-                <article class="panel">
+                <article class="panel" id="messagesSection">
                   <div class="panel-header">
                     <div>
                       <h2>Messages</h2>
                       <p class="muted mt-8">
-                        Recent conversations and caregiver-side
-                        updates.
+                        Your most recent conversations with
+                        families.
                       </p>
                     </div>
 
-                    <span class="chip">
-                      ${messagesCount} threads
+                    <span class="chip" id="dashboardMessagesChip">
+                      Loading…
                     </span>
                   </div>
 
-                  <div class="empty-state">
-                    Messages will appear here once your
-                    messaging flow is connected.
+                  <div id="dashboardMessagesList">
+                    <div class="empty-state">
+                      Loading your messages…
+                    </div>
                   </div>
                 </article>
               </div>
@@ -1113,6 +1385,16 @@
         `;
 
         setStatusMessage("Caregiver dashboard loaded.");
+
+        // Messages card, unread badge, and live updates.
+        loadDashboardMessages(currentUser);
+
+        MessageNotifications.start(
+          supabaseClient,
+          currentUser.id,
+          () => false,
+          () => loadDashboardMessages(currentUser)
+        );
 
         // Securely open uploaded verification documents.
         document

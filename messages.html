@@ -44,6 +44,15 @@
               New message
             </button>
           </div>
+
+          <button
+            type="button"
+            class="ghost-btn enable-notifications-btn"
+            id="enableNotificationsBtn"
+            hidden
+          >
+            Turn on notifications
+          </button>
         </div>
 
         <div id="conversationsList" class="conversations-list"></div>
@@ -176,6 +185,26 @@
       display: none !important;
     }
 
+    .bottom-tab {
+      position: relative;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 18px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #d92d20;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
     .messages-shell {
       max-width: 1100px;
       margin: 0 auto;
@@ -218,6 +247,13 @@
       padding: 8px 12px;
       font-size: 0.85rem;
       white-space: nowrap;
+    }
+
+    .enable-notifications-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
     }
 
     .conversations-list {
@@ -545,6 +581,7 @@
   </style>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="notifications.js"></script>
   <script>
     const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
 
@@ -1357,6 +1394,27 @@
       await loadCurrentProfile();
 
       if (!currentUser) return;
+
+      MessageNotifications.start(
+        supabaseClient,
+        currentUser.id,
+        (conversationId) => conversationId === activeConversationId
+      );
+
+      const enableNotificationsBtn = document.getElementById("enableNotificationsBtn");
+
+      if (
+        enableNotificationsBtn &&
+        "Notification" in window &&
+        Notification.permission === "default"
+      ) {
+        enableNotificationsBtn.hidden = false;
+
+        enableNotificationsBtn.addEventListener("click", async function () {
+          await MessageNotifications.requestPermission();
+          enableNotificationsBtn.hidden = true;
+        });
+      }
 
       const recipientSearchInput = document.getElementById("recipientSearchInput");
       let recipientSearchTimer = null;
