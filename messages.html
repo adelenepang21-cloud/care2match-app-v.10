@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="theme.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Messages</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <header class="topbar">
+    <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
+    </div>
+  </header>
+
+  <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="mainContent" class="messages-shell">
+    <section class="messages-layout">
+      <aside class="conversations-panel">
+        <div class="conversations-head">
+          <div class="conversations-head-top">
+            <h1>Messages</h1>
+            <button type="button" class="primary-btn new-message-sidebar-btn" id="newMessageButton">
+              New message
+            </button>
+          </div>
+        </div>
+
+        <div id="conversationsList" class="conversations-list"></div>
+      </aside>
+
+      <section class="chat-panel">
+        <!-- Shown on first load and when "New message" is clicked -->
+        <div id="newMessagePanel" class="new-message-panel">
+          <div class="empty-state-icon" aria-hidden="true">✉️</div>
+          <h2>Start a new message</h2>
+          <p class="muted">
+            Search for someone, select their name, write your message, and send it.
+          </p>
+
+          <form id="newMessageForm" class="new-message-form">
+            <div class="field recipient-search-field">
+              <label for="recipientSearchInput">Search for a recipient</label>
+              <input
+                id="recipientSearchInput"
+                type="search"
+                placeholder="Search by first or last name…"
+                autocomplete="off"
+              />
+              <div
+                id="recipientResults"
+                class="recipient-results"
+                role="listbox"
+                aria-label="Recipient search results"
+              ></div>
+              <input id="recipientIdInput" type="hidden" />
+            </div>
+
+            <div class="field">
+              <label for="newMessageInput">Message</label>
+              <textarea
+                id="newMessageInput"
+                rows="4"
+                placeholder="Write your first message…"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn" id="sendNewMessageBtn">
+              Send message
+            </button>
+          </form>
+        </div>
+
+        <!-- Shown only when inside a conversation -->
+        <div id="chatActive" class="chat-active" hidden>
+          <div class="chat-header">
+            <div class="chat-header-person">
+              <div id="chatRecipientAvatar" class="chat-avatar" aria-hidden="true">?</div>
+              <div>
+                <h2 id="chatRecipientName">Conversation</h2>
+                <p id="chatRecipientRole" class="muted"></p>
+              </div>
+            </div>
+
+            <a id="chatProfileLink" class="ghost-btn btn-link" href="#">View profile</a>
+          </div>
+
+          <div id="messagesList" class="messages-list" aria-live="polite"></div>
+
+          <form id="messageForm" class="message-form">
+            <label class="sr-only" for="messageInput">Message</label>
+            <input
+              id="messageInput"
+              type="text"
+              placeholder="Write a message…"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="primary-btn">Send</button>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-grid">
+      <a class="bottom-tab" id="discoveryLink" href="discovery-family.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Discovery</span>
+      </a>
+
+      <a class="bottom-tab" href="community.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
+          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
+          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
+          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
+        </svg>
+        <span>Community</span>
+      </a>
+
+      <a class="bottom-tab" href="bookings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+        </svg>
+        <span>Bookings</span>
+      </a>
+
+      <a class="bottom-tab active" href="messages.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Messages</span>
+      </a>
+
+      <a class="bottom-tab" id="dashboardNavLink" href="login.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </nav>
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .messages-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 24px 96px;
+    }
+
+    .messages-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      min-height: 70vh;
+    }
+
+    .conversations-panel,
+    .chat-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .conversations-head {
+      padding: 16px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .conversations-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .conversations-head-top h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .new-message-sidebar-btn {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .conversations-list {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .conversation-item {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--color-border);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .conversation-item:hover,
+    .conversation-item.is-active {
+      background: var(--color-surface-blue, #eef4ff);
+    }
+
+    .conversation-avatar,
+    .chat-avatar,
+    .message-avatar,
+    .recipient-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-surface-blue, #eef4ff);
+      color: var(--color-primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .conversation-avatar img,
+    .chat-avatar img,
+    .message-avatar img,
+    .recipient-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .conversation-details {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .conversation-name {
+      font-weight: 600;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .conversation-preview {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .new-message-panel {
+      margin: auto;
+      width: 100%;
+      max-width: 520px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .new-message-panel h2 {
+      margin: 12px 0 6px;
+    }
+
+    .new-message-form {
+      margin-top: 20px;
+      text-align: left;
+      display: grid;
+      gap: 14px;
+    }
+
+    .new-message-form textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .recipient-search-field {
+      position: relative;
+    }
+
+    .recipient-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      display: none;
+    }
+
+    .recipient-results.is-open {
+      display: block;
+    }
+
+    .recipient-result {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 0;
+      border-bottom: 1px solid var(--color-border);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .recipient-result:last-child {
+      border-bottom: 0;
+    }
+
+    .recipient-result:hover,
+    .recipient-result.is-selected {
+      background: var(--color-surface-blue, #eef4ff);
+    }
+
+    .recipient-avatar {
+      width: 36px;
+      height: 36px;
+    }
+
+    .recipient-name {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .recipient-role {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--color-muted, #667085);
+    }
+
+    .chat-active {
+      display: flex;
+      flex-direction: column;
+      height: 70vh;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .chat-header-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .chat-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-header p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+    }
+
+    .messages-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message-date-divider {
+      align-self: center;
+      margin: 8px 0 2px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--color-surface-blue, #eef4ff);
+      color: var(--color-muted, #667085);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .message-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .message-row.sent {
+      justify-content: flex-end;
+    }
+
+    .message-row.received .message-avatar {
+      margin-bottom: 2px;
+    }
+
+    .message-bubble {
+      max-width: 75%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--color-surface-blue, #eef4ff);
+      color: var(--color-text);
+      overflow-wrap: anywhere;
+    }
+
+    .message-row.sent .message-bubble {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .message-time {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .message-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      max-width: 75%;
+      gap: 3px;
+    }
+
+    .message-stack .message-bubble {
+      max-width: 100%;
+    }
+
+    .message-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      color: var(--color-muted, #667085);
+    }
+
+    .message-status.is-read {
+      color: var(--color-primary);
+    }
+
+    .read-avatar {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-surface-blue, #eef4ff);
+      color: var(--color-primary);
+      display: grid;
+      place-items: center;
+      font-size: 0.5rem;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .read-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .message-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .message-form input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    @media (max-width: 800px) {
+      .messages-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .conversations-list {
+        max-height: 260px;
+      }
+
+      .chat-active {
+        height: 60vh;
+      }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+
+    const supabaseKey =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        storage: localStorage,
+        detectSessionInUrl: true
+      }
+    });
+
+    let currentUser = null;
+    let currentProfile = null;
+    let activeConversationId = null;
+    let activeOtherPerson = null;
+    let messagesChannel = null;
+    let recipientSearchResults = [];
+    let selectedRecipient = null;
+
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) status.textContent = message;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getInitials(name) {
+      return (name || "User")
+        .split(" ")
+        .map((part) => part[0])
+        .filter(Boolean)
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+    }
+
+    function formatTime(value) {
+      if (!value) return "";
+      return new Date(value).toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit"
+      });
+    }
+
+    function startOfDay(date) {
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+    function getDayKey(value) {
+      const d = startOfDay(new Date(value));
+      return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    }
+
+    function formatDayLabel(value) {
+      const messageDay = startOfDay(new Date(value));
+      const today = startOfDay(new Date());
+
+      const diffDays = Math.round((today - messageDay) / 86400000);
+
+      if (diffDays === 0) return "Today";
+      if (diffDays === 1) return "Yesterday";
+
+      if (diffDays > 1 && diffDays < 7) {
+        return messageDay.toLocaleDateString([], { weekday: "long" });
+      }
+
+      return messageDay.toLocaleDateString([], {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    async function getSignedPhotoUrl(path) {
+      if (!path) return null;
+
+      const { data, error } = await supabaseClient.storage
+        .from("profile-photos")
+        .createSignedUrl(path, 3600);
+
+      if (error) {
+        console.error(error);
+        return null;
+      }
+
+      return data?.signedUrl || null;
+    }
+
+    async function getProfilePhotoUrl(profile) {
+      if (!profile) return null;
+
+      if (profile.profile_photo_url) {
+        return profile.profile_photo_url;
+      }
+
+      if (profile.profile_photo_path) {
+        return await getSignedPhotoUrl(profile.profile_photo_path);
+      }
+
+      return null;
+    }
+
+    async function loadCurrentProfile() {
+      const {
+        data: { user },
+        error
+      } = await supabaseClient.auth.getUser();
+
+      if (error || !user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUser = user;
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("id, role, first_name, last_name, profile_photo_url, profile_photo_path")
+        .eq("id", user.id)
+        .single();
+
+      if (profileError || !profile) {
+        setStatusMessage("We could not load your profile.");
+        return;
+      }
+
+      currentProfile = profile;
+
+      const discoveryLink = document.getElementById("discoveryLink");
+      const dashboardLink = document.getElementById("dashboardNavLink");
+
+      if (profile.role === "caregiver") {
+        if (discoveryLink) discoveryLink.href = "discovery-caregiver.html";
+        if (dashboardLink) dashboardLink.href = "dashboard-caregiver.html";
+      } else if (profile.role === "family") {
+        if (discoveryLink) discoveryLink.href = "discovery-family.html";
+        if (dashboardLink) dashboardLink.href = "dashboard-family.html";
+      }
+    }
+
+    async function getOrCreateConversation(otherUserId) {
+      if (!currentUser) return null;
+
+      const isCurrentUserCaregiver = currentProfile.role === "caregiver";
+      const caregiverId = isCurrentUserCaregiver ? currentUser.id : otherUserId;
+      const familyId = isCurrentUserCaregiver ? otherUserId : currentUser.id;
+
+      const { data: existing, error: existingError } = await supabaseClient
+        .from("conversations")
+        .select("id")
+        .eq("caregiver_id", caregiverId)
+        .eq("family_id", familyId)
+        .maybeSingle();
+
+      if (existingError) {
+        console.error(existingError);
+        return null;
+      }
+
+      if (existing) return existing.id;
+
+      const { data: created, error: createError } = await supabaseClient
+        .from("conversations")
+        .insert({ caregiver_id: caregiverId, family_id: familyId })
+        .select("id")
+        .single();
+
+      if (createError) {
+        console.error(createError);
+        return null;
+      }
+
+      return created.id;
+    }
+
+    async function searchRecipients(searchTerm) {
+      const resultsWrap = document.getElementById("recipientResults");
+
+      const recipientRole =
+        currentProfile.role === "caregiver" ? "family" : "caregiver";
+
+      let query = supabaseClient
+        .from("profiles")
+        .select("id, first_name, last_name, role, profile_photo_url, profile_photo_path")
+        .eq("role", recipientRole)
+        .neq("id", currentUser.id)
+        .limit(10);
+
+      const cleanSearch = searchTerm.trim();
+
+      if (cleanSearch) {
+        query = query.or(
+          `first_name.ilike.%${cleanSearch}%,last_name.ilike.%${cleanSearch}%`
+        );
+      }
+
+      const { data: recipients, error } = await query;
+
+      if (error) {
+        console.error(error);
+        resultsWrap.innerHTML = '<p class="muted">Could not search people.</p>';
+        resultsWrap.classList.add("is-open");
+        return;
+      }
+
+      recipientSearchResults = recipients || [];
+
+      if (!recipientSearchResults.length) {
+        resultsWrap.innerHTML = '<p class="muted">No matching people found.</p>';
+        resultsWrap.classList.add("is-open");
+        return;
+      }
+
+      resultsWrap.innerHTML = "";
+
+      for (const person of recipientSearchResults) {
+        const name =
+          [person.first_name, person.last_name].filter(Boolean).join(" ") || "User";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "recipient-result";
+        button.setAttribute("role", "option");
+
+        const avatar = document.createElement("div");
+        avatar.className = "recipient-avatar";
+        avatar.textContent = getInitials(name);
+
+        const photoUrl = await getProfilePhotoUrl(person);
+
+        if (photoUrl) {
+          const image = document.createElement("img");
+          image.src = photoUrl;
+          image.alt = "";
+          image.onerror = function () {
+            avatar.replaceChildren();
+            avatar.textContent = getInitials(name);
+          };
+          avatar.replaceChildren(image);
+        }
+
+        const details = document.createElement("div");
+        details.innerHTML = `
+          <p class="recipient-name">${escapeHtml(name)}</p>
+          <p class="recipient-role">${person.role === "caregiver" ? "Caregiver" : "Family"}</p>
+        `;
+
+        button.appendChild(avatar);
+        button.appendChild(details);
+
+        button.addEventListener("click", function () {
+          selectedRecipient = person;
+          document.getElementById("recipientIdInput").value = person.id;
+          document.getElementById("recipientSearchInput").value = name;
+          resultsWrap.classList.remove("is-open");
+        });
+
+        resultsWrap.appendChild(button);
+      }
+
+      resultsWrap.classList.add("is-open");
+    }
+
+    async function loadConversations() {
+      const list = document.getElementById("conversationsList");
+
+      const { data: conversations, error } = await supabaseClient
+        .from("conversations")
+        .select(`
+          id,
+          caregiver_id,
+          family_id,
+          updated_at,
+          caregiver:profiles!conversations_caregiver_id_fkey (
+            id, first_name, last_name, role, profile_photo_url, profile_photo_path
+          ),
+          family:profiles!conversations_family_id_fkey (
+            id, first_name, last_name, role, profile_photo_url, profile_photo_path
+          ),
+          messages ( id, body, sender_id, created_at, read_at )
+        `)
+        .or(`caregiver_id.eq.${currentUser.id},family_id.eq.${currentUser.id}`)
+        .order("updated_at", { ascending: false });
+
+      list.innerHTML = "";
+
+      if (error) {
+        console.error(error);
+        list.innerHTML =
+          '<p class="muted">We could not load your conversations. Please refresh the page.</p>';
+        return;
+      }
+
+      if (!conversations.length) {
+        list.innerHTML = '<p class="muted">No conversations yet.</p>';
+        return;
+      }
+
+      for (const conversation of conversations) {
+        const otherPerson =
+          conversation.caregiver_id === currentUser.id
+            ? conversation.family
+            : conversation.caregiver;
+
+        const otherName =
+          [otherPerson?.first_name, otherPerson?.last_name]
+            .filter(Boolean)
+            .join(" ") || "User";
+
+        const messages = Array.isArray(conversation.messages)
+          ? [...conversation.messages].sort(
+              (a, b) => new Date(a.created_at) - new Date(b.created_at)
+            )
+          : [];
+
+        const lastMessage = messages.length ? messages[messages.length - 1] : null;
+        const preview = lastMessage ? lastMessage.body : "No messages yet";
+
+        const unreadCount = messages.filter(
+          (message) => message.sender_id !== currentUser.id && !message.read_at
+        ).length;
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "conversation-item";
+
+        if (activeConversationId === conversation.id) {
+          item.classList.add("is-active");
+        }
+
+        const avatar = document.createElement("div");
+        avatar.className = "conversation-avatar";
+        avatar.textContent = getInitials(otherName);
+
+        const photoUrl = await getProfilePhotoUrl(otherPerson);
+
+        if (photoUrl) {
+          const image = document.createElement("img");
+          image.src = photoUrl;
+          image.alt = "";
+          image.onerror = function () {
+            avatar.replaceChildren();
+            avatar.textContent = getInitials(otherName);
+          };
+          avatar.replaceChildren(image);
+        }
+
+        item.innerHTML = `
+          <div class="conversation-details">
+            <p class="conversation-name">${escapeHtml(otherName)}</p>
+            <p class="conversation-preview">${escapeHtml(preview)}</p>
+          </div>
+          ${unreadCount ? `<span class="chip success">${unreadCount}</span>` : ""}
+        `;
+
+        item.insertBefore(avatar, item.firstChild);
+
+        item.addEventListener("click", function () {
+          openConversation(conversation.id, otherPerson, otherName);
+        });
+
+        list.appendChild(item);
+      }
+    }
+
+    async function renderChatHeader(otherPerson, otherName) {
+      const avatar = document.getElementById("chatRecipientAvatar");
+      const name = document.getElementById("chatRecipientName");
+      const role = document.getElementById("chatRecipientRole");
+
+      name.textContent = otherName;
+      role.textContent = otherPerson?.role === "caregiver" ? "Caregiver" : "Family";
+
+      avatar.replaceChildren();
+      avatar.textContent = getInitials(otherName);
+
+      const photoUrl = await getProfilePhotoUrl(otherPerson);
+
+      if (photoUrl) {
+        const image = document.createElement("img");
+        image.src = photoUrl;
+        image.alt = "";
+        image.onerror = function () {
+          avatar.replaceChildren();
+          avatar.textContent = getInitials(otherName);
+        };
+        avatar.replaceChildren(image);
+      }
+
+      document.getElementById("chatProfileLink").href = `profile-${
+        otherPerson?.role === "caregiver" ? "caregiver" : "family"
+      }.html?id=${otherPerson?.id}`;
+    }
+
+    async function openConversation(conversationId, otherPerson, otherName) {
+      activeConversationId = conversationId;
+      activeOtherPerson = otherPerson;
+
+      document.getElementById("newMessagePanel").hidden = true;
+      document.getElementById("chatActive").hidden = false;
+
+      await renderChatHeader(otherPerson, otherName);
+      await loadMessages(conversationId);
+      await loadConversations();
+
+      subscribeToMessages(conversationId);
+    }
+
+    async function openConversationFromUrl() {
+      const conversationId = new URLSearchParams(window.location.search).get(
+        "conversation"
+      );
+
+      if (!conversationId) return;
+
+      const { data: conversation, error } = await supabaseClient
+        .from("conversations")
+        .select(`
+          id,
+          caregiver_id,
+          family_id,
+          caregiver:profiles!conversations_caregiver_id_fkey (
+            id, first_name, last_name, role, profile_photo_url, profile_photo_path
+          ),
+          family:profiles!conversations_family_id_fkey (
+            id, first_name, last_name, role, profile_photo_url, profile_photo_path
+          )
+        `)
+        .eq("id", conversationId)
+        .single();
+
+      if (error || !conversation) {
+        console.error(error);
+        setStatusMessage("We could not open that conversation.");
+        return;
+      }
+
+      const otherPerson =
+        conversation.caregiver_id === currentUser.id
+          ? conversation.family
+          : conversation.caregiver;
+
+      const otherName =
+        [otherPerson?.first_name, otherPerson?.last_name]
+          .filter(Boolean)
+          .join(" ") || "User";
+
+      await openConversation(conversationId, otherPerson, otherName);
+    }
+
+    async function loadMessages(conversationId) {
+      const list = document.getElementById("messagesList");
+      list.innerHTML = '<p class="muted">Loading messages…</p>';
+
+      const { data: messages, error } = await supabaseClient
+        .from("messages")
+        .select("id, body, sender_id, recipient_id, created_at, read_at")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        console.error(error);
+        list.innerHTML =
+          '<p class="muted">We could not load messages. Please refresh the page.</p>';
+        return;
+      }
+
+      await renderMessages(messages);
+      await markMessagesRead(messages);
+    }
+
+    async function renderMessages(messages) {
+      const list = document.getElementById("messagesList");
+
+      if (!messages.length) {
+        list.innerHTML = '<p class="muted">No messages yet. Say hello!</p>';
+        return;
+      }
+
+      list.innerHTML = "";
+
+      const otherPhotoUrl = await getProfilePhotoUrl(activeOtherPerson);
+
+      const otherName =
+        [activeOtherPerson?.first_name, activeOtherPerson?.last_name]
+          .filter(Boolean)
+          .join(" ") || "User";
+
+      let lastDayKey = null;
+
+      messages.forEach((message) => {
+        const dayKey = getDayKey(message.created_at);
+
+        if (dayKey !== lastDayKey) {
+          const divider = document.createElement("div");
+          divider.className = "message-date-divider";
+          divider.textContent = formatDayLabel(message.created_at);
+          list.appendChild(divider);
+          lastDayKey = dayKey;
+        }
+
+        const isSent = message.sender_id === currentUser.id;
+
+        const row = document.createElement("div");
+        row.className = `message-row ${isSent ? "sent" : "received"}`;
+
+        if (!isSent) {
+          const avatar = document.createElement("div");
+          avatar.className = "message-avatar";
+          avatar.textContent = getInitials(otherName);
+
+          if (otherPhotoUrl) {
+            const image = document.createElement("img");
+            image.src = otherPhotoUrl;
+            image.alt = "";
+            image.onerror = function () {
+              avatar.replaceChildren();
+              avatar.textContent = getInitials(otherName);
+            };
+            avatar.replaceChildren(image);
+          }
+
+          row.appendChild(avatar);
+        }
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+        bubble.innerHTML = `
+          ${escapeHtml(message.body)}
+          <span class="message-time">${formatTime(message.created_at)}</span>
+        `;
+
+        if (isSent) {
+          const stack = document.createElement("div");
+          stack.className = "message-stack";
+          stack.appendChild(bubble);
+
+          const status = document.createElement("div");
+          status.className = "message-status";
+
+          if (message.read_at) {
+            status.classList.add("is-read");
+            status.title = `Read ${formatTime(message.read_at)}`;
+
+            const miniAvatar = document.createElement("div");
+            miniAvatar.className = "read-avatar";
+            miniAvatar.textContent = getInitials(otherName);
+
+            if (otherPhotoUrl) {
+              const image = document.createElement("img");
+              image.src = otherPhotoUrl;
+              image.alt = "";
+              image.onerror = function () {
+                miniAvatar.replaceChildren();
+                miniAvatar.textContent = getInitials(otherName);
+              };
+              miniAvatar.replaceChildren(image);
+            }
+
+            status.appendChild(miniAvatar);
+            status.appendChild(document.createTextNode("Read"));
+          } else {
+            status.appendChild(document.createTextNode("Delivered"));
+          }
+
+          stack.appendChild(status);
+          row.appendChild(stack);
+        } else {
+          row.appendChild(bubble);
+        }
+
+        list.appendChild(row);
+      });
+
+      list.scrollTop = list.scrollHeight;
+    }
+
+    async function markMessagesRead(messages) {
+      const unreadIds = messages
+        .filter(
+          (message) =>
+            message.recipient_id === currentUser.id && !message.read_at
+        )
+        .map((message) => message.id);
+
+      if (!unreadIds.length) return;
+
+      await supabaseClient
+        .from("messages")
+        .update({ read_at: new Date().toISOString() })
+        .in("id", unreadIds);
+    }
+
+    function subscribeToMessages(conversationId) {
+      if (messagesChannel) {
+        supabaseClient.removeChannel(messagesChannel);
+        messagesChannel = null;
+      }
+
+      messagesChannel = supabaseClient
+        .channel(`messages:${conversationId}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "messages",
+            filter: `conversation_id=eq.${conversationId}`
+          },
+          async function () {
+            await loadMessages(conversationId);
+            await loadConversations();
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "messages",
+            filter: `conversation_id=eq.${conversationId}`
+          },
+          async function (payload) {
+            if (payload.new?.sender_id === currentUser.id) {
+              await loadMessages(conversationId);
+            }
+          }
+        )
+        .subscribe();
+    }
+
+    function returnToNewMessage() {
+      activeConversationId = null;
+      activeOtherPerson = null;
+
+      if (messagesChannel) {
+        supabaseClient.removeChannel(messagesChannel);
+        messagesChannel = null;
+      }
+
+      document.getElementById("chatActive").hidden = true;
+      document.getElementById("newMessagePanel").hidden = false;
+
+      document.getElementById("recipientSearchInput").value = "";
+      document.getElementById("recipientIdInput").value = "";
+      selectedRecipient = null;
+
+      const results = document.getElementById("recipientResults");
+
+      if (results) {
+        results.innerHTML = "";
+        results.classList.remove("is-open");
+      }
+
+      window.history.replaceState({}, document.title, "messages.html");
+
+      loadConversations();
+    }
+
+    document
+      .getElementById("newMessageButton")
+      ?.addEventListener("click", function () {
+        returnToNewMessage();
+      });
+
+    document
+      .getElementById("newMessageForm")
+      ?.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const recipientIdInput = document.getElementById("recipientIdInput");
+        const messageInput = document.getElementById("newMessageInput");
+        const sendButton = document.getElementById("sendNewMessageBtn");
+
+        const recipientId = recipientIdInput.value;
+        const body = messageInput.value.trim();
+
+        if (!recipientId || !body || !currentUser) {
+          setStatusMessage("Choose a recipient and write a message.");
+          return;
+        }
+
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending…";
+
+        try {
+          const conversationId = await getOrCreateConversation(recipientId);
+
+          if (!conversationId) {
+            setStatusMessage("We could not start this conversation.");
+            return;
+          }
+
+          const { data: conversation, error: conversationError } =
+            await supabaseClient
+              .from("conversations")
+              .select("caregiver_id, family_id")
+              .eq("id", conversationId)
+              .single();
+
+          if (conversationError || !conversation) {
+            setStatusMessage("We could not send this message.");
+            return;
+          }
+
+          const recipientIdFinal =
+            conversation.caregiver_id === currentUser.id
+              ? conversation.family_id
+              : conversation.caregiver_id;
+
+          const { error: messageError } = await supabaseClient
+            .from("messages")
+            .insert({
+              conversation_id: conversationId,
+              sender_id: currentUser.id,
+              recipient_id: recipientIdFinal,
+              body
+            });
+
+          if (messageError) {
+            console.error(messageError);
+            setStatusMessage("Message could not be sent.");
+            return;
+          }
+
+          await supabaseClient
+            .from("conversations")
+            .update({ updated_at: new Date().toISOString() })
+            .eq("id", conversationId);
+
+          messageInput.value = "";
+
+          const { data: recipientProfile } = await supabaseClient
+            .from("profiles")
+            .select("id, first_name, last_name, role, profile_photo_url, profile_photo_path")
+            .eq("id", recipientId)
+            .single();
+
+          const recipientName =
+            [recipientProfile?.first_name, recipientProfile?.last_name]
+              .filter(Boolean)
+              .join(" ") || "User";
+
+          await openConversation(conversationId, recipientProfile, recipientName);
+        } finally {
+          sendButton.disabled = false;
+          sendButton.textContent = "Send message";
+        }
+      });
+
+    document
+      .getElementById("messageForm")
+      ?.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const input = document.getElementById("messageInput");
+        const body = input.value.trim();
+
+        if (!body || !activeConversationId || !currentUser) return;
+
+        const { data: conversation } = await supabaseClient
+          .from("conversations")
+          .select("caregiver_id, family_id")
+          .eq("id", activeConversationId)
+          .single();
+
+        if (!conversation) return;
+
+        const recipientId =
+          conversation.caregiver_id === currentUser.id
+            ? conversation.family_id
+            : conversation.caregiver_id;
+
+        const { error } = await supabaseClient.from("messages").insert({
+          conversation_id: activeConversationId,
+          sender_id: currentUser.id,
+          recipient_id: recipientId,
+          body
+        });
+
+        if (error) {
+          console.error(error);
+          setStatusMessage("Message could not be sent.");
+          return;
+        }
+
+        input.value = "";
+
+        await supabaseClient
+          .from("conversations")
+          .update({ updated_at: new Date().toISOString() })
+          .eq("id", activeConversationId);
+
+        await loadMessages(activeConversationId);
+        await loadConversations();
+      });
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      await loadCurrentProfile();
+
+      if (!currentUser) return;
+
+      const recipientSearchInput = document.getElementById("recipientSearchInput");
+      let recipientSearchTimer = null;
+
+      recipientSearchInput?.addEventListener("input", function () {
+        clearTimeout(recipientSearchTimer);
+
+        recipientSearchTimer = setTimeout(function () {
+          void searchRecipients(recipientSearchInput.value);
+        }, 250);
+      });
+
+      document.addEventListener("click", function (event) {
+        const results = document.getElementById("recipientResults");
+        const searchField = document.querySelector(".recipient-search-field");
+
+        if (results && searchField && !searchField.contains(event.target)) {
+          results.classList.remove("is-open");
+        }
+      });
+
+      await loadConversations();
+      await openConversationFromUrl();
+    });
+  </script>
+</body>
+</html>

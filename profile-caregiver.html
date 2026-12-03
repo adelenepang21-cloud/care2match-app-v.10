@@ -11,6 +11,7 @@
 <body>
   <a href="#mainContent" class="skip-link">Skip to content</a>
 
+
   <header class="topbar">
     <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
       <span class="brand-mark" aria-hidden="true">
@@ -20,6 +21,7 @@
       </span>
       <span class="brand-text">Care2Match</span>
     </a>
+
 
     <div class="topbar-actions">
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
@@ -31,7 +33,9 @@
     </div>
   </header>
 
+
   <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
+
 
   <main id="mainContent" class="app-shell">
     <section class="page-head profile-compact-head">
@@ -41,16 +45,26 @@
         style="background: var(--color-surface-blue); width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin: 0 auto;">
       </div>
 
+
       <div class="profile-head-center">
         <h1 id="profileName" style="font-size:1.6rem; margin:0 0 4px 0;">Loading…</h1>
         <p class="page-subtext" id="profileSubtitle" style="margin:0;">Loading location…</p>
 
+
         <div class="profile-head-actions">
-          <a class="primary-btn btn-link" id="btnMessage" href="messages.html">Message</a>
+          <button
+            type="button"
+            class="primary-btn"
+            id="btnMessage"
+          >
+            Message
+          </button>
+
           <a class="primary-btn btn-link" id="btnBook" href="bookings.html">Start booking</a>
         </div>
       </div>
     </section>
+
 
     <section class="dashboard-grid">
       <div class="stack">
@@ -59,10 +73,12 @@
           <p class="muted">Loading…</p>
         </article>
 
+
         <article class="panel" id="profileAbout">
           <h2 style="font-size:1.2rem; margin:0 0 8px 0;">About</h2>
           <p class="muted">Loading…</p>
         </article>
+
 
         <article class="panel" id="profileReviews">
           <h2 style="font-size:1.2rem; margin:0 0 8px 0;">Reviews</h2>
@@ -70,18 +86,23 @@
             <!-- Reviews injected here -->
           </div>
         </article>
-<article class="panel" id="profileQualificationsPanel" hidden>
-  <h2 style="font-size:1.2rem; margin:0 0 8px 0;">
-    Qualifications & Certifications
-  </h2>
 
-  <div
-    id="profileQualificationsWrap"
-    class="card-list mt-8"
-  >
-    <!-- Qualifications & Certifications injected here -->
-  </div>
-</article>
+
+        <article class="panel" id="profileQualificationsPanel" hidden>
+          <h2 style="font-size:1.2rem; margin:0 0 8px 0;">
+            Qualifications &amp; Certifications
+          </h2>
+
+
+          <div
+            id="profileQualificationsWrap"
+            class="card-list mt-8"
+          >
+            <!-- Qualifications & Certifications injected here -->
+          </div>
+        </article>
+
+
         <article class="panel" id="profileGalleryPanel" hidden>
           <h2 style="font-size:1.2rem; margin:0 0 8px 0;">Gallery</h2>
           <div id="profileGalleryWrap" class="mt-8">
@@ -91,6 +112,7 @@
       </div>
     </section>
   </main>
+
 
   <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-grid">
@@ -102,6 +124,7 @@
         <span>Discovery</span>
       </a>
 
+
       <a class="bottom-tab" href="community.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
@@ -112,6 +135,7 @@
         <span>Community</span>
       </a>
 
+
       <a class="bottom-tab" href="bookings.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="3" y="4" width="18" height="17" rx="2"></rect>
@@ -120,6 +144,7 @@
         <span>Bookings</span>
       </a>
 
+
       <a class="bottom-tab" href="messages.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -127,7 +152,7 @@
         <span>Messages</span>
       </a>
 
-      <!-- Destination is resolved from the signed-in user's role. -->
+
       <a
         class="bottom-tab"
         id="dashboardNavLink"
@@ -144,6 +169,7 @@
     </div>
   </nav>
 
+
   <style>
     .profile-compact-head {
       display: flex;
@@ -154,10 +180,12 @@
       gap: 12px;
     }
 
+
     .profile-head-center {
       width: 100%;
       max-width: 480px;
     }
+
 
     .profile-head-actions {
       display: flex;
@@ -167,6 +195,7 @@
       margin-top: 8px;
     }
 
+
     #mainContent.app-shell {
       max-width: 900px;
       margin-left: auto;
@@ -175,6 +204,7 @@
       padding-right: 24px;
     }
 
+
     .dashboard-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -182,10 +212,12 @@
       width: 100%;
     }
 
+
     .stack {
       width: 100%;
       max-width: none;
     }
+
 
     #profileDetails,
     #profileAbout,
@@ -195,6 +227,7 @@
       width: 100%;
     }
 
+
     #profileDetails h2,
     #profileAbout h2,
     #profileReviews h2,
@@ -203,829 +236,947 @@
       font-size: 1.2rem;
     }
 
+
     #profileDetails p,
     #profileAbout p {
       margin: 0;
     }
 
+
     #profileReviews .card-list {
       margin-top: 8px;
     }
 
+
     #profileReviews .mini-card {
       padding: 12px;
     }
+
 
     #profileGalleryPanel {
       margin-top: 16px;
     }
   </style>
 
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const supabaseUrl =
-    "https://qntxdkjaecdcuwnfvwmf.supabase.co";
 
-  const supabaseKey =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl =
+      "https://qntxdkjaecdcuwnfvwmf.supabase.co";
 
-  const supabaseClient = supabase.createClient(
-    supabaseUrl,
-    supabaseKey,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        storage: localStorage,
-        detectSessionInUrl: true
+    const supabaseKey =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+
+    const supabaseClient = supabase.createClient(
+      supabaseUrl,
+      supabaseKey,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          storage: localStorage,
+          detectSessionInUrl: true
+        }
       }
-    }
-  );
+    );
 
-  async function getCurrentUserSafe() {
-    try {
-      const {
-        data: { user },
-        error
-      } = await supabaseClient.auth.getUser();
+    async function getCurrentUserSafe() {
+      try {
+        const {
+          data: { user },
+          error
+        } = await supabaseClient.auth.getUser();
 
-      if (error) {
+        if (error) {
+          console.error(
+            "Auth lookup error:",
+            error
+          );
+
+          return null;
+        }
+
+        return user || null;
+      } catch (error) {
         console.error(
-          "Auth lookup error:",
+          "Auth lookup failed:",
           error
         );
 
         return null;
       }
+    }
 
-      return user || null;
-    } catch (error) {
-      console.error(
-        "Auth lookup failed:",
-        error
+    function setStatusMessage(message) {
+      const status =
+        document.getElementById("appStatus");
+
+      if (status) {
+        status.textContent = message;
+      }
+    }
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(
+        window.location.search
       );
+
+      return params.get(name);
+    }
+
+    function getProfilePhotoUrl(profile) {
+      if (profile.profile_photo_url) {
+        return profile.profile_photo_url;
+      }
+
+      if (profile.profile_photo_path) {
+        return `${supabaseUrl}/storage/v1/object/public/profile-photos/${profile.profile_photo_path}`;
+      }
 
       return null;
     }
-  }
 
-  function setStatusMessage(message) {
-    const status =
-      document.getElementById("appStatus");
-
-    if (status) {
-      status.textContent = message;
-    }
-  }
-
-  function getQueryParam(name) {
-    const params = new URLSearchParams(
-      window.location.search
-    );
-
-    return params.get(name);
-  }
-
-  function getProfilePhotoUrl(profile) {
-    if (profile.profile_photo_url) {
-      return profile.profile_photo_url;
-    }
-
-    if (profile.profile_photo_path) {
-      return `${supabaseUrl}/storage/v1/object/public/profile-photos/${profile.profile_photo_path}`;
-    }
-
-    return null;
-  }
-
-  async function ensureAuthButtonState() {
-    const authActionBtn =
-      document.getElementById("authActionBtn");
-
-    const dashboardNavLink =
-      document.getElementById("dashboardNavLink");
-
-    function preventEarlyNavigation(event) {
-      event.preventDefault();
-
-      setStatusMessage(
-        "Please wait while your dashboard loads."
-      );
-    }
-
-    if (dashboardNavLink) {
-      dashboardNavLink.href = "login.html";
-      dashboardNavLink.setAttribute(
-        "aria-busy",
-        "true"
-      );
-
-      dashboardNavLink.addEventListener(
-        "click",
-        preventEarlyNavigation
-      );
-    }
-
-    try {
+    async function getOrCreateConversation(
+      otherUserId
+    ) {
       const user = await getCurrentUserSafe();
 
-      if (authActionBtn) {
-        if (user) {
-          authActionBtn.textContent = "Log out";
-          authActionBtn.href = "#";
-          authActionBtn.setAttribute(
-            "role",
-            "button"
-          );
-
-          authActionBtn.onclick =
-            async function (event) {
-              event.preventDefault();
-
-              const { error } =
-                await supabaseClient.auth.signOut(
-                  {
-                    scope: "local"
-                  }
-                );
-
-              if (error) {
-                console.error(
-                  "Logout error:",
-                  error
-                );
-
-                setStatusMessage(
-                  "We could not log you out. Please try again."
-                );
-
-                return;
-              }
-
-              setStatusMessage(
-                "You have been logged out."
-              );
-
-              window.location.href =
-                "login.html";
-            };
-        } else {
-          authActionBtn.textContent = "Log in";
-          authActionBtn.href = "login.html";
-          authActionBtn.removeAttribute(
-            "role"
-          );
-          authActionBtn.onclick = null;
-        }
+      if (!user) {
+        window.location.href = "login.html";
+        return null;
       }
 
-      if (!user || !dashboardNavLink) return;
+      const { data: currentProfile, error } =
+        await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single();
+
+      if (error || !currentProfile) {
+        setStatusMessage(
+          "We could not load your account."
+        );
+
+        return null;
+      }
+
+      const isCurrentUserCaregiver =
+        currentProfile.role === "caregiver";
+
+      const caregiverId = isCurrentUserCaregiver
+        ? user.id
+        : otherUserId;
+
+      const familyId = isCurrentUserCaregiver
+        ? otherUserId
+        : user.id;
 
       const {
-        data: currentProfile,
-        error
+        data: existingConversation,
+        error: existingError
       } = await supabaseClient
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
+        .from("conversations")
+        .select("id")
+        .eq("caregiver_id", caregiverId)
+        .eq("family_id", familyId)
+        .maybeSingle();
+
+      if (existingError) {
+        console.error(existingError);
+
+        setStatusMessage(
+          "We could not open messaging."
+        );
+
+        return null;
+      }
+
+      if (existingConversation) {
+        return existingConversation.id;
+      }
+
+      const {
+        data: createdConversation,
+        error: createError
+      } = await supabaseClient
+        .from("conversations")
+        .insert({
+          caregiver_id: caregiverId,
+          family_id: familyId
+        })
+        .select("id")
         .single();
 
-      if (error) throw error;
+      if (createError) {
+        console.error(createError);
 
-      const dashboardByRole = {
-        caregiver:
-          "dashboard-caregiver.html",
-        family: "dashboard-family.html"
-      };
-
-      const destination =
-        dashboardByRole[
-          currentProfile?.role
-        ];
-
-      if (destination) {
-        dashboardNavLink.href = destination;
-      } else {
         setStatusMessage(
-          "Your account role is missing. Please log in again."
+          "We could not start a conversation."
+        );
+
+        return null;
+      }
+
+      return createdConversation.id;
+    }
+
+    async function ensureAuthButtonState() {
+      const authActionBtn =
+        document.getElementById("authActionBtn");
+
+      const dashboardNavLink =
+        document.getElementById("dashboardNavLink");
+
+      function preventEarlyNavigation(event) {
+        event.preventDefault();
+
+        setStatusMessage(
+          "Please wait while your dashboard loads."
         );
       }
-    } catch (error) {
-      console.error(
-        "Dashboard role lookup failed:",
-        error
-      );
 
-      setStatusMessage(
-        "We could not load your dashboard link. Please log in again."
-      );
-    } finally {
       if (dashboardNavLink) {
-        dashboardNavLink.removeAttribute(
-          "aria-busy"
+        dashboardNavLink.href = "login.html";
+        dashboardNavLink.setAttribute(
+          "aria-busy",
+          "true"
         );
 
-        dashboardNavLink.removeEventListener(
+        dashboardNavLink.addEventListener(
           "click",
           preventEarlyNavigation
         );
       }
-    }
-  }
 
-  document.addEventListener(
-    "DOMContentLoaded",
-    async function () {
-      void ensureAuthButtonState();
+      try {
+        const user = await getCurrentUserSafe();
 
-      const caregiverId = getQueryParam("id");
+        if (authActionBtn) {
+          if (user) {
+            authActionBtn.textContent = "Log out";
+            authActionBtn.href = "#";
+            authActionBtn.setAttribute(
+              "role",
+              "button"
+            );
 
-      if (!caregiverId) {
-        document.getElementById(
-          "profileName"
-        ).textContent =
-          "Caregiver not found";
+            authActionBtn.onclick =
+              async function (event) {
+                event.preventDefault();
 
-        document.getElementById(
-          "profileSubtitle"
-        ).textContent =
-          "No caregiver ID provided.";
+                const { error } =
+                  await supabaseClient.auth.signOut(
+                    {
+                      scope: "local"
+                    }
+                  );
 
-        document.getElementById(
-          "profileDetails"
-        ).innerHTML =
-          '<p class="muted"></p>';
+                if (error) {
+                  console.error(
+                    "Logout error:",
+                    error
+                  );
 
-        document.getElementById(
-          "profileAbout"
-        ).innerHTML =
-          '<p class="muted">No caregiver selected.</p>';
+                  setStatusMessage(
+                    "We could not log you out. Please try again."
+                  );
 
-        document.getElementById(
-          "profileReviews"
-        ).innerHTML =
-          '<p class="muted"></p>';
+                  return;
+                }
 
-        return;
-      }
+                setStatusMessage(
+                  "You have been logged out."
+                );
 
-      const {
-        data: profile,
-        error: profileError
-      } = await supabaseClient
-        .from("profiles")
-        .select("*")
-        .eq("id", caregiverId)
-        .eq("role", "caregiver")
-        .single();
-
-      const nameEl =
-        document.getElementById("profileName");
-
-      const subtitleEl = document.getElementById(
-        "profileSubtitle"
-      );
-
-      const detailsEl =
-        document.getElementById("profileDetails");
-
-      const aboutEl =
-        document.getElementById("profileAbout");
-
-      const reviewsEl =
-        document.getElementById("profileReviews");
-
-      const photoWrap = document.getElementById(
-        "profilePhotoWrap"
-      );
-
-      const galleryPanel = document.getElementById(
-        "profileGalleryPanel"
-      );
-
-      const galleryWrap = document.getElementById(
-        "profileGalleryWrap"
-      );
-
-      const qualificationsPanel =
-        document.getElementById(
-          "profileQualificationsPanel"
-        );
-
-      const qualificationsWrap =
-        document.getElementById(
-          "profileQualificationsWrap"
-        );
-
-      if (profileError || !profile) {
-        nameEl.textContent =
-          "Caregiver not found";
-
-        subtitleEl.textContent =
-          "We could not load this caregiver.";
-
-        detailsEl.innerHTML =
-          '<p class="muted"></p>';
-
-        aboutEl.innerHTML =
-          '<p class="muted">Profile unavailable.</p>';
-
-        reviewsEl.innerHTML =
-          '<p class="muted"></p>';
-
-        return;
-      }
-
-      const displayName =
-        [
-          profile.first_name,
-          profile.last_name
-        ]
-          .filter(Boolean)
-          .join(" ") || "Caregiver";
-
-      nameEl.textContent = displayName;
-
-      subtitleEl.textContent =
-        profile.location ||
-        "Location not specified";
-
-      // Details
-      const hourlyRateText = profile.hourly_rate
-        ? `$${Number(
-            profile.hourly_rate
-          ).toFixed(2)}/hr`
-        : "Not specified";
-
-      const verifiedBadge =
-        profile.identity_status === "verified"
-          ? '<span class="chip success">Verified</span>'
-          : '<span class="chip">Not verified</span>';
-
-      const idStatusText =
-        profile.identity_status === "verified"
-          ? "Verified"
-          : profile.identity_status ===
-              "pending"
-            ? "Pending"
-            : "Not started";
-
-      detailsEl.innerHTML = `
-        <h2>Details</h2>
-        <p><strong>Location:</strong> ${escapeHtml(profile.location || "Not specified")}</p>
-        <p><strong>Hourly rate:</strong> ${hourlyRateText}</p>
-        <p><strong>Verification:</strong> ${verifiedBadge}</p>
-        <p><strong>Gender:</strong> ${escapeHtml(profile.gender || "Not specified")}</p>
-        <p><strong>ID verification:</strong> ${escapeHtml(idStatusText)}</p>
-      `;
-
-      // About
-      const careTypes = Array.isArray(
-        profile.care_types_provided
-      )
-        ? profile.care_types_provided
-        : [];
-
-      const skillsChips =
-        careTypes
-          .map(
-            (type) =>
-              `<span class="chip">${escapeHtml(type)}</span>`
-          )
-          .join("") ||
-        '<span class="muted">No skills listed.</span>';
-
-      const interests = Array.isArray(
-        profile.interests
-      )
-        ? profile.interests
-        : [];
-
-      const interestsChips =
-        interests
-          .map(
-            (interest) =>
-              `<span class="chip">${escapeHtml(interest)}</span>`
-          )
-          .join("") ||
-        '<span class="muted">No interests listed.</span>';
-
-      const allDays = [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ];
-
-      let availabilityListHtml = "";
-
-      if (
-        profile.availability &&
-        Array.isArray(profile.availability)
-      ) {
-        const byDay = {};
-
-        profile.availability.forEach((day) => {
-          if (!day || !day.day) return;
-
-          byDay[
-            day.day.toLowerCase()
-          ] = day;
-        });
-
-        availabilityListHtml = allDays
-          .map((day) => {
-            const row =
-              byDay[day.toLowerCase()];
-
-            const enabled =
-              row &&
-              row.enabled === true &&
-              row.start &&
-              row.end;
-
-            const timeText = enabled
-              ? `${row.start}–${row.end}`
-              : "Not available";
-
-            return `<div>${day} &nbsp; <span class="muted">${escapeHtml(timeText)}</span></div>`;
-          })
-          .join("");
-      } else {
-        availabilityListHtml = allDays
-          .map(
-            (day) =>
-              `<div>${day} &nbsp; <span class="muted">Not available</span></div>`
-          )
-          .join("");
-      }
-
-      aboutEl.innerHTML = `
-        <h2>About</h2>
-
-        <p><strong>Bio:</strong> ${escapeHtml(profile.bio || "No bio provided.")}</p>
-
-        <div style="margin-top:12px;">
-          <div
-            class="profile-section-label"
-            style="margin-bottom:6px;"
-          >
-            Skills
-          </div>
-
-          <div class="chips-wrap">
-            ${skillsChips}
-          </div>
-        </div>
-
-        <div style="margin-top:12px;">
-          <div
-            class="profile-section-label"
-            style="margin-bottom:6px;"
-          >
-            Interests
-          </div>
-
-          <div class="chips-wrap">
-            ${interestsChips}
-          </div>
-        </div>
-
-        <div style="margin-top:12px;">
-          <div
-            class="profile-section-label"
-            style="margin-bottom:6px;"
-          >
-            Availability
-          </div>
-
-          <div
-            class="muted"
-            style="line-height:1.6;"
-          >
-            ${availabilityListHtml}
-          </div>
-        </div>
-      `;
-
-      // Show all qualifications publicly.
-      // Only admin-verified qualifications receive the green Verified badge.
-      const qualifications = Array.isArray(
-        profile.qualifications
-      )
-        ? profile.qualifications
-        : [];
-
-      if (
-        qualificationsPanel &&
-        qualificationsWrap
-      ) {
-        if (!qualifications.length) {
-          qualificationsPanel.hidden = true;
-          qualificationsWrap.innerHTML = "";
-        } else {
-          qualificationsPanel.hidden = false;
-
-          qualificationsWrap.innerHTML =
-            qualifications
-              .map((qualification) => {
-                const name =
-                  qualification?.name ||
-                  "Qualification";
-
-                const isVerified =
-                  qualification?.status ===
-                  "verified";
-
-                const verifiedBadge =
-                  isVerified
-                    ? `
-                      <span class="chip success verified-badge">
-                        <svg
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M20 6L9 17l-5-5"></path>
-                        </svg>
-                        Verified
-                      </span>
-                    `
-                    : "";
-
-                return `
-                  <div class="mini-card">
-                    <div class="row-between">
-                      <strong>${escapeHtml(name)}</strong>
-                      ${verifiedBadge}
-                    </div>
-                  </div>
-                `;
-              })
-              .join("");
+                window.location.href =
+                  "login.html";
+              };
+          } else {
+            authActionBtn.textContent = "Log in";
+            authActionBtn.href = "login.html";
+            authActionBtn.removeAttribute(
+              "role"
+            );
+            authActionBtn.onclick = null;
+          }
         }
-      }
 
-      // Profile photo
-      const profilePhotoUrl =
-        getProfilePhotoUrl(profile);
+        if (!user || !dashboardNavLink) return;
 
-      const initials = displayName
-        .split(" ")
-        .map((part) => part[0])
-        .slice(0, 2)
-        .join("")
-        .toUpperCase();
+        const {
+          data: currentProfile,
+          error
+        } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single();
 
-      photoWrap.innerHTML = "";
-      photoWrap.style.display = "grid";
-      photoWrap.style.placeItems = "center";
-      photoWrap.style.fontWeight = "700";
-      photoWrap.style.color =
-        "var(--color-primary)";
-      photoWrap.style.fontSize = "1.2rem";
+        if (error) throw error;
 
-      if (profilePhotoUrl) {
-        const image =
-          document.createElement("img");
-
-        image.src = profilePhotoUrl;
-        image.alt = "Profile photo";
-        image.style.width = "100%";
-        image.style.height = "100%";
-        image.style.objectFit = "cover";
-        image.style.borderRadius = "50%";
-
-        image.onerror = function () {
-          photoWrap.innerHTML = "";
-          photoWrap.textContent = initials;
+        const dashboardByRole = {
+          caregiver:
+            "dashboard-caregiver.html",
+          family: "dashboard-family.html"
         };
 
-        photoWrap.appendChild(image);
-      } else {
-        photoWrap.textContent = initials;
+        const destination =
+          dashboardByRole[
+            currentProfile?.role
+          ];
+
+        if (destination) {
+          dashboardNavLink.href = destination;
+        } else {
+          setStatusMessage(
+            "Your account role is missing. Please log in again."
+          );
+        }
+      } catch (error) {
+        console.error(
+          "Dashboard role lookup failed:",
+          error
+        );
+
+        setStatusMessage(
+          "We could not load your dashboard link. Please log in again."
+        );
+      } finally {
+        if (dashboardNavLink) {
+          dashboardNavLink.removeAttribute(
+            "aria-busy"
+          );
+
+          dashboardNavLink.removeEventListener(
+            "click",
+            preventEarlyNavigation
+          );
+        }
       }
+    }
 
-      // Gallery remains hidden when no photos are saved.
-      const galleryPhotos = Array.isArray(
-        profile.gallery_photos
-      )
-        ? profile.gallery_photos
-        : [];
+    document.addEventListener(
+      "DOMContentLoaded",
+      async function () {
+        void ensureAuthButtonState();
 
-      if (galleryPhotos.length) {
-        galleryPanel.hidden = false;
+        const caregiverId = getQueryParam("id");
 
-        galleryWrap.innerHTML = `
-          <div class="profile-gallery-grid">
-            ${galleryPhotos
-              .map((photo) => {
-                const url =
-                  typeof photo === "string"
-                    ? photo
-                    : photo.url;
+        if (!caregiverId) {
+          document.getElementById(
+            "profileName"
+          ).textContent =
+            "Caregiver not found";
 
-                return `<div class="profile-gallery-item"><img src="${escapeHtml(url)}" alt=""></div>`;
-              })
-              .join("")}
-          </div>
+          document.getElementById(
+            "profileSubtitle"
+          ).textContent =
+            "No caregiver ID provided.";
+
+          document.getElementById(
+            "profileDetails"
+          ).innerHTML =
+            '<p class="muted"></p>';
+
+          document.getElementById(
+            "profileAbout"
+          ).innerHTML =
+            '<p class="muted">No caregiver selected.</p>';
+
+          document.getElementById(
+            "profileReviews"
+          ).innerHTML =
+            '<p class="muted"></p>';
+
+          return;
+        }
+
+        const {
+          data: profile,
+          error: profileError
+        } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", caregiverId)
+          .eq("role", "caregiver")
+          .single();
+
+        const nameEl =
+          document.getElementById("profileName");
+
+        const subtitleEl = document.getElementById(
+          "profileSubtitle"
+        );
+
+        const detailsEl =
+          document.getElementById("profileDetails");
+
+        const aboutEl =
+          document.getElementById("profileAbout");
+
+        const reviewsEl =
+          document.getElementById("profileReviews");
+
+        const photoWrap = document.getElementById(
+          "profilePhotoWrap"
+        );
+
+        const galleryPanel = document.getElementById(
+          "profileGalleryPanel"
+        );
+
+        const galleryWrap = document.getElementById(
+          "profileGalleryWrap"
+        );
+
+        const qualificationsPanel =
+          document.getElementById(
+            "profileQualificationsPanel"
+          );
+
+        const qualificationsWrap =
+          document.getElementById(
+            "profileQualificationsWrap"
+          );
+
+        if (profileError || !profile) {
+          nameEl.textContent =
+            "Caregiver not found";
+
+          subtitleEl.textContent =
+            "We could not load this caregiver.";
+
+          detailsEl.innerHTML =
+            '<p class="muted"></p>';
+
+          aboutEl.innerHTML =
+            '<p class="muted">Profile unavailable.</p>';
+
+          reviewsEl.innerHTML =
+            '<p class="muted"></p>';
+
+          return;
+        }
+
+        const displayName =
+          [
+            profile.first_name,
+            profile.last_name
+          ]
+            .filter(Boolean)
+            .join(" ") || "Caregiver";
+
+        nameEl.textContent = displayName;
+
+        subtitleEl.textContent =
+          profile.location ||
+          "Location not specified";
+
+        document
+          .getElementById("btnMessage")
+          ?.addEventListener(
+            "click",
+            async function () {
+              const button =
+                document.getElementById(
+                  "btnMessage"
+                );
+
+              button.disabled = true;
+              button.textContent = "Opening…";
+
+              const conversationId =
+                await getOrCreateConversation(
+                  caregiverId
+                );
+
+              button.disabled = false;
+              button.textContent = "Message";
+
+              if (conversationId) {
+                window.location.href =
+                  `messages.html?conversation=${conversationId}`;
+              }
+            }
+          );
+
+        // Details
+        const hourlyRateText = profile.hourly_rate
+          ? `$${Number(
+              profile.hourly_rate
+            ).toFixed(2)}/hr`
+          : "Not specified";
+
+        const verifiedBadge =
+          profile.identity_status === "verified"
+            ? '<span class="chip success">Verified</span>'
+            : '<span class="chip">Not verified</span>';
+
+        const idStatusText =
+          profile.identity_status === "verified"
+            ? "Verified"
+            : profile.identity_status ===
+                "pending"
+              ? "Pending"
+              : "Not started";
+
+        detailsEl.innerHTML = `
+          <h2>Details</h2>
+          <p><strong>Location:</strong> ${escapeHtml(profile.location || "Not specified")}</p>
+          <p><strong>Hourly rate:</strong> ${hourlyRateText}</p>
+          <p><strong>Verification:</strong> ${verifiedBadge}</p>
+          <p><strong>Gender:</strong> ${escapeHtml(profile.gender || "Not specified")}</p>
+          <p><strong>ID verification:</strong> ${escapeHtml(idStatusText)}</p>
         `;
-      } else {
-        galleryPanel.hidden = true;
-        galleryWrap.innerHTML = "";
-      }
 
-      // Reviews
-      let averageRating = null;
-      let reviewCount = 0;
-
-      if (
-        profile.ratings_summary &&
-        typeof profile.ratings_summary
-          .average === "number" &&
-        !Number.isNaN(
-          profile.ratings_summary.average
+        // About
+        const careTypes = Array.isArray(
+          profile.care_types_provided
         )
-      ) {
-        averageRating =
-          profile.ratings_summary.average;
-      }
+          ? profile.care_types_provided
+          : [];
 
-      if (
-        profile.ratings_summary &&
-        typeof profile.ratings_summary.count ===
-          "number"
-      ) {
-        reviewCount =
-          profile.ratings_summary.count;
-      }
+        const skillsChips =
+          careTypes
+            .map(
+              (type) =>
+                `<span class="chip">${escapeHtml(type)}</span>`
+            )
+            .join("") ||
+          '<span class="muted">No skills listed.</span>';
 
-      const {
-        data: reviews,
-        error: reviewsError
-      } = await supabaseClient
-        .from("reviews")
-        .select(
-          `
-          id,
-          rating,
-          comment,
-          created_at,
-          reviewer_user_id,
-          booking_id
-        `
+        const interests = Array.isArray(
+          profile.interests
         )
-        .eq("reviewed_user_id", caregiverId)
-        .order("created_at", {
-          ascending: false
-        });
+          ? profile.interests
+          : [];
 
-      let reviewsHtml = "";
+        const interestsChips =
+          interests
+            .map(
+              (interest) =>
+                `<span class="chip">${escapeHtml(interest)}</span>`
+            )
+            .join("") ||
+          '<span class="muted">No interests listed.</span>';
 
-      if (
-        averageRating === null ||
-        reviewCount === 0
-      ) {
-        reviewsHtml =
-          '<p class="muted">No reviews yet.</p>';
-      } else {
-        reviewsHtml = `
-          <p class="muted">
-            Average rating:
-            <strong>★ ${averageRating.toFixed(1)}</strong>
-            (${reviewCount} ${
-              reviewCount === 1
-                ? "review"
-                : "reviews"
-            })
-          </p>
-        `;
-      }
-
-      if (
-        !reviewsError &&
-        reviews &&
-        reviews.length > 0
-      ) {
-        const reviewerIds = [
-          ...new Set(
-            reviews
-              .map(
-                (review) =>
-                  review.reviewer_user_id
-              )
-              .filter(Boolean)
-          )
+        const allDays = [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
         ];
 
-        let reviewerProfiles = [];
+        let availabilityListHtml = "";
 
-        if (reviewerIds.length) {
-          const {
-            data: profilesData,
-            error: profilesError
-          } = await supabaseClient
-            .from("profiles")
-            .select(
-              "id, first_name, last_name"
+        if (
+          profile.availability &&
+          Array.isArray(profile.availability)
+        ) {
+          const byDay = {};
+
+          profile.availability.forEach((day) => {
+            if (!day || !day.day) return;
+
+            byDay[
+              day.day.toLowerCase()
+            ] = day;
+          });
+
+          availabilityListHtml = allDays
+            .map((day) => {
+              const row =
+                byDay[day.toLowerCase()];
+
+              const enabled =
+                row &&
+                row.enabled === true &&
+                row.start &&
+                row.end;
+
+              const timeText = enabled
+                ? `${row.start}–${row.end}`
+                : "Not available";
+
+              return `<div>${day} &nbsp; <span class="muted">${escapeHtml(timeText)}</span></div>`;
+            })
+            .join("");
+        } else {
+          availabilityListHtml = allDays
+            .map(
+              (day) =>
+                `<div>${day} &nbsp; <span class="muted">Not available</span></div>`
             )
-            .in("id", reviewerIds);
+            .join("");
+        }
 
-          if (!profilesError && profilesData) {
-            reviewerProfiles = profilesData;
+        aboutEl.innerHTML = `
+          <h2>About</h2>
+
+          <p><strong>Bio:</strong> ${escapeHtml(profile.bio || "No bio provided.")}</p>
+
+          <div style="margin-top:12px;">
+            <div
+              class="profile-section-label"
+              style="margin-bottom:6px;"
+            >
+              Skills
+            </div>
+
+            <div class="chips-wrap">
+              ${skillsChips}
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div
+              class="profile-section-label"
+              style="margin-bottom:6px;"
+            >
+              Interests
+            </div>
+
+            <div class="chips-wrap">
+              ${interestsChips}
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div
+              class="profile-section-label"
+              style="margin-bottom:6px;"
+            >
+              Availability
+            </div>
+
+            <div
+              class="muted"
+              style="line-height:1.6;"
+            >
+              ${availabilityListHtml}
+            </div>
+          </div>
+        `;
+
+        // Show all qualifications publicly.
+        // Only admin-verified qualifications receive the green Verified badge.
+        const qualifications = Array.isArray(
+          profile.qualifications
+        )
+          ? profile.qualifications
+          : [];
+
+        if (
+          qualificationsPanel &&
+          qualificationsWrap
+        ) {
+          if (!qualifications.length) {
+            qualificationsPanel.hidden = true;
+            qualificationsWrap.innerHTML = "";
+          } else {
+            qualificationsPanel.hidden = false;
+
+            qualificationsWrap.innerHTML =
+              qualifications
+                .map((qualification) => {
+                  const name =
+                    qualification?.name ||
+                    "Qualification";
+
+                  const isVerified =
+                    qualification?.status ===
+                    "verified";
+
+                  const verifiedBadge =
+                    isVerified
+                      ? `
+                        <span class="chip success verified-badge">
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M20 6L9 17l-5-5"></path>
+                          </svg>
+                          Verified
+                        </span>
+                      `
+                      : "";
+
+                  return `
+                    <div class="mini-card">
+                      <div class="row-between">
+                        <strong>${escapeHtml(name)}</strong>
+                        ${verifiedBadge}
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("");
           }
         }
 
-        const profileById = {};
+        // Profile photo
+        const profilePhotoUrl =
+          getProfilePhotoUrl(profile);
 
-        reviewerProfiles.forEach(
-          (reviewerProfile) => {
-            profileById[
-              reviewerProfile.id
-            ] = reviewerProfile;
-          }
-        );
+        const initials = displayName
+          .split(" ")
+          .map((part) => part[0])
+          .slice(0, 2)
+          .join("")
+          .toUpperCase();
 
-        reviewsHtml +=
-          '<div style="margin-top:12px;">';
+        photoWrap.innerHTML = "";
+        photoWrap.style.display = "grid";
+        photoWrap.style.placeItems = "center";
+        photoWrap.style.fontWeight = "700";
+        photoWrap.style.color =
+          "var(--color-primary)";
+        photoWrap.style.fontSize = "1.2rem";
 
-        reviews.forEach((review) => {
-          const reviewer =
-            profileById[
-              review.reviewer_user_id
-            ];
+        if (profilePhotoUrl) {
+          const image =
+            document.createElement("img");
 
-          const authorName =
-            [
-              reviewer?.first_name,
-              reviewer?.last_name
-            ]
-              .filter(Boolean)
-              .join(" ") || "Anonymous";
+          image.src = profilePhotoUrl;
+          image.alt = "Profile photo";
+          image.style.width = "100%";
+          image.style.height = "100%";
+          image.style.objectFit = "cover";
+          image.style.borderRadius = "50%";
 
-          const rating =
-            typeof review.rating === "number"
-              ? review.rating
-              : 0;
+          image.onerror = function () {
+            photoWrap.innerHTML = "";
+            photoWrap.textContent = initials;
+          };
 
-          const comment =
-            review.comment || "";
+          photoWrap.appendChild(image);
+        } else {
+          photoWrap.textContent = initials;
+        }
 
-          const date = review.created_at
-            ? new Date(
-                review.created_at
-              ).toLocaleDateString()
-            : "";
+        // Gallery remains hidden when no photos are saved.
+        const galleryPhotos = Array.isArray(
+          profile.gallery_photos
+        )
+          ? profile.gallery_photos
+          : [];
 
-          reviewsHtml += `
-            <div
-              class="mini-card"
-              style="margin-bottom:10px;"
-            >
-              <div class="row-between">
-                <strong>${escapeHtml(authorName)}</strong>
-                <span class="muted">${date}</span>
-              </div>
+        if (galleryPhotos.length) {
+          galleryPanel.hidden = false;
 
-              <p
-                class="muted"
-                style="margin-top:8px;"
-              >
-                ★ ${rating}${comment ? " · " + escapeHtml(comment) : ""}
-              </p>
+          galleryWrap.innerHTML = `
+            <div class="profile-gallery-grid">
+              ${galleryPhotos
+                .map((photo) => {
+                  const url =
+                    typeof photo === "string"
+                      ? photo
+                      : photo.url;
+
+                  return `<div class="profile-gallery-item"><img src="${escapeHtml(url)}" alt=""></div>`;
+                })
+                .join("")}
             </div>
           `;
-        });
+        } else {
+          galleryPanel.hidden = true;
+          galleryWrap.innerHTML = "";
+        }
 
-        reviewsHtml += "</div>";
+        // Reviews
+        let averageRating = null;
+        let reviewCount = 0;
+
+        if (
+          profile.ratings_summary &&
+          typeof profile.ratings_summary
+            .average === "number" &&
+          !Number.isNaN(
+            profile.ratings_summary.average
+          )
+        ) {
+          averageRating =
+            profile.ratings_summary.average;
+        }
+
+        if (
+          profile.ratings_summary &&
+          typeof profile.ratings_summary.count ===
+            "number"
+        ) {
+          reviewCount =
+            profile.ratings_summary.count;
+        }
+
+        const {
+          data: reviews,
+          error: reviewsError
+        } = await supabaseClient
+          .from("reviews")
+          .select(
+            `
+            id,
+            rating,
+            comment,
+            created_at,
+            reviewer_user_id,
+            booking_id
+          `
+          )
+          .eq("reviewed_user_id", caregiverId)
+          .order("created_at", {
+            ascending: false
+          });
+
+        let reviewsHtml = "";
+
+        if (
+          averageRating === null ||
+          reviewCount === 0
+        ) {
+          reviewsHtml =
+            '<p class="muted">No reviews yet.</p>';
+        } else {
+          reviewsHtml = `
+            <p class="muted">
+              Average rating:
+              <strong>★ ${averageRating.toFixed(1)}</strong>
+              (${reviewCount} ${
+                reviewCount === 1
+                  ? "review"
+                  : "reviews"
+              })
+            </p>
+          `;
+        }
+
+        if (
+          !reviewsError &&
+          reviews &&
+          reviews.length > 0
+        ) {
+          const reviewerIds = [
+            ...new Set(
+              reviews
+                .map(
+                  (review) =>
+                    review.reviewer_user_id
+                )
+                .filter(Boolean)
+            )
+          ];
+
+          let reviewerProfiles = [];
+
+          if (reviewerIds.length) {
+            const {
+              data: profilesData,
+              error: profilesError
+            } = await supabaseClient
+              .from("profiles")
+              .select(
+                "id, first_name, last_name"
+              )
+              .in("id", reviewerIds);
+
+            if (!profilesError && profilesData) {
+              reviewerProfiles = profilesData;
+            }
+          }
+
+          const profileById = {};
+
+          reviewerProfiles.forEach(
+            (reviewerProfile) => {
+              profileById[
+                reviewerProfile.id
+              ] = reviewerProfile;
+            }
+          );
+
+          reviewsHtml +=
+            '<div style="margin-top:12px;">';
+
+          reviews.forEach((review) => {
+            const reviewer =
+              profileById[
+                review.reviewer_user_id
+              ];
+
+            const authorName =
+              [
+                reviewer?.first_name,
+                reviewer?.last_name
+              ]
+                .filter(Boolean)
+                .join(" ") || "Anonymous";
+
+            const rating =
+              typeof review.rating === "number"
+                ? review.rating
+                : 0;
+
+            const comment =
+              review.comment || "";
+
+            const date = review.created_at
+              ? new Date(
+                  review.created_at
+                ).toLocaleDateString()
+              : "";
+
+            reviewsHtml += `
+              <div
+                class="mini-card"
+                style="margin-bottom:10px;"
+              >
+                <div class="row-between">
+                  <strong>${escapeHtml(authorName)}</strong>
+                  <span class="muted">${date}</span>
+                </div>
+
+                <p
+                  class="muted"
+                  style="margin-top:8px;"
+                >
+                  ★ ${rating}${comment ? " · " + escapeHtml(comment) : ""}
+                </p>
+              </div>
+            `;
+          });
+
+          reviewsHtml += "</div>";
+        }
+
+        reviewsEl.innerHTML = `
+          <h2>Reviews</h2>
+          <div class="card-list mt-8">
+            ${reviewsHtml}
+          </div>
+        `;
       }
+    );
 
-      reviewsEl.innerHTML = `
-        <h2>Reviews</h2>
-        <div class="card-list mt-8">
-          ${reviewsHtml}
-        </div>
-      `;
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
-  );
-
-  function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-</script>
+  </script>
 </body>
 </html>
