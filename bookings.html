@@ -11,6 +11,33 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    [hidden] { display: none !important; }
+
+    .itinerary-card {
+      margin-top: 12px;
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .itinerary-card h4 { margin: 0 0 8px; }
+
+    .itinerary-row { margin-bottom: 8px; }
+
+    .itinerary-row:last-child { margin-bottom: 0; }
+
+    .itinerary-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.7;
+    }
+  </style>
 </head>
 
 <body>
@@ -80,7 +107,7 @@
       <div class="eyebrow">Bookings</div>
       <h1>Your bookings</h1>
       <p class="page-subtext">
-        View and manage your care bookings.
+        View and manage your care bookings and group outings.
       </p>
     </section>
 
@@ -345,6 +372,129 @@
         .replace(/'/g, "&#039;");
     }
 
+    // Paid group outings the signed-in family has joined.
+    async function loadOutingBookings(userId) {
+      const { data, error } = await supabaseClient
+        .from("community_event_signups")
+        .select(`
+          id, status, created_at,
+          event:community_events (
+            id, title, location, place_name, starts_at, ends_at,
+            price_cents, dropoff_location, pickup_same_as_dropoff,
+            pickup_location, meetup_details,
+            host:profiles!community_events_host_id_fkey (
+              first_name, last_name
+            )
+          )
+        `)
+        .eq("family_id", userId)
+        .eq("status", "paid");
+
+      if (error) {
+        console.error("Outings load error:", error);
+        return [];
+      }
+
+      return (data || []).filter((row) => row.event);
+    }
+
+    function renderOutingCard(listEl, signup) {
+      const event = signup.event;
+
+      const { dateStr, timeStr } = formatBookingDateTime(
+        event.starts_at,
+        event.ends_at
+      );
+
+      const isPast = new Date(event.ends_at) < new Date();
+
+      const host =
+        [event.host?.first_name, event.host?.last_name]
+          .filter(Boolean)
+          .join(" ") || "Caregiver";
+
+      const venue = [event.place_name, event.location]
+        .filter(Boolean)
+        .join(", ");
+
+      const pickup = event.pickup_same_as_dropoff
+        ? "Same as drop-off"
+        : event.pickup_location;
+
+      const price = event.price_cents
+        ? (event.price_cents / 100).toLocaleString("en-CA", {
+            style: "currency",
+            currency: "CAD"
+          })
+        : "Free";
+
+      const row = (label, value) =>
+        value
+          ? `<div class="itinerary-row">
+               <span class="itinerary-label">${label}</span>
+               ${escapeHtml(value)}
+             </div>`
+          : "";
+
+      const card = document.createElement("div");
+      card.className = "mini-card";
+      card.style.marginBottom = "12px";
+
+      card.innerHTML = `
+        <div class="row-between">
+          <strong>
+            Outing •
+            <span class="${isPast ? "pill verified" : "pill"}">
+              ${isPast ? "Completed" : "Confirmed"}
+            </span>
+            <span class="chip primary">Group outing</span>
+          </strong>
+
+          <span class="muted">${escapeHtml(dateStr)}</span>
+        </div>
+
+        <p class="muted" style="margin:8px 0 0;">
+          ${escapeHtml(event.title)} •
+          Host: ${escapeHtml(host)} •
+          ${escapeHtml(timeStr)}
+        </p>
+
+        <div style="margin-top:10px;">
+          <button
+            type="button"
+            class="ghost-btn"
+            data-itinerary-btn
+          >
+            View itinerary
+          </button>
+        </div>
+
+        <div class="itinerary-card" hidden>
+          <h4>Your itinerary</h4>
+          ${row("Outing", event.title)}
+          ${row("When", dateStr + (timeStr ? ", " + timeStr : ""))}
+          ${row("Event location", venue)}
+          ${row("Drop-off", event.dropoff_location)}
+          ${row("Pick-up", pickup)}
+          ${row("Meet-up details", event.meetup_details)}
+          ${row("Host", host)}
+          ${row("Price per family", price)}
+        </div>
+      `;
+
+      const btn = card.querySelector("[data-itinerary-btn]");
+      const panel = card.querySelector(".itinerary-card");
+
+      btn.addEventListener("click", () => {
+        panel.hidden = !panel.hidden;
+        btn.textContent = panel.hidden
+          ? "View itinerary"
+          : "Hide itinerary";
+      });
+
+      listEl.appendChild(card);
+    }
+
     document.addEventListener("DOMContentLoaded", async function () {
       void setRoleBasedNavigation();
 
@@ -411,7 +561,9 @@
         return;
       }
 
-      if (!bookings.length) {
+      const outings = await loadOutingBookings(user.id);
+
+      if (!bookings.length && !outings.length) {
         listEl.innerHTML =
           '<p class="muted">No bookings yet.</p>';
         return;
@@ -439,24 +591,62 @@
         });
       });
 
-      if (!bookingMap.length) {
+      if (!bookingMap.length && !outings.length) {
         listEl.innerHTML =
           '<p class="muted">No bookings yet.</p>';
         return;
       }
 
-      const { data: otherProfiles, error: profilesError } =
-        await supabaseClient
-          .from("profiles")
-          .select("id, first_name, last_name")
-          .in("id", otherUserIds);
+      // One list: upcoming first (soonest at top), then past (most recent first).
+      const now = new Date();
+
+      const items = [
+        ...bookingMap.map((entry) => ({
+          ...entry,
+          type: "booking",
+          startTime: new Date(entry.booking.start_time),
+          endTime: new Date(
+            entry.booking.end_time || entry.booking.start_time
+          )
+        })),
+        ...outings.map((signup) => ({
+          type: "outing",
+          signup,
+          startTime: new Date(signup.event.starts_at),
+          endTime: new Date(
+            signup.event.ends_at || signup.event.starts_at
+          )
+        }))
+      ];
+
+      items.forEach((item) => {
+        item.isUpcoming = item.endTime >= now;
+      });
+
+      items.sort((a, b) => {
+        if (a.isUpcoming !== b.isUpcoming) {
+          return a.isUpcoming ? -1 : 1;
+        }
+
+        return a.isUpcoming
+          ? a.startTime - b.startTime
+          : b.startTime - a.startTime;
+      });
 
       const profileById = {};
 
-      if (!profilesError && otherProfiles) {
-        otherProfiles.forEach((profile) => {
-          profileById[profile.id] = profile;
-        });
+      if (otherUserIds.length) {
+        const { data: otherProfiles, error: profilesError } =
+          await supabaseClient
+            .from("profiles")
+            .select("id, first_name, last_name")
+            .in("id", otherUserIds);
+
+        if (!profilesError && otherProfiles) {
+          otherProfiles.forEach((profile) => {
+            profileById[profile.id] = profile;
+          });
+        }
       }
 
       const { data: existingReviews, error: reviewsError } =
@@ -489,8 +679,15 @@
 
       listEl.replaceChildren();
 
-      bookingMap.forEach(
-        ({ booking, isFamily, otherUserId }) => {
+      items.forEach(
+        (item) => {
+          if (item.type === "outing") {
+            renderOutingCard(listEl, item.signup);
+            return;
+          }
+
+          const { booking, isFamily, otherUserId } = item;
+
           const status = booking.status || "unknown";
           const completed = status === "completed";
 
@@ -536,6 +733,7 @@
                 <span class="${statusBadgeClass(status)}">
                   ${statusLabel(status)}
                 </span>
+                <span class="chip">Individual</span>
               </strong>
 
               <span class="muted">${escapeHtml(dateStr)}</span>
@@ -587,52 +785,27 @@
                   style="display:flex; gap:8px; flex-wrap:wrap;"
                 >
                   <label>
-                    <input
-                      type="radio"
-                      name="rating"
-                      value="1"
-                      required
-                    />
+                    <input type="radio" name="rating" value="1" required />
                     1 ★
                   </label>
 
                   <label>
-                    <input
-                      type="radio"
-                      name="rating"
-                      value="2"
-                      required
-                    />
+                    <input type="radio" name="rating" value="2" required />
                     2 ★
                   </label>
 
                   <label>
-                    <input
-                      type="radio"
-                      name="rating"
-                      value="3"
-                      required
-                    />
+                    <input type="radio" name="rating" value="3" required />
                     3 ★
                   </label>
 
                   <label>
-                    <input
-                      type="radio"
-                      name="rating"
-                      value="4"
-                      required
-                    />
+                    <input type="radio" name="rating" value="4" required />
                     4 ★
                   </label>
 
                   <label>
-                    <input
-                      type="radio"
-                      name="rating"
-                      value="5"
-                      required
-                    />
+                    <input type="radio" name="rating" value="5" required />
                     5 ★
                   </label>
                 </div>
