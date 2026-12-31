@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="theme.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Booking, Cancellation and Payment Terms</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .policy-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .policy-updated {
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .policy-toc ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 32px;
+    }
+
+    .policy-toc li {
+      margin: 6px 0;
+      break-inside: avoid;
+    }
+
+    .policy-toc a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .policy-toc a:hover,
+    .policy-toc a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .policy-section {
+      scroll-margin-top: 90px;
+    }
+
+    .policy-section h2 {
+      margin-top: 0;
+    }
+
+    .policy-section h3 {
+      margin: 20px 0 8px;
+    }
+
+    .policy-section p,
+    .policy-section li {
+      line-height: 1.65;
+    }
+
+    .policy-section ol,
+    .policy-section ul {
+      padding-left: 22px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--color-border, #d9dee7);
+      border-radius: 12px;
+    }
+
+    .policy-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.95rem;
+    }
+
+    .policy-table th,
+    .policy-table td {
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--color-border, #d9dee7);
+    }
+
+    .policy-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .policy-table th {
+      background: var(--color-surface-blue, #eef4ff);
+      font-weight: 700;
+    }
+
+    .callout {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--color-primary);
+      border-radius: 10px;
+      background: var(--color-surface-blue, #eef4ff);
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    .todo {
+      background: #fff3bf;
+      color: #5c4700;
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+
+    [data-theme="dark"] .todo {
+      background: #4a3d00;
+      color: #ffe58a;
+    }
+
+    .policy-footer {
+      margin: 24px 0 96px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .policy-toc ol {
+        columns: 1;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .policy-toc {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <header class="topbar">
+    <a href="index.html" class="brand brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+      <a class="ghost-btn btn-link" href="javascript:history.back()">Back</a>
+    </div>
+  </header>
+
+  <main class="app-shell" id="mainContent">
+    <div class="policy-wrap stack">
+      <section class="page-head">
+        <div class="eyebrow">Policies</div>
+        <h1>Booking, Cancellation and Payment Terms</h1>
+        <p class="page-subtext">How pricing, payment, cancellations, and shift check-in work on Care2Match.</p>
+        <span class="chip policy-updated">Last updated: <span class="todo">[date]</span></span>
+      </section>
+
+      <nav class="panel policy-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#about">About these terms</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#payment">When payment is taken</a></li>
+          <li><a href="#family-cancel">Family cancellations</a></li>
+          <li><a href="#caregiver-cancel">If the caregiver cancels or does not arrive</a></li>
+          <li><a href="#starting">Starting a shift</a></li>
+          <li><a href="#late">Late arrivals</a></li>
+          <li><a href="#unavailable">If the family isn't available</a></li>
+          <li><a href="#earnings">Caregiver earnings</a></li>
+          <li><a href="#groups">Group bookings and outings</a></li>
+          <li><a href="#completing">Completing a booking</a></li>
+          <li><a href="#standards">Reliability and account standards</a></li>
+          <li><a href="#safety">Safety and verification</a></li>
+          <li><a href="#disputes">Disputes and refunds</a></li>
+        </ol>
+      </nav>
+
+      <article class="panel policy-section" id="about">
+        <h2>About these terms</h2>
+        <p>Care2Match is an online marketplace that helps families find caregivers and book care. Caregivers are independent service providers. They set their own rates and availability, choose which bookings to accept, and decide how they provide care.</p>
+        <p>A booking is an agreement between the family and the caregiver. Care2Match is not a party to that agreement. We provide the booking tools and process payments, along with the verification and safety features described below. We do not supervise care.</p>
+      </article>
+
+      <article class="panel policy-section" id="pricing">
+        <h2>Pricing</h2>
+        <p>Each booking has a <strong>base fee</strong> set by the caregiver. Families also pay:</p>
+        <ul>
+          <li>A <strong>5% service fee</strong>, calculated on the base fee. It is shown before you confirm a booking.</li>
+          <li>An optional <strong>Booking Protection Plan</strong> at <strong>8% of the base fee</strong>, added at checkout.</li>
+        </ul>
+        <p>Prices are in Canadian dollars. <span class="todo">[Add whether GST/HST applies.]</span></p>
+      </article>
+
+      <article class="panel policy-section" id="payment">
+        <h2>When payment is taken</h2>
+        <p>When you confirm a booking, your card is authorized and the money is held. It isn't charged until the booking is completed or cancelled. Only the amount that applies under these terms is charged, and the rest is released.</p>
+        <ul>
+          <li><strong>Bookings starting within 7 days:</strong> your card is authorized at checkout.</li>
+          <li><strong>Bookings starting more than 7 days away:</strong> we save your card at checkout and authorize it 72 hours before the start time.</li>
+          <li><strong>If authorization fails:</strong> both you and the caregiver are notified, and the booking is paused until a valid card is provided. <span class="todo">[Add the deadline, and what happens if the card is not fixed in time.]</span></li>
+        </ul>
+      </article>
+
+      <article class="panel policy-section" id="family-cancel">
+        <h2>Family cancellations</h2>
+        <p>These terms apply to individual bookings. Group bookings and outings have separate terms below.</p>
+
+        <h3>Standard bookings</h3>
+        <div class="table-scroll">
+          <table class="policy-table">
+            <thead>
+              <tr><th>When you cancel</th><th>What you pay</th><th>What is returned</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>24 or more hours before the start</td><td>$0</td><td>Everything, including the service fee</td></tr>
+              <tr><td>2 to 24 hours before the start</td><td>25% of the base fee plus the service fee</td><td>75% of the base fee</td></tr>
+              <tr><td>Under 2 hours before the start, or no-show</td><td>The full amount</td><td>Nothing</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>With the Booking Protection Plan</h3>
+        <div class="table-scroll">
+          <table class="policy-table">
+            <thead>
+              <tr><th>When you cancel</th><th>What you pay</th><th>What is returned</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>24 or more hours before the start</td><td>The protection fee</td><td>The base fee and service fee</td></tr>
+              <tr><td>2 to 24 hours before the start</td><td>The protection fee and service fee</td><td>The full base fee</td></tr>
+              <tr><td>Under 2 hours before the start, or no-show</td><td>The full amount</td><td>Nothing</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The protection fee is never refundable.</p>
+
+        <div class="callout">
+          <p><strong>Example, $100 base fee:</strong> a standard booking costs $105, and with protection it costs $113. If you cancel 5 hours before the start, you pay $30 without protection or $13 with it.</p>
+        </div>
+      </article>
+
+      <article class="panel policy-section" id="caregiver-cancel">
+        <h2>If the caregiver cancels or does not arrive</h2>
+        <p>If a caregiver cancels, or the booking is not started within 20 minutes of the start time, you receive a <strong>full refund of everything you paid</strong>, including the service fee and any protection fee. <span class="todo">[Describe how we help you find another caregiver.]</span></p>
+      </article>
+
+      <article class="panel policy-section" id="starting">
+        <h2>Starting a shift</h2>
+        <p>Starting a shift is a joint confirmation by the family and the caregiver, which creates a record of the booking.</p>
+        <ol>
+          <li><strong>One hour before the start,</strong> the family receives a four-digit PIN by notification or text message.</li>
+          <li><strong>On arrival,</strong> the caregiver enters the PIN to start the shift. Check-in opens 15 minutes before the start time.</li>
+          <li><strong>Location:</strong> with your permission, the app checks the caregiver's location when the PIN is entered. We use it to help confirm the shift and don't track location at other times. <span class="todo">[Describe what happens if the location can't be confirmed.]</span></li>
+          <li><strong>Other bookings:</strong> for outings, pickups, or other bookings where a parent isn't present, we use <span class="todo">[a code shown at pickup or an in-app confirmation]</span>.</li>
+        </ol>
+      </article>
+
+      <article class="panel policy-section" id="late">
+        <h2>Late arrivals</h2>
+        <div class="table-scroll">
+          <table class="policy-table">
+            <thead>
+              <tr><th>When the PIN is entered</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Up to 10 minutes after the start</td><td>On time. No change.</td></tr>
+              <tr><td>5 minutes after the start, no PIN yet</td><td>The caregiver is reminded to contact the family.</td></tr>
+              <tr><td>10 to 20 minutes after the start</td><td>The booking is marked as a late arrival. The base fee is reduced by 2.5%.</td></tr>
+              <tr><td>Not started by 20 minutes after the start</td><td>The booking is treated as a caregiver no-show. The family is refunded in full.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 2.5% reduction is a price adjustment between the family and the caregiver. It is passed to the family, and the platform fee is calculated on the adjusted base fee. The service fee stays at 5% of the original base fee.</p>
+        <div class="callout">
+          <p><strong>Example:</strong> on a $100 base fee, the family pays $102.50 instead of $105.</p>
+        </div>
+        <p>By accepting a booking, caregivers agree to these late-arrival terms. <span class="todo">[State the rule for the exact boundary times.]</span></p>
+      </article>
+
+      <article class="panel policy-section" id="unavailable">
+        <h2>If the family isn't available</h2>
+        <p>If the caregiver is at the meeting location on time but can't start the shift, they can select "Family unreachable." We contact the family by notification and text message, and a 15-minute response window begins. <span class="todo">[Describe any emergency-contact step for situations where someone may need help.]</span></p>
+        <p>If there's no response in that time, the booking is treated as a family no-show under the cancellation terms above, and the family is charged in full. Families can dispute this within <span class="todo">[number]</span> days.</p>
+      </article>
+
+      <article class="panel policy-section" id="earnings">
+        <h2>Caregiver earnings</h2>
+        <p>Care2Match deducts a platform fee from the base fee on each booking. Caregivers keep the rest.</p>
+        <div class="table-scroll">
+          <table class="policy-table">
+            <thead>
+              <tr><th></th><th>Free</th><th>Plus</th><th>Premium</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Platform fee, completed individual booking</td><td>10%</td><td>10%</td><td>7.5%</td></tr>
+              <tr><td>Platform fee, completed group booking</td><td>20%</td><td>20%</td><td>15%</td></tr>
+              <tr><td>Share of the base fee when a family cancels 2 to 24 hours before</td><td>10%</td><td>10%</td><td>15%</td></tr>
+              <tr><td>Share of the base fee when a family cancels under 2 hours or is a no-show</td><td>90%</td><td>90%</td><td>92.5%</td></tr>
+              <tr><td>Share of the base fee when a group family cancels under 24 hours or is a no-show</td><td>80%</td><td>80%</td><td>85%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>When a family cancels 24 or more hours before, no charge applies and no payout is made.</p>
+        <p>Payouts are sent every <strong>Monday</strong>. Caregivers can choose an <strong>instant payout</strong> for a 2% fee. <span class="todo">[Add how long a new caregiver waits for their first payout.]</span> Caregivers are responsible for their own taxes.</p>
+      </article>
+
+      <article class="panel policy-section" id="groups">
+        <h2>Group bookings and outings</h2>
+        <p>Group bookings follow separate terms. If a family cancels or doesn't attend within 24 hours of the start, the booking is non-refundable.</p>
+        <p><span class="todo">[Add the rule for earlier cancellations, the minimum number of participants, and what happens if a group doesn't fill.]</span></p>
+      </article>
+
+      <article class="panel policy-section" id="completing">
+        <h2>Completing a booking</h2>
+        <p>A booking is complete when the shift has been started and ended in the app. The family can confirm completion, and it is confirmed automatically after <span class="todo">[number]</span> hours if there is no report. Families can report a problem during that time.</p>
+        <p><span class="todo">[Add what happens to payment while a report is open.]</span></p>
+      </article>
+
+      <article class="panel policy-section" id="standards">
+        <h2>Reliability and account standards</h2>
+        <p>Caregivers who repeatedly cancel at short notice or don't arrive may have their accounts reviewed, limited, or suspended. <span class="todo">[Add the criteria, the notice given, and how to appeal.]</span></p>
+        <p>We show an on-time record on caregiver profiles, calculated automatically from shift data. <span class="todo">[Add how it is calculated and how to dispute an error.]</span></p>
+      </article>
+
+      <article class="panel policy-section" id="safety">
+        <h2>Safety and verification</h2>
+        <p>Profiles show the checks we run, for example "Identity verified by Stripe on <span class="todo">[date]</span>." <span class="todo">[Describe exactly what each badge means and what it does not mean.]</span></p>
+        <p>We do not guarantee any caregiver's conduct or qualifications. The app includes an emergency button, messaging, and a way to report concerns. <span class="todo">[Add details of each.]</span></p>
+      </article>
+
+      <article class="panel policy-section" id="disputes">
+        <h2>Disputes and refunds</h2>
+        <p>If you believe a charge or adjustment is wrong, contact us within <span class="todo">[number]</span> days at <span class="todo">[email]</span>. We review each case and may refund all or part of a payment. <span class="todo">[Describe the process and timeline.]</span></p>
+      </article>
+
+      <p class="policy-footer muted">&copy; Care2Match. These terms may be updated from time to time.</p>
+    </div>
+  </main>
+
+  <script>
+    function createThemeToggleMarkup(mode) {
+      return mode === "dark"
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    }
+
+    function setTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      const toggle = document.querySelector("[data-theme-toggle]");
+      if (toggle) {
+        toggle.innerHTML = createThemeToggleMarkup(mode);
+        toggle.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      let theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      setTheme(theme);
+
+      const toggle = document.querySelector("[data-theme-toggle]");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          setTheme(theme);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

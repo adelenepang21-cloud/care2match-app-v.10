@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="theme.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Match | Community</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    [hidden] { display: none !important; }
+
+    .community-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .community-tabs button[aria-selected="true"] {
+      background: var(--color-primary);
+      color: #fff;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .filter-row button[aria-pressed="true"] {
+      background: var(--color-primary);
+      color: #fff;
+    }
+
+    .event-card, .resource-card {
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .event-card h3, .resource-card h3 { margin: 0 0 4px; }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.9rem;
+      margin: 8px 0;
+    }
+
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .attendee-list {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .itinerary-card {
+      margin-top: 12px;
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .itinerary-card h4 { margin: 0 0 8px; }
+
+    .itinerary-row { margin-bottom: 8px; }
+
+    .itinerary-row:last-child { margin-bottom: 0; }
+
+    .itinerary-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.7;
+    }
+
+    .host-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .host-form-grid .full { grid-column: 1 / -1; }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-field input { width: auto; }
+
+    @media (max-width: 600px) {
+      .host-form-grid { grid-template-columns: 1fr; }
+    }
+
+    details.host-panel summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #placeSearchHost gmp-place-autocomplete {
+      width: 100%;
+      color-scheme: light dark;
+    }
+
+    .payout-banner {
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .payout-banner p { margin: 0 0 8px; }
+
+    .bottom-tab { position: relative; }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+  <div id="appStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <a href="#" id="brandLink" class="brand brand-link" aria-label="Care2Match home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M12 20s-6.5-3.8-8.6-8.1C1.8 8.6 3.7 5 7.4 5c2.1 0 3.4 1 4.6 2.5C13.2 6 14.5 5 16.6 5c3.7 0 5.6 3.6 4 6.9C18.5 16.2 12 20 12 20Z"></path>
+        </svg>
+      </span>
+      <span class="brand-text">Care2Match</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+      <a class="ghost-btn btn-link" id="authActionBtn" href="login.html">Log in</a>
+    </div>
+  </header>
+
+  <main class="app-shell" id="mainContent">
+    <section class="page-head">
+      <div class="eyebrow">Community</div>
+      <h1>Community</h1>
+      <p class="page-subtext">
+        Join group outings hosted by caregivers, and find guides, links, and groups for your care journey.
+      </p>
+    </section>
+
+    <div class="community-tabs" role="tablist" aria-label="Community sections">
+      <button type="button" class="ghost-btn" role="tab" id="tabEvents" aria-selected="true">Events</button>
+      <button type="button" class="ghost-btn" role="tab" id="tabResources" aria-selected="false">Resources</button>
+    </div>
+
+    <!-- EVENTS -->
+    <section id="eventsSection" aria-labelledby="tabEvents">
+      <article class="panel" id="hostPanel" hidden>
+        <div class="payout-banner" id="payoutBanner" hidden>
+          <p id="payoutBannerText"></p>
+          <button type="button" class="primary-btn" id="payoutBtn">Set up payouts</button>
+        </div>
+
+        <details class="host-panel" id="hostDetails">
+          <summary>Host a group outing</summary>
+
+          <form id="eventForm" class="mt-12" novalidate>
+            <div class="host-form-grid">
+              <div class="field full">
+                <label for="eventTitle">Title <span class="required">*</span></label>
+                <input type="text" id="eventTitle" maxlength="120" required placeholder="Saturday park playdate" />
+              </div>
+
+              <div class="field full">
+                <label for="eventDescription">Description</label>
+                <textarea id="eventDescription" maxlength="2000" placeholder="What will you do, who is it for, and what should families bring?"></textarea>
+              </div>
+
+              <div class="field full">
+                <label for="eventLocationSearch">Event location <span class="required">*</span></label>
+                <div id="placeSearchHost"></div>
+
+                <div id="selectedPlaceCard" class="mini-card" hidden>
+                  <strong id="selectedPlaceName"></strong>
+                  <div class="muted" id="selectedPlaceAddress"></div>
+                  <button type="button" class="ghost-btn mt-8" id="clearPlaceBtn">Change location</button>
+                </div>
+
+                <div class="help-text">Start typing a venue or address, then choose it from the list. Choose a public venue.</div>
+              </div>
+
+              <div class="field">
+                <label for="eventDate">Date <span class="required">*</span></label>
+                <input type="date" id="eventDate" required />
+              </div>
+
+              <div class="field">
+                <label for="eventStartTime">Start time <span class="required">*</span></label>
+                <input type="time" id="eventStartTime" step="300" required disabled />
+              </div>
+
+              <div class="field">
+                <label for="eventEndTime">End time <span class="required">*</span></label>
+                <input type="time" id="eventEndTime" step="300" required disabled />
+              </div>
+
+              <div class="field">
+                <label for="eventCapacity">Number of attendees <span class="required">*</span></label>
+                <input type="number" id="eventCapacity" min="1" max="500" step="1" value="1" required />
+                <div class="help-text">Minimum 1.</div>
+              </div>
+
+              <div class="field">
+                <label for="eventPrice">Total price per family (CAD) <span class="required">*</span></label>
+                <input type="number" id="eventPrice" min="0" step="0.01" inputmode="decimal" placeholder="0.00" required />
+                <div class="help-text">Enter 0 for a free outing. Paid outings require payout setup.</div>
+              </div>
+
+              <div class="field full">
+                <div class="help-text" id="durationText" role="status" aria-live="polite">Choose a date and start time.</div>
+              </div>
+
+              <div class="field full">
+                <label for="eventDropoff">Drop-off location <span class="required">*</span></label>
+                <input type="text" id="eventDropoff" maxlength="300" required placeholder="e.g. Main entrance of Jackson Park" />
+              </div>
+
+              <div class="field full checkbox-field">
+                <input type="checkbox" id="pickupSame" checked />
+                <label for="pickupSame">Pick-up location is the same as drop-off</label>
+              </div>
+
+              <div class="field full" id="pickupField" hidden>
+                <label for="eventPickup">Pick-up location <span class="required">*</span></label>
+                <input type="text" id="eventPickup" maxlength="300" placeholder="e.g. Parking lot behind the community centre" />
+              </div>
+
+              <div class="field full">
+                <label for="eventMeetup">Additional meet-up details (optional)</label>
+                <textarea id="eventMeetup" maxlength="500" placeholder="Help families find you, e.g. I'll be wearing a yellow vest by the playground gate."></textarea>
+              </div>
+            </div>
+
+            <div class="event-actions">
+              <button type="submit" class="primary-btn" id="eventSubmitBtn">Post outing</button>
+            </div>
+            <div id="eventFormMessage" class="message" role="status" aria-live="polite"></div>
+          </form>
+        </details>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Upcoming outings</h2>
+            <p class="muted mt-8" id="eventsSubtext">Group outings hosted by caregivers.</p>
+          </div>
+          <span class="chip" id="eventsCountChip">Loading…</span>
+        </div>
+
+        <div id="eventsList">
+          <div class="empty-state">Loading events…</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resourcesSection" hidden aria-labelledby="tabResources">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Resources</h2>
+            <p class="muted mt-8">Guides, helpful links, and groups.</p>
+          </div>
+          <span class="chip" id="resourcesCountChip">Loading…</span>
+        </div>
+
+        <div class="filter-row" id="resourceFilters" role="group" aria-label="Filter resources">
+          <button type="button" class="ghost-btn" data-kind="all" aria-pressed="true">All</button>
+          <button type="button" class="ghost-btn" data-kind="guide" aria-pressed="false">Guides</button>
+          <button type="button" class="ghost-btn" data-kind="link" aria-pressed="false">Links</button>
+          <button type="button" class="ghost-btn" data-kind="group" aria-pressed="false">Groups</button>
+        </div>
+
+        <div id="resourcesList">
+          <div class="empty-state">Loading resources…</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-grid">
+      <a class="bottom-tab" id="discoveryTab" href="discovery-family.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Discovery</span>
+      </a>
+
+      <a class="bottom-tab active" href="community.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5 1.343 3.5 3 3.5Z"></path>
+          <path d="M8 12c2.21 0 4-1.79 4-4S10.21 4 8 4 4 5.79 4 8s1.79 4 4 4Z"></path>
+          <path d="M8 14c-2.67 0-8 1.34-8 4v2h10"></path>
+          <path d="M16 13c-1.97 0-6 1-6 3v2h12v-2c0-2-4.03-3-6-3Z"></path>
+        </svg>
+        <span>Community</span>
+      </a>
+
+      <a class="bottom-tab" href="bookings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+        </svg>
+        <span>Bookings</span>
+      </a>
+
+      <a class="bottom-tab" href="messages.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Messages</span>
+      </a>
+
+      <a class="bottom-tab" id="dashboardTab" href="dashboard-family.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="notifications.js"></script>
+  <script>
+    // When Stripe sends the family back inside the checkout popup, tell the
+    // main window and close the popup.
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (window.opener && !window.opener.closed && params.has("paid")) {
+        try {
+          window.opener.postMessage(
+            { type: "c2m-paid", paid: params.get("paid") },
+            window.location.origin
+          );
+        } catch {}
+        window.close();
+      }
+    })();
+
+    const supabaseUrl = "https://qntxdkjaecdcuwnfvwmf.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudHhka2phZWNkY3V3bmZ2d21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODU1MzYsImV4cCI6MjA5Njg2MTUzNn0.iVsuHtCcGtmHL9OA9POXC3mok2bkmuQIKLJBViYjTpE";
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+    // Restricted Google Maps API key (Places API New + Maps JavaScript API).
+    const GOOGLE_MAPS_API_KEY = "AIzaSyCLYsfGftet7BK9Ro1B8MQ8-JFKzMI2OPU";
+
+    function createThemeToggleMarkup(mode) {
+      return mode === "dark"
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    }
+
+    function setTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      const toggle = document.querySelector("[data-theme-toggle]");
+      if (toggle) {
+        toggle.innerHTML = createThemeToggleMarkup(mode);
+        toggle.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+    }
+
+    let theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    setTheme(theme);
+
+    function setStatusMessage(message) {
+      const status = document.getElementById("appStatus");
+      if (status) status.textContent = message;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function formatDateTime(value) {
+      return new Date(value).toLocaleString([], {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      });
+    }
+
+    function formatTimeOnly(value) {
+      return new Date(value).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    }
+
+    function formatPrice(cents) {
+      if (!cents) return "Free";
+      return (cents / 100).toLocaleString("en-CA", { style: "currency", currency: "CAD" });
+    }
+
+    function personName(person) {
+      return [person?.first_name, person?.last_name].filter(Boolean).join(" ") || "Caregiver";
+    }
+
+    function shortName(person) {
+      const first = person?.first_name || "Family";
+      const last = person?.last_name ? ` ${person.last_name[0]}.` : "";
+      return first + last;
+    }
+
+    const state = {
+      user: null,
+      role: null,
+      payoutsReady: false,
+      events: [],
+      counts: new Map(),
+      mySignups: new Set(),
+      resources: [],
+      resourceKind: "all"
+    };
+
+    const kindLabels = { guide: "Guide", link: "Link", group: "Group" };
+
+    let checkoutPopup = null;
+    let paymentPoll = null;
+
+    async function loadEvents() {
+      const cutoff = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+
+      const { data: events, error } = await supabaseClient
+        .from("community_events")
+        .select(`
+          id, host_id, title, description, location, place_id, place_name,
+          latitude, longitude, starts_at, ends_at, capacity, price_cents,
+          dropoff_location, pickup_same_as_dropoff, pickup_location, meetup_details,
+          host:profiles!community_events_host_id_fkey ( first_name, last_name )
+        `)
+        .gte("starts_at", cutoff)
+        .order("starts_at", { ascending: true });
+
+      if (error) {
+        console.error("Events error:", error);
+        document.getElementById("eventsList").innerHTML =
+          '<div class="empty-state">We could not load events right now.</div>';
+        document.getElementById("eventsCountChip").textContent = "Unavailable";
+        return;
+      }
+
+      state.events = events;
+
+      const ids = events.map((event) => event.id);
+      state.counts = new Map();
+      state.mySignups = new Set();
+
+      if (ids.length) {
+        const [countsResult, signupsResult] = await Promise.all([
+          supabaseClient
+            .from("community_event_counts")
+            .select("event_id, signup_count")
+            .in("event_id", ids),
+          state.role === "family"
+            ? supabaseClient
+                .from("community_event_signups")
+                .select("event_id")
+                .eq("family_id", state.user.id)
+                .eq("status", "paid")
+                .in("event_id", ids)
+            : Promise.resolve({ data: [] })
+        ]);
+
+        (countsResult.data || []).forEach((row) =>
+          state.counts.set(row.event_id, row.signup_count)
+        );
+
+        (signupsResult.data || []).forEach((row) => state.mySignups.add(row.event_id));
+      }
+
+      renderEvents();
+    }
+
+    function mapsLink(event) {
+      if (!event.place_id || event.latitude === null || event.longitude === null) return "";
+
+      const query = encodeURIComponent(`${event.latitude},${event.longitude}`);
+      const placeId = encodeURIComponent(event.place_id);
+
+      return `<a href="https://www.google.com/maps/search/?api=1&query=${query}&query_place_id=${placeId}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>`;
+    }
+
+    function itineraryHtml(event, isHost) {
+      const timeText = event.ends_at
+        ? `${formatDateTime(event.starts_at)} – ${formatTimeOnly(event.ends_at)}`
+        : formatDateTime(event.starts_at);
+
+      const venue = [event.place_name, event.location].filter(Boolean).join(" · ");
+
+      const pickupText = event.pickup_same_as_dropoff
+        ? `${event.dropoff_location} (same as drop-off)`
+        : event.pickup_location;
+
+      const row = (label, value) => value
+        ? `<div class="itinerary-row"><span class="itinerary-label">${escapeHtml(label)}</span>${escapeHtml(value)}</div>`
+        : "";
+
+      return `
+        <div class="itinerary-card">
+          <h4>${isHost ? "Itinerary (you're hosting)" : "Your itinerary"}</h4>
+          ${row("Outing", event.title)}
+          ${row("When", timeText)}
+          ${row("Event location", venue)}
+          ${row("Drop-off", event.dropoff_location)}
+          ${row("Pick-up", pickupText)}
+          ${row("Meet-up details", event.meetup_details)}
+          ${row("Host", personName(event.host))}
+          ${row("Price per family", formatPrice(event.price_cents))}
+        </div>
+      `;
+    }
+
+    function renderEvents() {
+      const list = document.getElementById("eventsList");
+      const chip = document.getElementById("eventsCountChip");
+
+      chip.textContent = `${state.events.length} upcoming`;
+
+      if (!state.events.length) {
+        list.innerHTML = `<div class="empty-state">${
+          state.role === "caregiver"
+            ? "No outings yet. Host the first one above."
+            : "No upcoming outings yet. Check back soon."
+        }</div>`;
+        return;
+      }
+
+      list.innerHTML = state.events.map((event) => {
+        const taken = state.counts.get(event.id) || 0;
+        const full = event.capacity !== null && taken >= event.capacity;
+        const isHost = event.host_id === state.user.id;
+        const signedUp = state.mySignups.has(event.id);
+
+        const spots = event.capacity
+          ? `${taken} of ${event.capacity} spots filled`
+          : `${taken} signed up`;
+
+        const timeText = event.ends_at
+          ? `${formatDateTime(event.starts_at)} – ${formatTimeOnly(event.ends_at)}`
+          : formatDateTime(event.starts_at);
+
+        const showItinerary = isHost || signedUp;
+
+        let actions = "";
+
+        if (state.role === "family") {
+          actions = signedUp
+            ? `<button type="button" class="ghost-btn" data-action="itinerary" data-id="${event.id}">View itinerary</button>
+               <span class="chip success">You're signed up</span>`
+            : full
+              ? '<span class="chip warning">Full</span>'
+              : `<button type="button" class="primary-btn" data-action="signup" data-id="${event.id}">${
+                  event.price_cents ? `Pay &amp; sign up · ${escapeHtml(formatPrice(event.price_cents))}` : "Sign up · Free"
+                }</button>`;
+        } else if (isHost) {
+          actions = `
+            <button type="button" class="ghost-btn" data-action="itinerary" data-id="${event.id}">View itinerary</button>
+            <button type="button" class="ghost-btn" data-action="attendees" data-id="${event.id}">View attendees</button>
+            <button type="button" class="secondary-btn" data-action="delete" data-id="${event.id}">Delete outing</button>
+          `;
+        }
+
+        return `
+          <div class="event-card" data-event="${event.id}">
+            <div class="row-between">
+              <h3>${escapeHtml(event.title)}</h3>
+              ${isHost ? '<span class="chip primary">Your outing</span>' : ""}
+            </div>
+
+            <div class="event-meta">
+              <span>${escapeHtml(timeText)}</span>
+              <span>
+                ${event.place_name ? `<strong>${escapeHtml(event.place_name)}</strong><br>` : ""}
+                ${escapeHtml(event.location)}
+                ${mapsLink(event) ? `<br>${mapsLink(event)}` : ""}
+              </span>
+              <span>Hosted by ${escapeHtml(personName(event.host))}</span>
+              <span>${escapeHtml(spots)}</span>
+              <span><strong>${escapeHtml(formatPrice(event.price_cents))}</strong> per family</span>
+            </div>
+
+            ${event.description ? `<p class="muted">${escapeHtml(event.description)}</p>` : ""}
+
+            <div class="event-actions">${actions}</div>
+            <div id="itinerary-${event.id}" hidden>${showItinerary ? itineraryHtml(event, isHost) : ""}</div>
+            <div class="attendee-list" id="attendees-${event.id}" hidden></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleItinerary(eventId) {
+      const target = document.getElementById(`itinerary-${eventId}`);
+      if (target) target.hidden = !target.hidden;
+    }
+
+    function watchForPayment(eventId) {
+      clearInterval(paymentPoll);
+      const stopAt = Date.now() + 30 * 60 * 1000;
+
+      paymentPoll = setInterval(async () => {
+        await loadEvents();
+
+        if (state.mySignups.has(eventId)) {
+          clearInterval(paymentPoll);
+          if (checkoutPopup && !checkoutPopup.closed) checkoutPopup.close();
+          setStatusMessage("Payment confirmed. You're signed up.");
+        } else if (Date.now() > stopAt) {
+          clearInterval(paymentPoll);
+        }
+      }, 3000);
+    }
+
+    window.addEventListener("message", function (event) {
+      if (event.origin === window.location.origin && event.data?.type === "c2m-paid") {
+        setStatusMessage(
+          event.data.paid === "1"
+            ? "Payment received. Confirming your spot…"
+            : "Checkout was cancelled. Your spot was not reserved."
+        );
+        loadEvents();
+      }
+    });
+
+    async function signUp(eventId, button) {
+      button.disabled = true;
+
+      // Open the popup immediately, inside the click, so browsers do not block it.
+      checkoutPopup = window.open("", "c2m_checkout", "width=520,height=780");
+
+      if (checkoutPopup) {
+        checkoutPopup.document.write(
+          "<p style='font-family:sans-serif;padding:24px'>Opening secure checkout…</p>"
+        );
+      }
+
+      setStatusMessage("Preparing checkout…");
+
+      const { data, error } = await supabaseClient.functions.invoke("create-checkout", {
+        body: { event_id: eventId }
+      });
+
+      if (error || data?.error) {
+        console.error("Checkout error:", error || data?.error);
+        if (checkoutPopup) checkoutPopup.close();
+        setStatusMessage(data?.error || "We could not start checkout. Please try again.");
+        await loadEvents();
+        return;
+      }
+
+      if (data.free) {
+        if (checkoutPopup) checkoutPopup.close();
+        setStatusMessage("You are signed up. Your itinerary is available on the outing card.");
+        await loadEvents();
+        return;
+      }
+
+      // Inside the mobile app's WebView, hand the link to the app so it opens in the system browser.
+      if (window.ReactNativeWebView) {
+        if (checkoutPopup) checkoutPopup.close();
+        window.ReactNativeWebView.postMessage(JSON.stringify({ type: "open-checkout", url: data.url }));
+        setStatusMessage("Complete your payment in the secure checkout window.");
+        watchForPayment(eventId);
+        return;
+      }
+
+      if (checkoutPopup && !checkoutPopup.closed) {
+        checkoutPopup.location.href = data.url;
+        setStatusMessage("Complete your payment in the checkout window.");
+        watchForPayment(eventId);
+      } else {
+        // Popup was blocked: continue in this tab instead.
+        window.location.href = data.url;
+      }
+    }
+
+    async function deleteEvent(eventId, button) {
+      if (!window.confirm("Delete this outing? Families who signed up will lose their spot.")) {
+        return;
+      }
+
+      button.disabled = true;
+
+      const { error } = await supabaseClient
+        .from("community_events")
+        .delete()
+        .eq("id", eventId)
+        .eq("host_id", state.user.id);
+
+      if (error) {
+        console.error("Delete error:", error);
+        setStatusMessage("We could not delete this outing.");
+      }
+
+      await loadEvents();
+    }
+
+    async function toggleAttendees(eventId) {
+      const target = document.getElementById(`attendees-${eventId}`);
+      if (!target) return;
+
+      if (!target.hidden) {
+        target.hidden = true;
+        return;
+      }
+
+      target.hidden = false;
+      target.textContent = "Loading…";
+
+      const { data, error } = await supabaseClient
+        .from("community_event_signups")
+        .select(`
+          created_at,
+          family:profiles!community_event_signups_family_id_fkey ( first_name, last_name )
+        `)
+        .eq("event_id", eventId)
+        .eq("status", "paid")
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        console.error("Attendees error:", error);
+        target.textContent = "We could not load attendees.";
+        return;
+      }
+
+      target.innerHTML = data.length
+        ? `<strong>Signed up (${data.length})</strong><ul>${data
+            .map((row) => `<li>${escapeHtml(shortName(row.family))}</li>`)
+            .join("")}</ul>`
+        : "No one has signed up yet.";
+    }
+
+    function updatePayoutBanner() {
+      const banner = document.getElementById("payoutBanner");
+      const text = document.getElementById("payoutBannerText");
+      const btn = document.getElementById("payoutBtn");
+
+      if (state.role !== "caregiver") {
+        banner.hidden = true;
+        return;
+      }
+
+      banner.hidden = false;
+
+      if (state.payoutsReady) {
+        text.textContent = "Payouts are connected. You can host paid outings.";
+        btn.hidden = true;
+      } else {
+        text.textContent =
+          "To host paid outings, set up payouts with Stripe. Free outings do not need this.";
+        btn.hidden = false;
+      }
+    }
+
+    async function startPayoutSetup(button) {
+      button.disabled = true;
+      setStatusMessage("Opening payout setup…");
+
+      const { data, error } = await supabaseClient.functions.invoke("connect-onboarding", {
+        body: { action: "start" }
+      });
+
+      if (error || data?.error || !data?.url) {
+        console.error("Payout setup error:", error || data?.error);
+        setStatusMessage("We could not open payout setup. Please try again.");
+        button.disabled = false;
+        return;
+      }
+
+      window.location.href = data.url;
+    }
+
+    async function refreshPayoutStatus() {
+      const { data, error } = await supabaseClient.functions.invoke("connect-onboarding", {
+        body: { action: "status" }
+      });
+
+      if (error || data?.error) {
+        console.error("Payout status error:", error || data?.error);
+        return;
+      }
+
+      state.payoutsReady = !!data.ready;
+      updatePayoutBanner();
+      setStatusMessage(
+        state.payoutsReady
+          ? "Payouts are connected."
+          : "Payout setup is not finished yet. You can continue it any time."
+      );
+    }
+
+    function setupEventForm() {
+      const MIN_LEAD = 30;
+      const MIN_DURATION = 15;
+      const MAX_DURATION = 12 * 60;
+      const DEFAULT_DURATION = 60;
+      const LAST_START = 23 * 60;
+      const LAST_END = 23 * 60 + 59;
+
+      const form = document.getElementById("eventForm");
+      const message = document.getElementById("eventFormMessage");
+      const submitBtn = document.getElementById("eventSubmitBtn");
+      const dateInput = document.getElementById("eventDate");
+      const startInput = document.getElementById("eventStartTime");
+      const endInput = document.getElementById("eventEndTime");
+      const durationText = document.getElementById("durationText");
+
+      const pickupSame = document.getElementById("pickupSame");
+      const pickupField = document.getElementById("pickupField");
+      const pickupInput = document.getElementById("eventPickup");
+
+      const placeHost = document.getElementById("placeSearchHost");
+      const placeCard = document.getElementById("selectedPlaceCard");
+      const placeNameEl = document.getElementById("selectedPlaceName");
+      const placeAddressEl = document.getElementById("selectedPlaceAddress");
+      const clearPlaceBtn = document.getElementById("clearPlaceBtn");
+
+      let selectedPlace = null;
+      let autocompleteEl = null;
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const toDateInput = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const toMinutes = (v) => { const [h, m] = v.split(":").map(Number); return h * 60 + m; };
+      const toTime = (t) => `${pad(Math.floor(t / 60))}:${pad(t % 60)}`;
+      const roundUp5 = (t) => Math.ceil(t / 5) * 5;
+
+      function showMessage(text, isError) {
+        message.textContent = text;
+        message.className = `message ${isError ? "error" : "success"}`;
+      }
+
+      function syncPickupField() {
+        pickupField.hidden = pickupSame.checked;
+        if (pickupSame.checked) pickupInput.value = "";
+      }
+
+      pickupSame.addEventListener("change", syncPickupField);
+      syncPickupField();
+
+      function describeDuration(minutes) {
+        const hours = Math.floor(minutes / 60);
+        const mins = minutes % 60;
+        const parts = [];
+        if (hours) parts.push(`${hours} hour${hours === 1 ? "" : "s"}`);
+        if (mins) parts.push(`${mins} minutes`);
+        return parts.join(" ");
+      }
+
+      function earliestStartMinutes(dateValue) {
+        const now = new Date();
+        if (dateValue !== toDateInput(now)) return 0;
+        return roundUp5(now.getHours() * 60 + now.getMinutes() + MIN_LEAD);
+      }
+
+      function setMinimumDate() {
+        const now = new Date();
+        const tooLate = earliestStartMinutes(toDateInput(now)) > LAST_START;
+        const minDate = new Date(now);
+        if (tooLate) minDate.setDate(minDate.getDate() + 1);
+        dateInput.min = toDateInput(minDate);
+      }
+
+      function updateDurationText(note) {
+        if (!startInput.value || !endInput.value) {
+          durationText.textContent = dateInput.value
+            ? "Choose a start time."
+            : "Choose a date and start time.";
+          return;
+        }
+
+        const length = toMinutes(endInput.value) - toMinutes(startInput.value);
+        durationText.textContent =
+          `${note ? note + " " : ""}Duration: ${describeDuration(length)}.`;
+      }
+
+      function syncEndTime(note) {
+        if (!startInput.value) {
+          endInput.value = "";
+          endInput.disabled = true;
+          updateDurationText();
+          return;
+        }
+
+        const start = toMinutes(startInput.value);
+        const minEnd = start + MIN_DURATION;
+        const maxEnd = Math.min(start + MAX_DURATION, LAST_END);
+
+        endInput.disabled = false;
+        endInput.min = toTime(minEnd);
+        endInput.max = toTime(maxEnd);
+
+        let adjustment = note || "";
+
+        if (!endInput.value) {
+          endInput.value = toTime(Math.min(start + DEFAULT_DURATION, maxEnd));
+        } else {
+          const current = toMinutes(endInput.value);
+
+          if (current < minEnd) {
+            endInput.value = toTime(minEnd);
+            adjustment = "The end time was moved to be at least 15 minutes after the start.";
+          } else if (current > maxEnd) {
+            endInput.value = toTime(maxEnd);
+            adjustment = "The end time was moved to keep the event within 12 hours and the same day.";
+          }
+        }
+
+        updateDurationText(adjustment);
+      }
+
+      function refreshStartLimits() {
+        if (!dateInput.value) {
+          startInput.value = "";
+          startInput.disabled = true;
+          syncEndTime();
+          return;
+        }
+
+        startInput.disabled = false;
+
+        const earliest = earliestStartMinutes(dateInput.value);
+        startInput.min = toTime(Math.min(earliest, LAST_START));
+        startInput.max = toTime(LAST_START);
+
+        let note = "";
+
+        if (startInput.value) {
+          const current = toMinutes(startInput.value);
+
+          if (current < earliest) {
+            startInput.value = toTime(Math.min(earliest, LAST_START));
+            note = "The start time was moved to the earliest available time.";
+          } else if (current > LAST_START) {
+            startInput.value = toTime(LAST_START);
+            note = "The latest start time is 11:00 PM.";
+          }
+        }
+
+        syncEndTime(note);
+      }
+
+      setMinimumDate();
+
+      dateInput.addEventListener("change", function () {
+        setMinimumDate();
+
+        if (dateInput.value && dateInput.value < dateInput.min) {
+          dateInput.value = dateInput.min;
+        }
+
+        refreshStartLimits();
+      });
+
+      startInput.addEventListener("change", refreshStartLimits);
+      endInput.addEventListener("change", () => syncEndTime());
+
+      function showSelectedPlace(place) {
+        selectedPlace = place;
+        placeNameEl.textContent = place.place_name || place.address;
+        placeAddressEl.textContent = place.address;
+        placeCard.hidden = false;
+        placeHost.hidden = true;
+      }
+
+      function clearSelectedPlace() {
+        selectedPlace = null;
+        placeCard.hidden = true;
+        placeHost.hidden = false;
+
+        if (autocompleteEl) {
+          try { autocompleteEl.value = ""; } catch {}
+        }
+      }
+
+      clearPlaceBtn.addEventListener("click", clearSelectedPlace);
+
+      function loadGoogleMaps() {
+        return new Promise((resolve, reject) => {
+          if (window.google?.maps?.importLibrary) return resolve();
+
+          window.__gmapsReady = resolve;
+
+          const script = document.createElement("script");
+          script.src =
+            "https://maps.googleapis.com/maps/api/js?key=" +
+            encodeURIComponent(GOOGLE_MAPS_API_KEY) +
+            "&v=weekly&loading=async&callback=__gmapsReady";
+          script.async = true;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+
+      async function setupPlaceSearch() {
+        if (!GOOGLE_MAPS_API_KEY || GOOGLE_MAPS_API_KEY === "PASTE_YOUR_KEY_HERE") {
+          placeHost.textContent = "Location search is not set up yet. Add your Google Maps API key to this page.";
+          return;
+        }
+
+        try {
+          await loadGoogleMaps();
+
+          const { PlaceAutocompleteElement } = await google.maps.importLibrary("places");
+
+          autocompleteEl = new PlaceAutocompleteElement({ includedRegionCodes: ["ca"] });
+          autocompleteEl.id = "eventLocationSearch";
+          placeHost.appendChild(autocompleteEl);
+
+          autocompleteEl.addEventListener("gmp-select", async ({ placePrediction }) => {
+            try {
+              const place = placePrediction.toPlace();
+
+              await place.fetchFields({
+                fields: ["id", "displayName", "formattedAddress", "location"]
+              });
+
+              showSelectedPlace({
+                place_id: place.id,
+                place_name: place.displayName || null,
+                address: place.formattedAddress,
+                latitude: place.location.lat(),
+                longitude: place.location.lng()
+              });
+            } catch (error) {
+              console.error("Place details error:", error);
+              showMessage("We could not load that place. Please pick another.", true);
+            }
+          });
+        } catch (error) {
+          console.error("Google Maps failed to load:", error);
+          placeHost.textContent = "Location search is unavailable right now. Please try again later.";
+        }
+      }
+
+      setupPlaceSearch();
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const title = document.getElementById("eventTitle").value.trim();
+        const description = document.getElementById("eventDescription").value.trim();
+        const capacityValue = document.getElementById("eventCapacity").value;
+        const priceValue = document.getElementById("eventPrice").value;
+        const dropoff = document.getElementById("eventDropoff").value.trim();
+        const sameLocation = pickupSame.checked;
+        const pickup = pickupInput.value.trim();
+        const meetup = document.getElementById("eventMeetup").value.trim();
+
+        if (title.length < 3) return showMessage("Please add a title of at least 3 characters.", true);
+        if (!selectedPlace) return showMessage("Please search for the location and choose it from the list.", true);
+        if (!dateInput.value) return showMessage("Please choose a date.", true);
+        if (!startInput.value) return showMessage("Please choose a start time.", true);
+        if (!endInput.value) return showMessage("Please choose an end time.", true);
+
+        const startMinutes = toMinutes(startInput.value);
+        const endMinutes = toMinutes(endInput.value);
+
+        if (endMinutes < startMinutes + MIN_DURATION) {
+          return showMessage("The end time must be at least 15 minutes after the start time.", true);
+        }
+
+        if (endMinutes - startMinutes > MAX_DURATION) {
+          return showMessage("Events can last up to 12 hours.", true);
+        }
+
+        const start = new Date(`${dateInput.value}T${startInput.value}`);
+        const end = new Date(`${dateInput.value}T${endInput.value}`);
+
+        if (start <= new Date()) {
+          return showMessage("The start time must be in the future.", true);
+        }
+
+        const capacity = Number(capacityValue);
+
+        if (!capacityValue || !Number.isInteger(capacity) || capacity < 1 || capacity > 500) {
+          return showMessage("Number of attendees must be a whole number from 1 to 500.", true);
+        }
+
+        const price = Number(priceValue);
+
+        if (priceValue === "" || Number.isNaN(price) || price < 0) {
+          return showMessage("Please enter the price per family (0 if free).", true);
+        }
+
+        if (price > 0 && !state.payoutsReady) {
+          return showMessage("Set up payouts first to host a paid outing. Free outings do not need it.", true);
+        }
+
+        if (!dropoff) return showMessage("Please enter a drop-off location.", true);
+        if (!sameLocation && !pickup) return showMessage("Please enter a pick-up location.", true);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Posting…";
+
+        const { error } = await supabaseClient.from("community_events").insert({
+          host_id: state.user.id,
+          title,
+          description: description || null,
+          location: selectedPlace.address,
+          place_id: selectedPlace.place_id,
+          place_name: selectedPlace.place_name,
+          latitude: selectedPlace.latitude,
+          longitude: selectedPlace.longitude,
+          starts_at: start.toISOString(),
+          ends_at: end.toISOString(),
+          capacity,
+          price_cents: Math.round(price * 100),
+          dropoff_location: dropoff,
+          pickup_same_as_dropoff: sameLocation,
+          pickup_location: sameLocation ? null : pickup,
+          meetup_details: meetup || null
+        });
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Post outing";
+
+        if (error) {
+          console.error("Create event error:", error);
+          return showMessage("We could not post your outing. Please check the details and try again.", true);
+        }
+
+        form.reset();
+        clearSelectedPlace();
+        syncPickupField();
+        setMinimumDate();
+        refreshStartLimits();
+        showMessage("Your outing is posted.", false);
+        document.getElementById("hostDetails").open = false;
+        await loadEvents();
+      });
+    }
+
+    async function loadResources() {
+      const { data, error } = await supabaseClient
+        .from("community_resources")
+        .select("id, kind, title, description, url, category, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Resources error:", error);
+        document.getElementById("resourcesList").innerHTML =
+          '<div class="empty-state">We could not load resources right now.</div>';
+        document.getElementById("resourcesCountChip").textContent = "Unavailable";
+        return;
+      }
+
+      state.resources = data;
+      renderResources();
+    }
+
+    function renderResources() {
+      const list = document.getElementById("resourcesList");
+      const chip = document.getElementById("resourcesCountChip");
+
+      const items = state.resources.filter(
+        (item) => state.resourceKind === "all" || item.kind === state.resourceKind
+      );
+
+      chip.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+
+      if (!items.length) {
+        list.innerHTML = '<div class="empty-state">Nothing here yet. Check back soon.</div>';
+        return;
+      }
+
+      list.innerHTML = items.map((item) => {
+        const href = safeHttpUrl(item.url);
+
+        return `
+          <div class="resource-card">
+            <div class="row-between">
+              <h3>${escapeHtml(item.title)}</h3>
+              <span class="chip primary">${escapeHtml(kindLabels[item.kind] || item.kind)}</span>
+            </div>
+
+            ${item.category ? `<div class="chip mt-8">${escapeHtml(item.category)}</div>` : ""}
+            ${item.description ? `<p class="muted mt-8">${escapeHtml(item.description)}</p>` : ""}
+
+            ${
+              href
+                ? `<div class="event-actions">
+                     <a class="ghost-btn btn-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+                       ${item.kind === "group" ? "Visit group" : item.kind === "guide" ? "Read guide" : "Open link"}
+                     </a>
+                   </div>`
+                : ""
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function showTab(name) {
+      const isEvents = name === "events";
+
+      document.getElementById("eventsSection").hidden = !isEvents;
+      document.getElementById("resourcesSection").hidden = isEvents;
+      document.getElementById("tabEvents").setAttribute("aria-selected", String(isEvents));
+      document.getElementById("tabResources").setAttribute("aria-selected", String(!isEvents));
+
+      history.replaceState(null, "", isEvents ? "community.html" : "community.html#resources");
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const toggle = document.querySelector("[data-theme-toggle]");
+      toggle.innerHTML = createThemeToggleMarkup(theme);
+
+      toggle.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        setTheme(theme);
+      });
+
+      const {
+        data: { user }
+      } = await supabaseClient.auth.getUser();
+
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("role, minimum_profile_complete, stripe_onboarding_complete")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profileError || !profile || !["caregiver", "family"].includes(profile.role)) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (!profile.minimum_profile_complete) {
+        window.location.href = "complete-profile.html";
+        return;
+      }
+
+      state.user = user;
+      state.role = profile.role;
+      state.payoutsReady = !!profile.stripe_onboarding_complete;
+
+      document.getElementById("discoveryTab").href =
+        profile.role === "caregiver" ? "discovery-caregiver.html" : "discovery-family.html";
+
+      document.getElementById("dashboardTab").href =
+        profile.role === "caregiver" ? "dashboard-caregiver.html" : "dashboard-family.html";
+
+      document.getElementById("eventsSubtext").textContent =
+        profile.role === "caregiver"
+          ? "Host group outings and see who has signed up."
+          : "Sign up for group outings hosted by caregivers.";
+
+      if (profile.role === "caregiver") {
+        document.getElementById("hostPanel").hidden = false;
+        setupEventForm();
+        updatePayoutBanner();
+
+        document.getElementById("payoutBtn").addEventListener("click", function () {
+          startPayoutSetup(this);
+        });
+      }
+
+      const authActionBtn = document.getElementById("authActionBtn");
+      authActionBtn.textContent = "Log out";
+      authActionBtn.href = "#";
+      authActionBtn.setAttribute("role", "button");
+      authActionBtn.onclick = async function (event) {
+        event.preventDefault();
+
+        const { error } = await supabaseClient.auth.signOut({ scope: "local" });
+
+        if (error) {
+          console.error("Logout error:", error);
+          setStatusMessage("We could not log you out. Please try again.");
+          return;
+        }
+
+        window.location.href = "login.html";
+      };
+
+      document.getElementById("brandLink").addEventListener("click", function (event) {
+        event.preventDefault();
+        window.location.href =
+          profile.role === "caregiver" ? "dashboard-caregiver.html" : "dashboard-family.html";
+      });
+
+      document.getElementById("tabEvents").addEventListener("click", () => showTab("events"));
+      document.getElementById("tabResources").addEventListener("click", () => showTab("resources"));
+
+      document.getElementById("resourceFilters").addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-kind]");
+        if (!button) return;
+
+        state.resourceKind = button.dataset.kind;
+
+        this.querySelectorAll("button").forEach((item) =>
+          item.setAttribute("aria-pressed", String(item === button))
+        );
+
+        renderResources();
+      });
+
+      document.getElementById("eventsList").addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+
+        const { action, id } = button.dataset;
+
+        if (action === "signup") signUp(id, button);
+        if (action === "delete") deleteEvent(id, button);
+        if (action === "attendees") toggleAttendees(id);
+        if (action === "itinerary") toggleItinerary(id);
+      });
+
+      if (window.location.hash === "#resources") showTab("resources");
+
+      setStatusMessage("Community page loaded.");
+
+      await Promise.all([loadEvents(), loadResources()]);
+
+      // Handle returns from Stripe (same-tab fallback or payout onboarding)
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get("connect") === "return" && profile.role === "caregiver") {
+        await refreshPayoutStatus();
+      }
+
+      if (params.get("paid") === "1") {
+        setStatusMessage("Payment received. Confirming your spot…");
+        let tries = 0;
+        const confirmPoll = setInterval(async () => {
+          tries += 1;
+          await loadEvents();
+          if (tries >= 8) clearInterval(confirmPoll);
+        }, 2500);
+      }
+
+      if (params.get("paid") === "0") {
+        setStatusMessage("Checkout was cancelled. Your spot was not reserved.");
+      }
+
+      if (params.has("paid") || params.has("connect")) {
+        history.replaceState(null, "", window.location.pathname + window.location.hash);
+      }
+    });
+  </script>
+</body>
+</html>
