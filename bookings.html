@@ -495,6 +495,162 @@
       listEl.appendChild(card);
     }
 
+    // Group outings the signed-in caregiver is hosting.
+    async function loadHostedOutings(userId) {
+      const { data, error } = await supabaseClient
+        .from("community_events")
+        .select(`
+          id, title, location, place_name, starts_at, ends_at, capacity,
+          price_cents, dropoff_location, pickup_same_as_dropoff,
+          pickup_location, meetup_details,
+          signups:community_event_signups (
+            status,
+            family:profiles!community_event_signups_family_id_fkey (
+              first_name, last_name
+            )
+          )
+        `)
+        .eq("host_id", userId);
+
+      if (error) {
+        console.error("Hosted outings load error:", error);
+        return [];
+      }
+
+      return data || [];
+    }
+
+    function renderHostedCard(listEl, event) {
+      const { dateStr, timeStr } = formatBookingDateTime(
+        event.starts_at,
+        event.ends_at
+      );
+
+      const isPast = new Date(event.ends_at) < new Date();
+
+      const attendees = (event.signups || []).filter(
+        (s) => s.status === "paid"
+      );
+
+      const spots = event.capacity
+        ? `${attendees.length} of ${event.capacity} spots filled`
+        : `${attendees.length} signed up`;
+
+      const venue = [event.place_name, event.location]
+        .filter(Boolean)
+        .join(", ");
+
+      const pickup = event.pickup_same_as_dropoff
+        ? "Same as drop-off"
+        : event.pickup_location;
+
+      const price = event.price_cents
+        ? (event.price_cents / 100).toLocaleString("en-CA", {
+            style: "currency",
+            currency: "CAD"
+          })
+        : "Free";
+
+      const attendeeNames = attendees.map((s) => {
+        const first = s.family?.first_name || "Family";
+        const last = s.family?.last_name
+          ? " " + s.family.last_name[0] + "."
+          : "";
+        return first + last;
+      });
+
+      const row = (label, value) =>
+        value
+          ? `<div class="itinerary-row">
+               <span class="itinerary-label">${label}</span>
+               ${escapeHtml(value)}
+             </div>`
+          : "";
+
+      const card = document.createElement("div");
+      card.className = "mini-card";
+      card.style.marginBottom = "12px";
+
+      card.innerHTML = `
+        <div class="row-between">
+          <strong>
+            Outing •
+            <span class="${isPast ? "pill verified" : "pill"}">
+              ${isPast ? "Completed" : "Confirmed"}
+            </span>
+            <span class="chip primary">Group outing</span>
+            <span class="chip">Hosting</span>
+          </strong>
+
+          <span class="muted">${escapeHtml(dateStr)}</span>
+        </div>
+
+        <p class="muted" style="margin:8px 0 0;">
+          ${escapeHtml(event.title)} •
+          ${escapeHtml(timeStr)} •
+          ${escapeHtml(spots)}
+        </p>
+
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="ghost-btn" data-itinerary-btn>
+            View itinerary
+          </button>
+          <button type="button" class="ghost-btn" data-attendees-btn>
+            View attendees
+          </button>
+        </div>
+
+        <div class="itinerary-card" data-itinerary-panel hidden>
+          <h4>Itinerary you're hosting</h4>
+          ${row("Outing", event.title)}
+          ${row("When", dateStr + (timeStr ? ", " + timeStr : ""))}
+          ${row("Event location", venue)}
+          ${row("Drop-off", event.dropoff_location)}
+          ${row("Pick-up", pickup)}
+          ${row("Meet-up details", event.meetup_details)}
+          ${row("Price per family", price)}
+        </div>
+
+        <div class="itinerary-card" data-attendees-panel hidden>
+          <h4>Signed up (${attendees.length})</h4>
+          ${
+            attendeeNames.length
+              ? "<ul>" +
+                attendeeNames
+                  .map((n) => `<li>${escapeHtml(n)}</li>`)
+                  .join("") +
+                "</ul>"
+              : "<p class='muted' style='margin:0;'>No one has signed up yet.</p>"
+          }
+        </div>
+      `;
+
+      const wire = (btnSel, panelSel, showText, hideText) => {
+        const btn = card.querySelector(btnSel);
+        const panel = card.querySelector(panelSel);
+        btn.addEventListener("click", () => {
+          panel.hidden = !panel.hidden;
+          btn.textContent = panel.hidden ? showText : hideText;
+        });
+      };
+
+      wire(
+        "[data-itinerary-btn]",
+        "[data-itinerary-panel]",
+        "View itinerary",
+        "Hide itinerary"
+      );
+
+      wire(
+        "[data-attendees-btn]",
+        "[data-attendees-panel]",
+        "View attendees",
+        "Hide attendees"
+      );
+
+      listEl.appendChild(card);
+    }
+
     document.addEventListener("DOMContentLoaded", async function () {
       void setRoleBasedNavigation();
 
@@ -562,8 +718,9 @@
       }
 
       const outings = await loadOutingBookings(user.id);
+      const hosted = await loadHostedOutings(user.id);
 
-      if (!bookings.length && !outings.length) {
+      if (!bookings.length && !outings.length && !hosted.length) {
         listEl.innerHTML =
           '<p class="muted">No bookings yet.</p>';
         return;
@@ -591,7 +748,7 @@
         });
       });
 
-      if (!bookingMap.length && !outings.length) {
+      if (!bookingMap.length && !outings.length && !hosted.length) {
         listEl.innerHTML =
           '<p class="muted">No bookings yet.</p>';
         return;
@@ -616,6 +773,12 @@
           endTime: new Date(
             signup.event.ends_at || signup.event.starts_at
           )
+        })),
+        ...hosted.map((event) => ({
+          type: "hosted",
+          event,
+          startTime: new Date(event.starts_at),
+          endTime: new Date(event.ends_at || event.starts_at)
         }))
       ];
 
@@ -681,6 +844,11 @@
 
       items.forEach(
         (item) => {
+          if (item.type === "hosted") {
+            renderHostedCard(listEl, item.event);
+            return;
+          }
+
           if (item.type === "outing") {
             renderOutingCard(listEl, item.signup);
             return;
