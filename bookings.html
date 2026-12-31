@@ -842,15 +842,36 @@
 
       listEl.replaceChildren();
 
+      const makeSection = (title) => {
+        const section = document.createElement("section");
+        section.style.marginBottom = "20px";
+
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        heading.style.margin = "8px 0 12px";
+
+        const body = document.createElement("div");
+
+        section.append(heading, body);
+        listEl.appendChild(section);
+
+        return body;
+      };
+
+      const upcomingEl = makeSection("Upcoming");
+      const pastEl = makeSection("Past");
+
       items.forEach(
         (item) => {
+          const target = item.isUpcoming ? upcomingEl : pastEl;
+
           if (item.type === "hosted") {
-            renderHostedCard(listEl, item.event);
+            renderHostedCard(target, item.event);
             return;
           }
 
           if (item.type === "outing") {
-            renderOutingCard(listEl, item.signup);
+            renderOutingCard(target, item.signup);
             return;
           }
 
@@ -930,7 +951,7 @@
             }
           `;
 
-          listEl.appendChild(card);
+          target.appendChild(card);
 
           if (completed && !alreadyReviewed) {
             const reviewForm =
@@ -1119,10 +1140,20 @@
               }
             );
 
-            listEl.appendChild(reviewForm);
+            target.appendChild(reviewForm);
           }
         }
       );
+
+      if (!upcomingEl.children.length) {
+        upcomingEl.innerHTML =
+          '<p class="muted">No upcoming bookings.</p>';
+      }
+
+      if (!pastEl.children.length) {
+        pastEl.innerHTML =
+          '<p class="muted">No past bookings.</p>';
+      }
     });
   </script>
 </body>
