@@ -114,7 +114,7 @@
     <section class="dashboard-grid">
       <div class="stack">
         <article class="panel">
-          <h2>Upcoming & past bookings</h2>
+          <h2>Your bookings</h2>
 
           <div id="bookingsList" class="card-list mt-8">
             <p class="muted">Loading bookings…</p>
@@ -398,6 +398,31 @@
       return (data || []).filter((row) => row.event);
     }
 
+    // Group outings the signed-in caregiver is hosting.
+    async function loadHostedOutings(userId) {
+      const { data, error } = await supabaseClient
+        .from("community_events")
+        .select(`
+          id, title, location, place_name, starts_at, ends_at, capacity,
+          price_cents, dropoff_location, pickup_same_as_dropoff,
+          pickup_location, meetup_details,
+          signups:community_event_signups (
+            status,
+            family:profiles!community_event_signups_family_id_fkey (
+              first_name, last_name
+            )
+          )
+        `)
+        .eq("host_id", userId);
+
+      if (error) {
+        console.error("Hosted outings load error:", error);
+        return [];
+      }
+
+      return data || [];
+    }
+
     function renderOutingCard(listEl, signup) {
       const event = signup.event;
 
@@ -493,31 +518,6 @@
       });
 
       listEl.appendChild(card);
-    }
-
-    // Group outings the signed-in caregiver is hosting.
-    async function loadHostedOutings(userId) {
-      const { data, error } = await supabaseClient
-        .from("community_events")
-        .select(`
-          id, title, location, place_name, starts_at, ends_at, capacity,
-          price_cents, dropoff_location, pickup_same_as_dropoff,
-          pickup_location, meetup_details,
-          signups:community_event_signups (
-            status,
-            family:profiles!community_event_signups_family_id_fkey (
-              first_name, last_name
-            )
-          )
-        `)
-        .eq("host_id", userId);
-
-      if (error) {
-        console.error("Hosted outings load error:", error);
-        return [];
-      }
-
-      return data || [];
     }
 
     function renderHostedCard(listEl, event) {
@@ -754,7 +754,7 @@
         return;
       }
 
-      // One list: upcoming first (soonest at top), then past (most recent first).
+      // Upcoming: soonest first. Past and cancelled: most recent first.
       const now = new Date();
 
       const items = [
@@ -783,7 +783,11 @@
       ];
 
       items.forEach((item) => {
-        item.isUpcoming = item.endTime >= now;
+        item.isCancelled =
+          item.type === "booking" &&
+          (item.booking.status || "").toLowerCase() === "cancelled";
+
+        item.isUpcoming = !item.isCancelled && item.endTime >= now;
       });
 
       items.sort((a, b) => {
@@ -860,10 +864,15 @@
 
       const upcomingEl = makeSection("Upcoming");
       const pastEl = makeSection("Past");
+      const cancelledEl = makeSection("Cancelled");
 
       items.forEach(
         (item) => {
-          const target = item.isUpcoming ? upcomingEl : pastEl;
+          const target = item.isCancelled
+            ? cancelledEl
+            : item.isUpcoming
+              ? upcomingEl
+              : pastEl;
 
           if (item.type === "hosted") {
             renderHostedCard(target, item.event);
@@ -1153,6 +1162,11 @@
       if (!pastEl.children.length) {
         pastEl.innerHTML =
           '<p class="muted">No past bookings.</p>';
+      }
+
+      if (!cancelledEl.children.length) {
+        cancelledEl.innerHTML =
+          '<p class="muted">No cancelled bookings.</p>';
       }
     });
   </script>
